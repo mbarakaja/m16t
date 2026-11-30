@@ -1,0 +1,17 @@
+[project]
+name = "m16t-core"
+version = "0.0.1"
+description = "Python bindings for the m16t Rust traceability core."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = { text = "MIT" }
+
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+bindings = "pyo3"
+module-name = "m16t_core"
+include = [{ path = "THIRD_PARTY_NOTICES.txt", format = "wheel" }]

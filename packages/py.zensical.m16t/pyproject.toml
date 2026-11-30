@@ -1,0 +1,22 @@
+[project]
+name = "zensical-m16t"
+version = "0.0.1"
+description = "Zensical / Python-Markdown extension for m16t traceability anchors, references, section headings, table-kind badges, and terminology."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "markdown>=3.7",
+  "pymdown-extensions>=10",
+  "m16t-core==0.0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "coverage>=7", "zensical==0.0.71"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/zensical_m16t"]

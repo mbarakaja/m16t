@@ -1,0 +1,13 @@
+[package]
+name = "m16t-lsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+m16t-core = { path = "../../packages/rs.m16t-core" }
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+tower-lsp = "0.20"
+tokio = { version = "1", features = ["io-std", "macros", "rt-multi-thread", "sync"] }

@@ -1,0 +1,24 @@
+{
+  "documents": [
+    {
+      "path": "concepts/tenant.md",
+      "text": "# Tenant concepts\n\n## :td:example.tenant.member Tenant **member**\n\nA Tenant member participates through a :tr:example.tenant.membership.\n\n### Context\n\nMembership is specific to an organizational context.\n\n## :td:example.tenant.membership Tenant membership\n\nA Tenant membership connects an account and an organizational context.\n\n```markdown\n## :td:example.fake.term Protected example\n:tr:example.fake.missing\n```\n"
+    },
+    {
+      "path": "specs/order.md",
+      "text": "---\nid: ORD-PRD-001\ntype: prd\ntitle: Order\nversion: 1.0.0\nowner: team\nupdated_at: 2025-01-01\nstatus: draft\n---\n\n# Order\n\nAn export includes orders. :rc:REQ-001\n\nA :tr:example.tenant.member can request an export.\n"
+    },
+    {
+      "path": "notes.md",
+      "text": "# Notes\r\n\r\nIntroductory text with an emoji 😀\r\nUses :tr:example.tenant.member.\r\n\r\n` :tr:example.fake.missing `\r\n"
+    }
+  ],
+  "expected_term_ids": [
+    "example.tenant.member",
+    "example.tenant.membership"
+  ],
+  "expected_member_reference_paths": [
+    "notes.md",
+    "specs/order.md"
+  ]
+}

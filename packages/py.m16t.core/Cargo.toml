@@ -1,0 +1,14 @@
+[package]
+name = "m16t-core-python"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "m16t_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29", features = ["extension-module"] }
+serde_json.workspace = true
+m16t_engine = { package = "m16t-core", path = "../rs.m16t-core" }

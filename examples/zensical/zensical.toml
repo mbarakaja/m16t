@@ -1,0 +1,8 @@
+[project]
+site_name = "m16t traceability example"
+site_url = "https://example.org/m16t/"
+docs_dir = "docs"
+nav = [{ Home = "index.md" }, { Decision = "decisions/export.md" }, { Terminology = "terminology.md" }]
+
+[project.markdown_extensions.zensical_m16t]
+strict = true

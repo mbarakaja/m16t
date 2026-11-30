@@ -1,0 +1,15 @@
+[package]
+name = "m16t-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "m16t"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+m16t-core = { path = "../../packages/rs.m16t-core" }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
