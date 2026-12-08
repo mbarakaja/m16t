@@ -21,7 +21,7 @@ product or business requirements.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/trds/001-platform-sync-api.md" linenums="1"
 --8<-- "examples/todo-app/specs/trds/001-platform-sync-api.md"
 ```
 

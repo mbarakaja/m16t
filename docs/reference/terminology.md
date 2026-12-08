@@ -10,7 +10,7 @@ Start a heading with [`:td:`](markers.md#td)`<global-id>` followed by the
 preferred display term, then write the definition prose below it. Reference the
 term anywhere with [`:tr:`](markers.md#tr)`<global-id>`:
 
-```markdown
+```markdown title="examples/todo-app/specs/terminology.md" linenums="5"
 --8<-- "examples/todo-app/specs/terminology.md:5:22"
 ```
 
@@ -63,7 +63,7 @@ You can define a term once in its owning conceptual Markdown page (no
 frontmatter required) or in a PRD under an optional `## Concepts` section using
 sibling H3 headings:
 
-```markdown
+```markdown title="examples/todo-app/specs/prds/001-platform-accounts-and-plans.md" linenums="21"
 --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:21:26"
 ```
 

@@ -11,9 +11,8 @@ Set [`type`](frontmatter.md#type) to `guide-eng` or `guide-design` in
 frontmatter (see the [Frontmatter catalog](frontmatter.md)), and declare rules
 with [`:rc:`](markers.md#rc)`RNNN`:
 
-```markdown
---8<-- "examples/todo-app/specs/guidelines/api-testing.md:1:9"
---8<-- "examples/todo-app/specs/guidelines/api-testing.md:19:22"
+```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="1"
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:1:22"
 ```
 
 Folder hierarchy and navigation index pages are ordinary Markdown organization;
@@ -35,7 +34,7 @@ document type or ID.
 
 Guidelines can group rules into nested sections with `:rcs:<code> - <title>`:
 
-```markdown
+```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="13"
 --8<-- "examples/todo-app/specs/guidelines/api-testing.md:13:26"
 ```
 

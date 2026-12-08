@@ -97,7 +97,7 @@ Placed as `:rt:Code` in the **first header cell** of a Markdown table to mark
 plain codes in column 1 as requirement declarations. Placing `:rt:` in any
 other cell is a validation error.
 
-```markdown
+```markdown title="examples/todo-app/specs/brds/001-freemium-todo-platform.md" linenums="18"
 --8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:18:22"
 ```
 
@@ -107,7 +107,7 @@ Placed as `:dt:Code` in the **first header cell** of a Markdown table to mark
 plain codes in column 1 as decision declarations. Placing `:dt:` in any other
 cell is a validation error.
 
-```markdown
+```markdown title="examples/todo-app/specs/adrs/001-offline-storage.md" linenums="25"
 --8<-- "examples/todo-app/specs/adrs/001-offline-storage.md:25:27"
 ```
 
@@ -117,10 +117,13 @@ Placed at the start of a heading as `:rcs:<prefix> - <title>` to group
 requirements or guideline rules:
 
 - **In PRDs, BRDs, and TRDs:** Scoped requirement sections must share the same
-  heading depth, each owning one directly placed `:rt:Code` table without
-  intervening subheadings. Scoped and unscoped tables cannot be mixed.
+  heading depth, use unique prefixes within the document, and each own one
+  directly placed `:rt:Code` table without intervening subheadings. Requirement
+  codes in each table must match `REQ-<prefix>-NNN`, start at `001`, be
+  **consecutive with no gaps**, and never repeat (`REQ-1.1-001`, `REQ-1.1-002`,
+  …). Scoped and unscoped tables cannot be mixed.
 
-```markdown
+```markdown title="examples/todo-app/specs/prds/001-platform-accounts-and-plans.md" linenums="28"
 --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:28:35"
 ```
 
@@ -129,7 +132,7 @@ requirements or guideline rules:
   `RNNN` IDs stay independent of section codes. Zensical assigns stable
   `#rcs-<code>` anchors.
 
-```markdown
+```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="13"
 --8<-- "examples/todo-app/specs/guidelines/api-testing.md:13:26"
 ```
 

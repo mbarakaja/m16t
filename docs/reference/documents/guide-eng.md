@@ -20,7 +20,7 @@ standards, coding conventions, and testing rules.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="1"
 --8<-- "examples/todo-app/specs/guidelines/api-testing.md"
 ```
 

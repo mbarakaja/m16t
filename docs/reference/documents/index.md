@@ -63,7 +63,7 @@ By default, m16t discovers Markdown files below the workspace root and
 automatically skips hidden paths and common build/dependency directories. To
 customize discovery, add an optional `m16t.toml` at the workspace root:
 
-```toml
+```toml title="examples/todo-app/m16t.toml" linenums="1"
 --8<-- "examples/todo-app/m16t.toml"
 ```
 

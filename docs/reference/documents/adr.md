@@ -17,7 +17,7 @@ or architectural choice, the context behind it, and its consequences.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/adrs/001-offline-storage.md" linenums="1"
 --8<-- "examples/todo-app/specs/adrs/001-offline-storage.md"
 ```
 

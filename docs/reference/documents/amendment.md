@@ -19,7 +19,7 @@ rewriting the original document in place.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/amendments/001-recurring-tasks.md" linenums="1"
 --8<-- "examples/todo-app/specs/amendments/001-recurring-tasks.md"
 ```
 

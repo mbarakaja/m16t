@@ -19,7 +19,7 @@ implement.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/brds/001-freemium-todo-platform.md" linenums="1"
 --8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md"
 ```
 

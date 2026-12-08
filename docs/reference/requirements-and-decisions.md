@@ -70,7 +70,7 @@ Place `:rt:Code` in the first header cell of a requirements table, or `:dt:Code`
 in the first header cell of a decisions table. Plain codes in the first column
 are then recognized as declarations:
 
-```markdown
+```markdown title="examples/todo-app/specs/brds/001-freemium-todo-platform.md" linenums="18"
 --8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:18:22"
 ```
 
@@ -86,15 +86,18 @@ requirement code automatically). See the [CLI reference](../tools/cli.md#m16t-re
 Requirements tables in PRDs, BRDs, and TRDs can be organized into numbered
 sections with `:rcs:<prefix> - <title>` headings:
 
-```markdown
+```markdown title="examples/todo-app/specs/prds/001-platform-accounts-and-plans.md" linenums="28"
 --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:28:35"
 ```
 
 For PRD/BRD/TRD requirement sections:
 
-- Scoped headings must share the same heading depth (for example, H3 groups
-  under `## Requirements`).
+- Section prefixes must be unique within the document, and scoped headings must
+  share the same heading depth (for example, H3 groups under `## Requirements`).
 - Each section owns one directly placed table without intervening subheadings.
+- Every row code must match `REQ-<prefix>-NNN`, start at `001`, be strictly
+  **consecutive with no gaps**, and never repeat (`REQ-1.1-001`, `REQ-1.1-002`,
+  …).
 - Scoped and unscoped requirement tables cannot be mixed in the same document.
 
 ## Supported placements

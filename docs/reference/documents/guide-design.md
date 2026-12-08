@@ -20,7 +20,7 @@ and visual design standards—optionally scoped to specific device form factors.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/guidelines/mobile-interactions.md" linenums="1"
 --8<-- "examples/todo-app/specs/guidelines/mobile-interactions.md"
 ```
 

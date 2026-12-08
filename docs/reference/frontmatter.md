@@ -111,7 +111,7 @@ applicability.
 
 ## Example
 
-```markdown
+```markdown title="examples/todo-app/specs/prds/001-platform-accounts-and-plans.md" linenums="1"
 --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:1:13"
 ```
 
