@@ -6,6 +6,23 @@ docs_dir = "docs"
 site_dir = "site"
 nav = [
   { "Home" = "index.md" },
-  { "User guide" = "user/m16t.md" },
+  { "Getting started" = "getting-started.md" },
+  { "Conventions" = [
+    "conventions/index.md",
+    { "Document types and metadata" = "conventions/documents.md" },
+    { "Requirements and decisions" = "conventions/requirements-and-decisions.md" },
+    { "Guidelines and rules" = "conventions/guidelines.md" },
+    { "Terminology and concepts" = "conventions/terminology.md" },
+  ] },
+  { "Tools" = [
+    "tools/index.md",
+    { "CLI reference" = "tools/cli.md" },
+    { "Language server (LSP)" = "tools/lsp.md" },
+    { "Zensical renderer" = "tools/zensical.md" },
+    { "Python bindings" = "tools/python.md" },
+  ] },
   { "Releasing" = "releasing.md" },
 ]
+
+[project.theme]
+features = ["navigation.indexes", "navigation.tabs", "navigation.tabs.sticky"]

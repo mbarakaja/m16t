@@ -30,7 +30,7 @@ m16t query graph EXPORT-SPEC-001/REQ-001
 
 For editor integration, configure your Markdown LSP client to launch
 `m16t-lsp` over stdio and pass the workspace root. No workspace config is
-required. See the [user guide](docs/user/m16t.md) for syntax, optional
+required. See the [documentation](docs/index.md) for syntax, optional
 `m16t.toml` discovery settings, CLI commands, and LSP capabilities.
 
 ## Render with Zensical
