@@ -1,0 +1,11 @@
+[project]
+site_name = "Markdown Specs Kit (m16t)"
+site_description = "Validate, link, and render traceable Markdown specifications."
+repo_url = "https://github.com/mbarakaja/m16t"
+docs_dir = "docs"
+site_dir = "site"
+nav = [
+  { "Home" = "index.md" },
+  { "User guide" = "user/m16t.md" },
+  { "Releasing" = "releasing.md" },
+]

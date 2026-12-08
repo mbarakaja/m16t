@@ -52,6 +52,22 @@ Enable `zensical_m16t` in your site configuration. See the
 (cd examples/zensical && zensical build --clean --strict)
 ```
 
+## Preview the documentation
+
+From the repository root, with Python 3.12:
+
+```sh
+python3.12 -m venv .venv-docs
+. .venv-docs/bin/activate
+python -m pip install 'zensical==0.0.71'
+python -m zensical serve
+```
+
+Open <http://localhost:8000/>. To check the site before submitting changes, run
+`python -m zensical build --clean --strict`. This builds the repository docs
+from `docs/` into `site/`. The traceability demo under `examples/zensical/`
+is a separate site and needs the renderer wheels described above.
+
 ## Develop
 
 ```sh
