@@ -7,8 +7,9 @@ optional device applicability.
 
 ## Authoring a guideline page
 
-Set `type: guide-eng` or `type: guide-design` in frontmatter, and declare rules
-with `:rc:RNNN`:
+Set [`type`](frontmatter.md#type) to `guide-eng` or `guide-design` in
+frontmatter (see the [Frontmatter catalog](frontmatter.md)), and declare rules
+with [`:rc:`](markers.md#rc)`RNNN`:
 
 ```markdown
 ---

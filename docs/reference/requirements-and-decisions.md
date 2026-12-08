@@ -5,21 +5,13 @@ them across specifications. Because references target stable codes rather than
 heading text or file paths, you can reword headings and reorganize files without
 breaking traceability.
 
-## Marker summary
-
-| Marker | Meaning | Example |
-| --- | --- | --- |
-| `:rc:` | Requirement declaration | `## Export as CSV :rc:REQ-001` |
-| `:dc:` | Decision declaration | `## Use RFC 4180 CSV :dc:D1` |
-| `:rr:` | Requirement reference | `:rr:REQ-001` or `:rr:ORD-PRD-001/REQ-001` |
-| `:dr:` | Decision reference | `:dr:D1` or `:dr:ORD-ADR-001/D1` |
-| `:rt:Code` | Requirement table header | `\| :rt:Code \| Requirement \| ... \|` |
-| `:dt:Code` | Decision table header | `\| :dt:Code \| Decision \| ... \|` |
-| `:rcs:` | Requirement section heading | `### :rcs:7.1 - Export format` |
+For the full list of markers, placements, and protected regions, see the
+[Markers catalog](markers.md).
 
 ## Declaring requirements and decisions
 
-Use `:rc:` for requirements and `:dc:` for decisions:
+Use [`:rc:`](markers.md#rc) for requirements and [`:dc:`](markers.md#dc) for
+decisions:
 
 ```markdown
 # Authentication :rc:REQ-001

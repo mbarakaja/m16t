@@ -1,0 +1,137 @@
+# Markers catalog
+
+m16t adds inline markers and one block directive on top of standard Markdown.
+Every marker has a fixed role, scope, and set of valid placements enforced by
+`m16t-core`.
+
+## Marker summary
+
+| Marker | Role | Scope | Valid in | Example |
+| --- | --- | --- | --- | --- |
+| [`:rc:`](#rc) | Declare requirement or rule | Document-local | Heading, paragraph, list item, table cell | `## Export CSV :rc:REQ-001` |
+| [`:dc:`](#dc) | Declare decision | Document-local | Heading, paragraph, list item, table cell | `## Use CSV :dc:D1` |
+| [`:rr:`](#rr) | Reference requirement or rule | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:rr:EXPORT-PRD-001/REQ-001` |
+| [`:dr:`](#dr) | Reference decision | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:dr:EXPORT-ADR-001/D1` |
+| [`:rt:`](#rt) | Mark requirements table | First header cell | Table header (`:rt:Code`) | `\| :rt:Code \| Requirement \|` |
+| [`:dt:`](#dt) | Mark decisions table | First header cell | Table header (`:dt:Code`) | `\| :dt:Code \| Decision \|` |
+| [`:rcs:`](#rcs) | Declare requirement or rule section | Document-local | Start of heading | `### :rcs:1.1 - Descriptions` |
+| [`:td:`](#td) | Declare global term | Global (3 segments) | Start of heading | `## :td:acme.orders.export Order export` |
+| [`:tr:`](#tr) | Reference global term | Global (3 segments) | Live prose, headings, lists, tables | `:tr:acme.orders.export` |
+| [<code>::: speckit-terminology</code>](#speckit-terminology) | Render terminology index | Workspace-wide | Standalone block | <code>::: speckit-terminology</code> |
+
+## Declarations
+
+### `:rc:` - Requirement / Rule Code { #rc }
+
+Declares a **requirement** (in `prd`, `brd`, `trd`, `adr`, `amendment`) or a
+**guideline rule** (in `guide-eng`, `guide-design`).
+
+- **Requirement codes:** Alphabetic prefix, hyphen, and digits (for example
+  `REQ-001`, `SEC-12`, `REQ-7.1-001`). Case-insensitive; normalized to
+  uppercase.
+- **Guideline rule codes:** Explicit uppercase `R` followed by at least three
+  digits (`R001`, `R002`, ..., `R1000`).
+- **Graph ID:** `<DOC-ID>/<CODE>`.
+- **See also:** [Requirements and decisions](requirements-and-decisions.md),
+  [Guidelines and rules](guidelines.md).
+
+### `:dc:` - Decision Code { #dc }
+
+Declares a **decision**.
+
+- **Code format:** `D` followed by one or more digits (`D1`, `D42`).
+  Case-insensitive; normalized to uppercase.
+- **Graph ID:** `<DOC-ID>/<CODE>`.
+- **See also:** [Requirements and decisions](requirements-and-decisions.md).
+
+### `:td:` - Term Declaration { #td }
+
+Declares a **canonical global term** at the start of a heading (all six levels,
+including Setext headings).
+
+- **ID format:** Exactly three lowercase segments
+  `<platform>.<domain>.<concept>`, each matching `[a-z][a-z0-9]*(?:-[a-z0-9]+)*`.
+- Requires a non-empty heading title (the preferred display term) and definition
+  prose beneath it.
+- Works in ordinary Markdown pages without frontmatter as well as PRD
+  `## Concepts` sections.
+- **See also:** [Terminology and concepts](terminology.md).
+
+## References
+
+Bare codes are never linked automatically. All references use explicit typed
+markers.
+
+### `:rr:` - Requirement / Rule Reference { #rr }
+
+References a requirement or guideline rule.
+
+- **Local:** `:rr:REQ-001` or `:rr:R001`
+- **Cross-document:** `:rr:EXPORT-PRD-001/REQ-001` or `:rr:guide-py-001/R001`
+- Supported in headings, paragraphs, list items, tables, `!!!` admonitions, and
+  `???` / `???+` collapsible details.
+
+### `:dr:` - Decision Reference { #dr }
+
+References a decision.
+
+- **Local:** `:dr:D1`
+- **Cross-document:** `:dr:EXPORT-ADR-001/D1`
+- Supported in headings, paragraphs, list items, tables, `!!!` admonitions, and
+  `???` / `???+` collapsible details.
+
+### `:tr:` - Term Reference { #tr }
+
+References a canonical global term.
+
+- Always uses the complete 3-segment lowercase ID, even on the declaring page
+  (`:tr:acme.orders.export`).
+- Trailing sentence punctuation stays outside the ID.
+- Supported in paragraphs, list items, tables, and ordinary headings.
+
+## Structural markers
+
+### `:rt:` - Requirements Table { #rt }
+
+Placed as `:rt:Code` in the **first header cell** of a Markdown table to mark
+plain codes in column 1 as requirement declarations. Placing `:rt:` in any
+other cell is a validation error.
+
+### `:dt:` - Decisions Table { #dt }
+
+Placed as `:dt:Code` in the **first header cell** of a Markdown table to mark
+plain codes in column 1 as decision declarations. Placing `:dt:` in any other
+cell is a validation error.
+
+### `:rcs:` - Requirement / Rule Code Section { #rcs }
+
+Placed at the start of a heading as `:rcs:<prefix> - <title>` to group
+requirements or guideline rules:
+
+- **In PRDs, BRDs, and TRDs:** Scoped requirement sections must share the same
+  heading depth, each owning one directly placed `:rt:Code` table without
+  intervening subheadings. Scoped and unscoped tables cannot be mixed.
+- **In guidelines (`guide-eng`, `guide-design`):** Flexible nested Rule Code
+  Sections without table requirements. Heading depth determines nesting; rule
+  `RNNN` IDs stay independent of section codes. Zensical assigns stable
+  `#rcs-<code>` anchors.
+
+## Directives
+
+### <code>::: speckit-terminology</code> - Terminology Index { #speckit-terminology }
+
+Standalone block directive rendered by [`zensical_m16t`](../tools/zensical.md)
+into an accessible, deterministically sorted table of active global terms,
+canonical links, and definitions. Must occupy its own block; inline, code, and
+blockquoted mentions do not expand.
+
+## Placement and protected regions
+
+- **One declaration per element:** A single heading, paragraph, list item, or
+  table cell may contain at most one declaration.
+- **No indented container declarations:** Four-space-indented bodies inside
+  admonitions, collapsible details, or loose lists do not declare requirements
+  or decisions.
+- **Protected regions:** Markers inside fenced code blocks, indented code
+  blocks, inline code spans, HTML tags/comments, blockquotes, and existing
+  Markdown links always remain literal text.

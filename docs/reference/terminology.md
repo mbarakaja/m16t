@@ -6,9 +6,9 @@ document ID and can be declared in ordinary Markdown pages without frontmatter.
 
 ## Declaring and referencing terms
 
-Start a heading with `:td:<global-id>` followed by the preferred display term,
-then write the definition prose below it. Reference the term anywhere with
-`:tr:<global-id>`:
+Start a heading with [`:td:`](markers.md#td)`<global-id>` followed by the
+preferred display term, then write the definition prose below it. Reference the
+term anywhere with [`:tr:`](markers.md#tr)`<global-id>`:
 
 ```markdown
 ## :td:example.tenant.member Tenant member

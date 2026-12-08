@@ -7,12 +7,23 @@ site_dir = "site"
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
-  { "Conventions" = [
-    "conventions/index.md",
-    { "Document types and metadata" = "conventions/documents.md" },
-    { "Requirements and decisions" = "conventions/requirements-and-decisions.md" },
-    { "Guidelines and rules" = "conventions/guidelines.md" },
-    { "Terminology and concepts" = "conventions/terminology.md" },
+  { "Reference" = [
+    "reference/index.md",
+    { "Frontmatter catalog" = "reference/frontmatter.md" },
+    { "Markers catalog" = "reference/markers.md" },
+    { "Documents" = [
+      "reference/documents/index.md",
+      { "PRD (prd)" = "reference/documents/prd.md" },
+      { "BRD (brd)" = "reference/documents/brd.md" },
+      { "TRD (trd)" = "reference/documents/trd.md" },
+      { "ADR (adr)" = "reference/documents/adr.md" },
+      { "Amendment (amendment)" = "reference/documents/amendment.md" },
+      { "Engineering guideline (guide-eng)" = "reference/documents/guide-eng.md" },
+      { "Design guideline (guide-design)" = "reference/documents/guide-design.md" },
+    ] },
+    { "Requirements and decisions" = "reference/requirements-and-decisions.md" },
+    { "Guidelines and rules" = "reference/guidelines.md" },
+    { "Terminology and concepts" = "reference/terminology.md" },
   ] },
   { "Tools" = [
     "tools/index.md",
@@ -26,3 +37,7 @@ nav = [
 
 [project.theme]
 features = ["navigation.indexes", "navigation.tabs", "navigation.tabs.sticky"]
+
+[project.theme.font]
+text = "JetBrains Mono"
+code = "JetBrains Mono"

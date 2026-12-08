@@ -138,9 +138,11 @@ All paths and globs in `m16t.toml` are relative to the workspace root.
 
 ## Next steps
 
-- Learn the full [frontmatter and document contract](conventions/documents.md).
-- Explore [requirements and decisions](conventions/requirements-and-decisions.md),
-  [guidelines](conventions/guidelines.md), and
-  [terminology](conventions/terminology.md).
+- Browse the [Frontmatter catalog](reference/frontmatter.md) and
+  [Markers catalog](reference/markers.md).
+- Explore [documents](reference/documents/index.md),
+  [requirements and decisions](reference/requirements-and-decisions.md),
+  [guidelines](reference/guidelines.md), and
+  [terminology](reference/terminology.md).
 - Connect your editor with the [language server](tools/lsp.md) or publish a site
   with the [Zensical renderer](tools/zensical.md).
