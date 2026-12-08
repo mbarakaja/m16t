@@ -1,35 +1,14 @@
 # Markdown Specs Kit (m16t)
 
-m16t is a set of Markdown conventions for writing software and product
-specifications. Markdown already describes structure and emphasis: `##` marks
-a heading and `**text**` marks strong emphasis. m16t adds markers that describe
-what content means in a specification: this heading defines a requirement, this
-paragraph records a decision, or this sentence refers to a requirement in
-another document.
+Writing product specs, architecture decisions, and team guidelines in Markdown
+is great—until they grow. Headings get renamed, files move around, links quietly
+break, and nobody can tell which technical decision actually satisfies which
+product requirement.
 
-## From product requirements to technical decisions
-
-A product requirements document (PRD) can describe what users need, while a
-technical requirements document (TRD) describes how the system will meet that
-need. m16t lets you connect the two without replacing ordinary Markdown.
-
-For example, a product spec with the document ID `EXPORT-PRD-001` can mark a
-heading as a requirement:
-
-```markdown
-## Export reports as CSV :rc:REQ-001
-```
-
-A technical spec can then reference that requirement by its document ID and
-requirement code:
-
-```markdown
-The export endpoint implements :rr:EXPORT-PRD-001/REQ-001.
-```
-
-The product heading can change without breaking the reference, as long as its
-ID stays the same. The conventions also cover decisions, guideline rules, and
-shared terminology.
+**m16t** fixes that without making you leave Markdown. It adds lightweight
+markers for requirements, decisions, guideline rules, and shared terms—giving
+them stable IDs you can validate in CI, jump to in your editor, and render as
+clickable links in your docs.
 
 ## Tools for writing, checking, and publishing
 
