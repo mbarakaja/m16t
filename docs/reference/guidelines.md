@@ -12,23 +12,8 @@ frontmatter (see the [Frontmatter catalog](frontmatter.md)), and declare rules
 with [`:rc:`](markers.md#rc)`RNNN`:
 
 ```markdown
----
-id: guide-py-001
-type: guide-eng
-title: Python testing guidelines
-version: 1.0.0
-owner: platform-team
-updated_at: 2026-01-15
-status: published
----
-
-# Python testing guidelines
-
-## Testing
-
-### :rc:R001 Exercise real behavior
-
-Tests must exercise the real implementation rather than asserting mock calls.
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:1:9"
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:19:22"
 ```
 
 Folder hierarchy and navigation index pages are ordinary Markdown organization;
@@ -51,15 +36,7 @@ document type or ID.
 Guidelines can group rules into nested sections with `:rcs:<code> - <title>`:
 
 ```markdown
-## :rcs:1 - Test documentation
-
-Applies to automated tests.
-
-### :rcs:1.1 - Descriptions
-
-#### :rc:R001 Describe test intent
-
-Tests must describe the behavior they verify.
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:13:26"
 ```
 
 How guideline Rule Code Sections work:

@@ -21,46 +21,20 @@ it matters, and the acceptance criteria for a product capability.
 ## Example
 
 ```markdown
----
-id: EXPORT-PRD-001
-type: prd
-title: Order exports
-version: 1.0.0
-owner: product-team
-updated_at: 2026-01-15
-status: draft
-depends_on:
-  - EXPORT-BRD-001
----
-
-# Order exports
-
-## Concepts
-
-### :td:acme.orders.export Order export
-
-An Order export is a downloadable snapshot of a tenant's order history.
-
-## Requirements
-
-### :rcs:1.1 - Export format
-
-| :rt:Code | Requirement | Reasoning | Priority | Acceptance criteria | Status |
-| --- | --- | --- | --- | --- | --- |
-| REQ-1.1-001 | Tenant admins can download an :tr:acme.orders.export as CSV | Needed for audits and migrations | must | Output conforms to RFC 4180 | draft |
+--8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md"
 ```
 
 ## Common CLI commands
 
 ```sh
 m16t query documents --type prd --json
-m16t requirements list docs/prds/001-order-exports.md --json
-m16t requirements add docs/prds/001-order-exports.md \
+m16t requirements list specs/prds/001-platform-accounts-and-plans.md --json
+m16t requirements add specs/prds/001-platform-accounts-and-plans.md \
   --type prd \
-  --section-prefix 1.1 \
-  --text "Include UTC timestamps in export rows" \
-  --reasoning "Avoids timezone ambiguity across tenants" \
-  --acceptance "Timestamps use ISO 8601 UTC"
+  --section-prefix 1.2 \
+  --text "Notify users before downgrading from Pro to Free with more than 3 lists" \
+  --reasoning "Prevents unexpected read-only lockouts on existing lists" \
+  --acceptance "Downgrade modal lists affected lists and archives extras safely"
 ```
 
 See [Requirements and decisions](../requirements-and-decisions.md) and

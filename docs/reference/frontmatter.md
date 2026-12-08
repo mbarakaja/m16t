@@ -112,19 +112,7 @@ applicability.
 ## Example
 
 ```markdown
----
-id: ORD-PRD-001
-type: prd
-title: Authentication Core
-version: 1.0.0
-owner: security-team
-updated_at: 2025-01-01T00:00:00Z
-status: draft
-depends_on:
-  - ORD-BRD-001
-related_to: []
-supersedes: []
----
+--8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:1:13"
 ```
 
 ## Parsing and validation rules

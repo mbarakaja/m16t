@@ -20,31 +20,12 @@ rewriting the original document in place.
 ## Example
 
 ```markdown
----
-id: EXPORT-AMD-001
-type: amendment
-title: Add gzip compression for large exports
-version: 1.0.0
-owner: platform-team
-updated_at: 2026-02-01
-status: draft
-depends_on:
-  - EXPORT-PRD-001
-related_to:
-  - EXPORT-ADR-001
----
-
-# Add gzip compression for large exports
-
-## Compress exports over 10 MB :rc:REQ-001
-
-Exports generated for :rr:EXPORT-PRD-001/REQ-1.1-001 that exceed 10 MB must be
-delivered as `.csv.gz`, extending :dr:EXPORT-ADR-001/D1.
+--8<-- "examples/todo-app/specs/amendments/001-recurring-tasks.md"
 ```
 
 ## Common CLI commands
 
 ```sh
 m16t query documents --type amendment --json
-m16t query graph EXPORT-AMD-001
+m16t query graph TODO-AMD-001
 ```

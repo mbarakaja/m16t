@@ -20,31 +20,15 @@ implement.
 ## Example
 
 ```markdown
----
-id: EXPORT-BRD-001
-type: brd
-title: Self-service audit exports
-version: 1.0.0
-owner: operations
-updated_at: 2026-01-10
-status: approved
----
-
-# Self-service audit exports
-
-## Requirements
-
-| :rt:Code | Requirement | Reasoning | Priority | Acceptance criteria | Status |
-| --- | --- | --- | --- | --- | --- |
-| BUS-001 | Enterprise tenants can export order records without support tickets | Reduces support load during quarterly audits | must | Self-service export available in admin portal | approved |
+--8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md"
 ```
 
 ## Common CLI commands
 
 ```sh
 m16t query documents --type brd --json
-m16t requirements list docs/brds/001-audit-exports.md --json
-m16t query graph EXPORT-BRD-001/BUS-001 --direction downstream
+m16t requirements list specs/brds/001-freemium-todo-platform.md --json
+m16t query graph TODO-BRD-001/BUS-001 --direction downstream
 ```
 
 See [Requirements and decisions](../requirements-and-decisions.md) for table

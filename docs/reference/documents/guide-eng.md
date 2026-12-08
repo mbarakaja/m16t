@@ -21,27 +21,7 @@ standards, coding conventions, and testing rules.
 ## Example
 
 ```markdown
----
-id: guide-py-001
-type: guide-eng
-title: Python testing guidelines
-version: 1.0.0
-owner: platform-team
-updated_at: 2026-01-15
-status: published
----
-
-# Python testing guidelines
-
-## :rcs:1 - Test documentation
-
-Applies to automated test suites.
-
-### :rcs:1.1 - Descriptions
-
-#### :rc:R001 Describe test intent
-
-Tests must describe the behavior they verify.
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md"
 ```
 
 ## Common CLI commands
@@ -49,7 +29,7 @@ Tests must describe the behavior they verify.
 ```sh
 m16t query documents --type guide-eng --json
 m16t rules --type guide-eng --json
-m16t query document guide-py-001 --kind rule --json
+m16t query document guide-api-001 --kind rule --json
 ```
 
 See [Guidelines and rules](../guidelines.md) for section nesting, device

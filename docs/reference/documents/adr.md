@@ -18,32 +18,15 @@ or architectural choice, the context behind it, and its consequences.
 ## Example
 
 ```markdown
----
-id: EXPORT-ADR-001
-type: adr
-title: CSV export format
-version: 1.0.0
-owner: platform-team
-updated_at: 2026-01-16
-status: approved
-depends_on:
-  - EXPORT-PRD-001
----
-
-# CSV export format
-
-## Use RFC 4180 CSV :dc:D1
-
-The export endpoint satisfies :rr:EXPORT-PRD-001/REQ-1.1-001 using RFC 4180 CSV
-with UTF-8 encoding so files open directly in common spreadsheet applications.
+--8<-- "examples/todo-app/specs/adrs/001-offline-storage.md"
 ```
 
 ## Common CLI commands
 
 ```sh
 m16t query documents --type adr --json
-m16t query document EXPORT-ADR-001 --kind decision --json
-m16t query graph EXPORT-ADR-001/D1
+m16t query document TODO-ADR-001 --kind decision --json
+m16t query graph TODO-ADR-001/D1
 ```
 
 See [Requirements and decisions](../requirements-and-decisions.md) for decision

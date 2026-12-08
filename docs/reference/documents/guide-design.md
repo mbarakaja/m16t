@@ -21,26 +21,7 @@ and visual design standards—optionally scoped to specific device form factors.
 ## Example
 
 ```markdown
----
-id: guide-ux-web-001
-type: guide-design
-title: Web list and selection patterns
-version: 1.0.0
-owner: design-systems
-updated_at: 2026-01-20
-status: published
-device:
-  - web
-  - tablet
----
-
-# Web list and selection patterns
-
-## :rcs:1 - Selection behavior
-
-### :rc:R001 Separate activation from selection
-
-Opening a record must not change the current multi-selection state.
+--8<-- "examples/todo-app/specs/guidelines/mobile-interactions.md"
 ```
 
 ## Common CLI commands
@@ -48,7 +29,7 @@ Opening a record must not change the current multi-selection state.
 ```sh
 m16t query documents --type guide-design --json
 m16t rules --type guide-design --device phone --json
-m16t query document guide-ux-web-001 --kind rule --json
+m16t query document guide-ux-mobile-001 --kind rule --json
 ```
 
 `m16t rules --device phone` returns both `phone`-specific rules and global

@@ -11,17 +11,7 @@ preferred display term, then write the definition prose below it. Reference the
 term anywhere with [`:tr:`](markers.md#tr)`<global-id>`:
 
 ```markdown
-## :td:example.tenant.member Tenant member
-
-A Tenant member is a User participating in a Tenant through an active membership.
-
-### Explanation
-
-This subsection remains part of the definition.
-
-## Usage
-
-An invitation allows a User to become a :tr:example.tenant.member.
+--8<-- "examples/todo-app/specs/terminology.md:5:22"
 ```
 
 ### Declaration rules
@@ -74,11 +64,7 @@ frontmatter required) or in a PRD under an optional `## Concepts` section using
 sibling H3 headings:
 
 ```markdown
-## Concepts
-
-### :td:example.tenant.member Tenant member
-
-A Tenant member is a User participating through an active membership.
+--8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:21:26"
 ```
 
 Omitting `## Concepts` or leaving it empty is valid. Reference concepts owned

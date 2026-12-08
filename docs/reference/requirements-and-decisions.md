@@ -71,9 +71,7 @@ in the first header cell of a decisions table. Plain codes in the first column
 are then recognized as declarations:
 
 ```markdown
-| :rt:Code | Requirement | Reasoning | Priority | Acceptance criteria | Status |
-| --- | --- | --- | --- | --- | --- |
-| REQ-001 | Tenant admins can export data | Needed for audits and migrations | should | Export is downloadable | draft |
+--8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:18:22"
 ```
 
 Putting `:rt:` or `:dt:` in any cell other than the first header cell is a
@@ -89,13 +87,7 @@ Requirements tables in PRDs, BRDs, and TRDs can be organized into numbered
 sections with `:rcs:<prefix> - <title>` headings:
 
 ```markdown
-## Requirements
-
-### :rcs:7.1 - Export format
-
-| :rt:Code | Requirement | Reasoning | Priority | Acceptance criteria | Status |
-| --- | --- | --- | --- | --- | --- |
-| REQ-7.1-001 | Support RFC 4180 CSV | Opens in standard spreadsheet tools | must | Valid CSV output | draft |
+--8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:28:35"
 ```
 
 For PRD/BRD/TRD requirement sections:

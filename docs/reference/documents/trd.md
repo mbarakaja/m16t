@@ -22,36 +22,15 @@ product or business requirements.
 ## Example
 
 ```markdown
----
-id: EXPORT-TRD-001
-type: trd
-title: Asynchronous CSV export pipeline
-version: 1.0.0
-owner: platform-team
-updated_at: 2026-01-18
-status: in-review
-depends_on:
-  - EXPORT-PRD-001
----
-
-# Asynchronous CSV export pipeline
-
-This service implements :rr:EXPORT-PRD-001/REQ-1.1-001 and follows
-:dr:EXPORT-ADR-001/D1.
-
-## Technical requirements
-
-| :rt:Code | Requirement | Reasoning | Priority | Acceptance criteria | Status |
-| --- | --- | --- | --- | --- | --- |
-| TECH-001 | Stream CSV rows directly to object storage | Prevents worker OOM on large tenants | must | Memory usage stays below 128 MB for 1M rows | draft |
+--8<-- "examples/todo-app/specs/trds/001-platform-sync-api.md"
 ```
 
 ## Common CLI commands
 
 ```sh
 m16t query documents --type trd --json
-m16t requirements list docs/trds/001-export-pipeline.md --json
-m16t query graph EXPORT-TRD-001/TECH-001
+m16t requirements list specs/trds/001-platform-sync-api.md --json
+m16t query graph PLAT-TRD-001/TECH-001
 ```
 
 See [Requirements and decisions](../requirements-and-decisions.md) for table

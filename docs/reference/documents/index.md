@@ -64,9 +64,7 @@ automatically skips hidden paths and common build/dependency directories. To
 customize discovery, add an optional `m16t.toml` at the workspace root:
 
 ```toml
-[workspace]
-includes = ["docs/", "rfcs/"]
-excludes = ["docs/drafts/", "**/archive/"]
+--8<-- "examples/todo-app/m16t.toml"
 ```
 
 Use paths or globs relative to the workspace root. The same discovery boundary

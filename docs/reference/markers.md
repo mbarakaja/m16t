@@ -97,11 +97,19 @@ Placed as `:rt:Code` in the **first header cell** of a Markdown table to mark
 plain codes in column 1 as requirement declarations. Placing `:rt:` in any
 other cell is a validation error.
 
+```markdown
+--8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:18:22"
+```
+
 ### `:dt:` - Decisions Table { #dt }
 
 Placed as `:dt:Code` in the **first header cell** of a Markdown table to mark
 plain codes in column 1 as decision declarations. Placing `:dt:` in any other
 cell is a validation error.
+
+```markdown
+--8<-- "examples/todo-app/specs/adrs/001-offline-storage.md:25:27"
+```
 
 ### `:rcs:` - Requirement / Rule Code Section { #rcs }
 
@@ -111,10 +119,19 @@ requirements or guideline rules:
 - **In PRDs, BRDs, and TRDs:** Scoped requirement sections must share the same
   heading depth, each owning one directly placed `:rt:Code` table without
   intervening subheadings. Scoped and unscoped tables cannot be mixed.
+
+```markdown
+--8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:28:35"
+```
+
 - **In guidelines (`guide-eng`, `guide-design`):** Flexible nested Rule Code
   Sections without table requirements. Heading depth determines nesting; rule
   `RNNN` IDs stay independent of section codes. Zensical assigns stable
   `#rcs-<code>` anchors.
+
+```markdown
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:13:26"
+```
 
 ## Directives
 
