@@ -39,29 +39,47 @@ You can place `:rc:<CODE>` in **four places** in Markdown: a **heading**, a
 **paragraph**, a **list item**, or a **table cell**. Within that line, the
 marker can go at the **start**, **middle**, or **end**:
 
-```markdown
-## :rc:REQ-001 Export orders as CSV <!-- (1)! -->
-## Export orders as CSV :rc:REQ-002 <!-- (2)! -->
+=== "Heading"
 
-The app must save drafts offline. :rc:REQ-003 <!-- (3)! -->
+    Put `:rc:<CODE>` at the **start** or **end** of a heading. Putting it at
+    the start lines codes up cleanly in an outline; putting it at the end keeps
+    the human-readable title first:
 
-- :rc:REQ-004 Show a confirmation before deleting a list <!-- (4)! -->
+    ```markdown title="examples/todo-app/specs/amendments/001-recurring-tasks.md" linenums="18"
+    --8<-- "examples/todo-app/specs/amendments/001-recurring-tasks.md:18:22"
+    ```
 
-| :rc:REQ-005 | Allow keyboard shortcuts for creating tasks | <!-- (5)! -->
-```
+    ```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="19"
+    --8<-- "examples/todo-app/specs/guidelines/api-testing.md:19:22"
+    ```
 
-1. **Start of a heading** — great when you want codes lined up cleanly in an outline.
-2. **End of a heading** — keeps the human title first and tucks the code at the end.
-3. **Inside a paragraph** — turns a regular sentence into a tracked requirement.
-4. **Inside a list item** — works on any direct bullet or numbered list item.
-5. **Inside a table cell** — declares a requirement inside a regular Markdown table (for whole requirement tables, use [`:rt:Code`](#rt) instead so you don't repeat `:rc:`).
+=== "Paragraph"
 
-Here is a real guideline rule from the Todo App example where `:rc:R001` sits
-at the start of a heading:
+    Put `:rc:<CODE>` directly inside a paragraph when a single sentence states
+    the requirement and doesn't need its own heading:
 
-```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="19"
---8<-- "examples/todo-app/specs/guidelines/api-testing.md:19:22"
-```
+    ```markdown title="examples/todo-app/specs/amendments/002-web-ux-enhancements.md" linenums="18"
+    --8<-- "examples/todo-app/specs/amendments/002-web-ux-enhancements.md:18:19"
+    ```
+
+=== "List item"
+
+    Put `:rc:<CODE>` on any direct bullet or numbered list item when you want a
+    compact checklist of requirements:
+
+    ```markdown title="examples/todo-app/specs/amendments/002-web-ux-enhancements.md" linenums="23"
+    --8<-- "examples/todo-app/specs/amendments/002-web-ux-enhancements.md:23:24"
+    ```
+
+=== "Table cell"
+
+    Put `:rc:<CODE>` in a cell of a regular Markdown table. If your whole table
+    lists requirements, use [`:rt:Code`](#rt) in the first header cell instead
+    so you don't have to repeat `:rc:` on every row:
+
+    ```markdown title="examples/todo-app/specs/amendments/002-web-ux-enhancements.md" linenums="28"
+    --8<-- "examples/todo-app/specs/amendments/002-web-ux-enhancements.md:28:31"
+    ```
 
 Keep these rules in mind when placing `:rc:`:
 
@@ -93,7 +111,7 @@ From **another** document, combine the document's [`id`](frontmatter.md#id) and
 the code with a slash (`<DOC-ID>/<CODE>`):
 
 ```markdown
-The sync API implements :rr:PLAT-PRD-001/REQ-1.1-001. <!-- (1)! -->
+The sync API implements :rr:PLAT-PRD-001/REQ-1.1-001. (1)
 ```
 
 1. `PLAT-PRD-001` is the target document's frontmatter `id`, and `REQ-1.1-001` is the code declared inside that document.

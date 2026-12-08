@@ -39,10 +39,14 @@ nav = [
 features = [
   "content.code.annotate",
   "content.code.copy",
+  "content.tabs.link",
   "navigation.indexes",
   "navigation.tabs",
   "navigation.tabs.sticky",
 ]
+
+[project.extra.annotate]
+markdown = ["span[id^='__span']"]
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
@@ -64,6 +68,10 @@ pygments_lang_class = true
 
 [project.markdown_extensions."pymdownx.inlinehilite"]
 [project.markdown_extensions."pymdownx.superfences"]
+
+[project.markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+combine_header_slug = true
 
 [project.markdown_extensions."pymdownx.snippets"]
 base_path = ["."]
