@@ -8,18 +8,24 @@ Every marker has a fixed role, scope, and set of valid placements enforced by
 
 | Marker | Role | Scope | Valid in | Example |
 | --- | --- | --- | --- | --- |
-| [`:rc:`](#rc) | Declare requirement or rule | Document-local | Heading, paragraph, list item, table cell | `## Export CSV :rc:REQ-001` |
-| [`:dc:`](#dc) | Declare decision | Document-local | Heading, paragraph, list item, table cell | `## Use CSV :dc:D1` |
-| [`:rr:`](#rr) | Reference requirement or rule | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:rr:EXPORT-PRD-001/REQ-001` |
-| [`:dr:`](#dr) | Reference decision | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:dr:EXPORT-ADR-001/D1` |
-| [`:rt:`](#rt) | Mark requirements table | First header cell | Table header (`:rt:Code`) | `\| :rt:Code \| Requirement \|` |
-| [`:dt:`](#dt) | Mark decisions table | First header cell | Table header (`:dt:Code`) | `\| :dt:Code \| Decision \|` |
-| [`:rcs:`](#rcs) | Declare requirement or rule section | Document-local | Start of heading | `### :rcs:1.1 - Descriptions` |
-| [`:td:`](#td) | Declare global term | Global (3 segments) | Start of heading | `## :td:acme.orders.export Order export` |
-| [`:tr:`](#tr) | Reference global term | Global (3 segments) | Live prose, headings, lists, tables | `:tr:acme.orders.export` |
-| [<code>::: speckit-terminology</code>](#speckit-terminology) | Render terminology index | Workspace-wide | Standalone block | <code>::: speckit-terminology</code> |
+| [`:rc:`](#rc) | Declares a requirement or rule | Document-local | Heading, paragraph, list item, table cell | `## Export CSV :rc:REQ-001` |
+| [`:dc:`](#dc) | Declares a decision | Document-local | Heading, paragraph, list item, table cell | `## Use CSV :dc:D1` |
+| [`:rr:`](#rr) | References a requirement or rule | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:rr:EXPORT-PRD-001/REQ-001` |
+| [`:dr:`](#dr) | References a decision | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:dr:EXPORT-ADR-001/D1` |
+| [`:rt:`](#rt) | Marks a requirements table | First header cell | Table header (`:rt:Code`) | `\| :rt:Code \| Requirement \|` |
+| [`:dt:`](#dt) | Marks a decisions table | First header cell | Table header (`:dt:Code`) | `\| :dt:Code \| Decision \|` |
+| [`:rcs:`](#rcs) | Declares a requirement or rule section | Document-local | Start of heading | `### :rcs:1.1 - Descriptions` |
+| [`:td:`](#td) | Declares a global term | Global (3 segments) | Start of heading | `## :td:acme.orders.export Order export` |
+| [`:tr:`](#tr) | References a global term | Global (3 segments) | Live prose, headings, lists, tables | `:tr:acme.orders.export` |
+| [<code>::: speckit-terminology</code>](#speckit-terminology) | Renders a terminology index | Workspace-wide | Standalone block | <code>::: speckit-terminology</code> |
 
 ## Declarations
+
+Declaration markers define a requirement, guideline rule, decision, or term in
+place and assign it a stable code or ID. That identifier uniquely names the item
+within its document (and, combined with the document ID or global namespace,
+across the entire project) so other specifications, tools, and rendered docs can
+reference it reliably even if headings or file paths change.
 
 ### `:rc:` - Requirement / Rule Code { #rc }
 
@@ -90,6 +96,12 @@ References a canonical global term.
 - Supported in paragraphs, list items, tables, and ordinary headings.
 
 ## Structural markers
+
+Structural markers organize requirements, decisions, and guideline rules into
+tables or grouped sections. They let you choose the layout that best fits each
+document—from a compact table of requirements or decisions to numbered sections
+that group related items—while keeping every declaration structured and
+machine-checkable.
 
 ### `:rt:` - Requirements Table { #rt }
 
