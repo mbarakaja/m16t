@@ -29,17 +29,85 @@ reference it reliably even if headings or file paths change.
 
 ### `:rc:` - Requirement / Rule Code { #rc }
 
-Declares a **requirement** (in `prd`, `brd`, `trd`, `adr`, `amendment`) or a
-**guideline rule** (in `guide-eng`, `guide-design`).
+Think of `:rc:` as a **name tag** you stick on a requirement or a guideline
+rule. Once it has a code, other documents can point to it by name—and even if
+you rewrite the sentence or move the file later, every link still works.
 
-- **Requirement codes:** Alphabetic prefix, hyphen, and digits (for example
-  `REQ-001`, `SEC-12`, `REQ-7.1-001`). Case-insensitive; normalized to
-  uppercase.
-- **Guideline rule codes:** Explicit uppercase `R` followed by at least three
-  digits (`R001`, `R002`, ..., `R1000`).
-- **Graph ID:** `<DOC-ID>/<CODE>`.
-- **See also:** [Requirements and decisions](requirements-and-decisions.md),
-  [Guidelines and rules](guidelines.md).
+#### Where you can put `:rc:`
+
+You can place `:rc:<CODE>` in **four places** in Markdown: a **heading**, a
+**paragraph**, a **list item**, or a **table cell**. Within that line, the
+marker can go at the **start**, **middle**, or **end**:
+
+```markdown
+## :rc:REQ-001 Export orders as CSV <!-- (1)! -->
+## Export orders as CSV :rc:REQ-002 <!-- (2)! -->
+
+The app must save drafts offline. :rc:REQ-003 <!-- (3)! -->
+
+- :rc:REQ-004 Show a confirmation before deleting a list <!-- (4)! -->
+
+| :rc:REQ-005 | Allow keyboard shortcuts for creating tasks | <!-- (5)! -->
+```
+
+1. **Start of a heading** — great when you want codes lined up cleanly in an outline.
+2. **End of a heading** — keeps the human title first and tucks the code at the end.
+3. **Inside a paragraph** — turns a regular sentence into a tracked requirement.
+4. **Inside a list item** — works on any direct bullet or numbered list item.
+5. **Inside a table cell** — declares a requirement inside a regular Markdown table (for whole requirement tables, use [`:rt:Code`](#rt) instead so you don't repeat `:rc:`).
+
+Here is a real guideline rule from the Todo App example where `:rc:R001` sits
+at the start of a heading:
+
+```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="19"
+--8<-- "examples/todo-app/specs/guidelines/api-testing.md:19:22"
+```
+
+Keep these rules in mind when placing `:rc:`:
+
+- **One per element:** Put at most one `:rc:` marker in a single heading,
+  paragraph, list item, or table cell.
+- **Unique per document:** Don't use the same code twice in the same document.
+- **Direct lines only:** Four-space-indented lines inside admonitions (`!!!`),
+  collapsible details (`???`), or loose lists do not declare requirements.
+- **Examples stay safe:** `:rc:` inside backticks, code blocks, blockquotes,
+  HTML, or Markdown links is ignored.
+- **Have a whole list of requirements?** In PRDs, BRDs, and TRDs you don't need
+  to repeat `:rc:` on every row—use [`:rt:` - Requirements Table](#rt) instead.
+
+#### Code formats
+
+The code you write after `:rc:` depends on the document's
+[`type`](frontmatter.md#type):
+
+| Document `type` | Allowed format | Valid examples | Rejected examples |
+| --- | --- | --- | --- |
+| `prd`, `brd`, `trd`, `adr`, `amendment` | `<PREFIX>-<NNN>` (letters/digits prefix + 3+ digits), section-scoped `REQ-<section>-<NNN>`, or specialized formats (`FR-A-B-001`, `BR-D-1.1`, `CTIA-8.1-006`, `L1-01`, `RC-21`, `HORI-PRS-2001`). Case-insensitive (normalized to uppercase). | `REQ-001`, `BUS-001`, `TECH-001`, `REQ-1.1-001` | `R001` (guideline code), `REQ-1` (fewer than 3 digits) |
+| `guide-eng`, `guide-design` | Uppercase `R` followed by **3 or more digits**, not all zeroes. | `R001`, `R002`, `R1000` | `r001` (lowercase), `R000`, `REQ-001` (spec code) |
+
+#### How other documents refer to it
+
+Inside the **same** document, you only need the short code: `:rr:REQ-001`.
+
+From **another** document, combine the document's [`id`](frontmatter.md#id) and
+the code with a slash (`<DOC-ID>/<CODE>`):
+
+```markdown
+The sync API implements :rr:PLAT-PRD-001/REQ-1.1-001. <!-- (1)! -->
+```
+
+1. `PLAT-PRD-001` is the target document's frontmatter `id`, and `REQ-1.1-001` is the code declared inside that document.
+
+That full `PLAT-PRD-001/REQ-1.1-001` name is also what you pass to
+`m16t query graph` to trace everything connected to it.
+
+!!! tip "See also"
+    - [Requirements and decisions](requirements-and-decisions.md) — tables,
+      scoped sections, and cross-document references.
+    - [Guidelines and rules](guidelines.md) — writing `guide-eng` and
+      `guide-design` rules and allocating new `R001` codes.
+    - [`:rt:` - Requirements Table](#rt) — declare requirements in a table
+      without repeating `:rc:` on each row.
 
 ### `:dc:` - Decision Code { #dc }
 

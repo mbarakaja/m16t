@@ -36,7 +36,13 @@ nav = [
 ]
 
 [project.theme]
-features = ["navigation.indexes", "navigation.tabs", "navigation.tabs.sticky"]
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+]
 
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
