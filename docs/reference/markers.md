@@ -86,12 +86,25 @@ Keep these rules in mind when placing `:rc:`:
 - **One per element:** Put at most one `:rc:` marker in a single heading,
   paragraph, list item, or table cell.
 - **Unique per document:** Don't use the same code twice in the same document.
-- **Direct lines only:** Four-space-indented lines inside admonitions (`!!!`),
-  collapsible details (`???`), or loose lists do not declare requirements.
 - **Examples stay safe:** `:rc:` inside backticks, code blocks, blockquotes,
   HTML, or Markdown links is ignored.
 - **Have a whole list of requirements?** In PRDs, BRDs, and TRDs you don't need
   to repeat `:rc:` on every row—use [`:rt:` - Requirements Table](#rt) instead.
+
+!!! warning "Not supported inside admonitions or collapsible blocks"
+    You **cannot** declare a requirement or guideline rule inside an admonition
+    (`!!!`), a collapsible details block (`???` / `???+`), or a four-space-indented
+    loose-list paragraph. The `:rc:` marker below is ignored and treated as plain
+    text:
+
+    ```markdown
+    !!! note
+        :rc:REQ-001 This is NOT declared as a requirement.
+    ```
+
+    If you want to mention an existing requirement or decision inside an
+    admonition, use a **reference** ([`:rr:`](#rr) or [`:dr:`](#dr)) instead—those
+    *are* supported inside admonitions.
 
 #### Code formats
 
