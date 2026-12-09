@@ -46,7 +46,7 @@ marker can go at the **start**, **middle**, or **end**:
     the human-readable title first:
 
     ```markdown title="examples/todo-app/specs/amendments/001-recurring-tasks.md" linenums="18"
-    --8<-- "examples/todo-app/specs/amendments/001-recurring-tasks.md:18:22"
+    --8<-- "examples/todo-app/specs/amendments/001-recurring-tasks.md:18:18"
     ```
 
     ```markdown title="examples/todo-app/specs/guidelines/api-testing.md" linenums="19"
@@ -83,8 +83,12 @@ marker can go at the **start**, **middle**, or **end**:
 
 Keep these rules in mind when placing `:rc:`:
 
-- **One per element:** Put at most one `:rc:` marker in a single heading,
-  paragraph, list item, or table cell.
+- **Requires frontmatter:** `:rc:` only declares a requirement or rule inside a
+  typed document with valid [`id`](frontmatter.md#id) and
+  [`type`](frontmatter.md#type) frontmatter—it is ignored in ordinary Markdown
+  files.
+- **One declaration per element:** Put at most one declaration (`:rc:` or
+  `:dc:`) in a single heading, paragraph, list item, or table cell.
 - **Unique per document:** Every code must be unique across the entire
   document—you cannot reuse the same code even if it appears in a different
   section, table, or heading.
@@ -111,12 +115,18 @@ Keep these rules in mind when placing `:rc:`:
 #### Code formats
 
 The code you write after `:rc:` depends on the document's
-[`type`](frontmatter.md#type):
+[`type`](frontmatter.md#type).
 
-| Document `type` | Allowed format | Valid examples | Rejected examples |
+| Pattern | Description | Document `type` | Example |
 | --- | --- | --- | --- |
-| `prd`, `brd`, `trd`, `adr`, `amendment` | `<PREFIX>-<NNN>` (letters/digits prefix + 3+ digits), section-scoped `REQ-<section>-<NNN>`, or specialized formats (`FR-A-B-001`, `BR-D-1.1`, `CTIA-8.1-006`, `L1-01`, `RC-21`, `HORI-PRS-2001`). Case-insensitive (normalized to uppercase). | `REQ-001`, `BUS-001`, `TECH-001`, `REQ-1.1-001` | `R001` (guideline code), `REQ-1` (fewer than 3 digits) |
-| `guide-eng`, `guide-design` | Uppercase `R` followed by **3 or more digits**, not all zeroes. | `R001`, `R002`, `R1000` | `r001` (lowercase), `R000`, `REQ-001` (spec code) |
+| `<PREFIX>-<NNN>` | A short label (letters and digits only, starting with a letter—no spaces or underscores), a hyphen, and at least 3 digits. Case-insensitive (stored uppercase). | `prd`, `brd`, `trd`, `adr`, `amendment` | `REQ-001`, `BUS-001`, `TECH-001` |
+| `REQ-<section>-<NNN>` | Scoped to a [`:rcs:`](#rcs) section. `<section>` must be a dotted section number (like `1.1` or `2.1.3`, not `1`) that **matches** the section prefix, starts at `001`, and increases with no gaps. | `prd`, `brd`, `trd` | `REQ-1.1-001`, `REQ-2.1-001` |
+| `RNNN` | Uppercase `R` followed by **3 or more digits**, not all zeroes (`R000` and `r001` are rejected). Never prefixed by `:rcs:` section numbers. | `guide-eng`, `guide-design` | `R001`, `R002`, `R1000` |
+
+In short: inside a `:rcs:2.1` section table, `REQ-1.1-001` is **not** allowed—every
+row in section `2.1` must start with `REQ-2.1-` (beginning at `REQ-2.1-001`).
+Outside a `:rcs:` table (for example, in an inline heading or paragraph),
+`REQ-1.1-001` is accepted as a valid requirement code syntax.
 
 ??? tip "See also"
     - [`:rr:` - Requirement / Rule Reference](#rr) — reference a declared
