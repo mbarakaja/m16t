@@ -85,13 +85,15 @@ Keep these rules in mind when placing `:rc:`:
 
 - **One per element:** Put at most one `:rc:` marker in a single heading,
   paragraph, list item, or table cell.
-- **Unique per document:** Don't use the same code twice in the same document.
+- **Unique per document:** Every code must be unique across the entire
+  document—you cannot reuse the same code even if it appears in a different
+  section, table, or heading.
 - **Examples stay safe:** `:rc:` inside backticks, code blocks, blockquotes,
   HTML, or Markdown links is ignored.
 - **Have a whole list of requirements?** In PRDs, BRDs, and TRDs you don't need
   to repeat `:rc:` on every row—use [`:rt:` - Requirements Table](#rt) instead.
 
-!!! warning "Not supported inside admonitions or collapsible blocks"
+??? warning "Not supported inside admonitions or collapsible blocks"
     You **cannot** declare a requirement or guideline rule inside an admonition
     (`!!!`), a collapsible details block (`???` / `???+`), or a four-space-indented
     loose-list paragraph. The `:rc:` marker below is ignored and treated as plain
@@ -116,29 +118,15 @@ The code you write after `:rc:` depends on the document's
 | `prd`, `brd`, `trd`, `adr`, `amendment` | `<PREFIX>-<NNN>` (letters/digits prefix + 3+ digits), section-scoped `REQ-<section>-<NNN>`, or specialized formats (`FR-A-B-001`, `BR-D-1.1`, `CTIA-8.1-006`, `L1-01`, `RC-21`, `HORI-PRS-2001`). Case-insensitive (normalized to uppercase). | `REQ-001`, `BUS-001`, `TECH-001`, `REQ-1.1-001` | `R001` (guideline code), `REQ-1` (fewer than 3 digits) |
 | `guide-eng`, `guide-design` | Uppercase `R` followed by **3 or more digits**, not all zeroes. | `R001`, `R002`, `R1000` | `r001` (lowercase), `R000`, `REQ-001` (spec code) |
 
-#### How other documents refer to it
-
-Inside the **same** document, you only need the short code: `:rr:REQ-001`.
-
-From **another** document, combine the document's [`id`](frontmatter.md#id) and
-the code with a slash (`<DOC-ID>/<CODE>`):
-
-```markdown
-The sync API implements :rr:PLAT-PRD-001/REQ-1.1-001. (1)
-```
-
-1. `PLAT-PRD-001` is the target document's frontmatter `id`, and `REQ-1.1-001` is the code declared inside that document.
-
-That full `PLAT-PRD-001/REQ-1.1-001` name is also what you pass to
-`m16t query graph` to trace everything connected to it.
-
-!!! tip "See also"
+??? tip "See also"
+    - [`:rr:` - Requirement / Rule Reference](#rr) — reference a declared
+      requirement or guideline rule from the same or another document.
+    - [`:rt:` - Requirements Table](#rt) — declare requirements in a table
+      without repeating `:rc:` on each row.
     - [Requirements and decisions](requirements-and-decisions.md) — tables,
       scoped sections, and cross-document references.
     - [Guidelines and rules](guidelines.md) — writing `guide-eng` and
       `guide-design` rules and allocating new `R001` codes.
-    - [`:rt:` - Requirements Table](#rt) — declare requirements in a table
-      without repeating `:rc:` on each row.
 
 ### `:dc:` - Decision Code { #dc }
 
@@ -169,12 +157,25 @@ markers.
 
 ### `:rr:` - Requirement / Rule Reference { #rr }
 
-References a requirement or guideline rule.
+References a requirement or guideline rule declared with [`:rc:`](#rc) or
+[`:rt:Code`](#rt).
 
-- **Local:** `:rr:REQ-001` or `:rr:R001`
-- **Cross-document:** `:rr:EXPORT-PRD-001/REQ-001` or `:rr:guide-py-001/R001`
-- Supported in headings, paragraphs, list items, tables, `!!!` admonitions, and
-  `???` / `???+` collapsible details.
+- **Same document:** Use just the short code (`:rr:REQ-001` or `:rr:R001`).
+- **Another document:** Combine the target document's [`id`](frontmatter.md#id)
+  and the code with a slash (`<DOC-ID>/<CODE>`):
+
+```markdown
+The sync API implements :rr:PLAT-PRD-001/REQ-1.1-001. (1)
+```
+
+1. `PLAT-PRD-001` is the target document's frontmatter `id`, and `REQ-1.1-001` is the code declared inside that document.
+
+That full `PLAT-PRD-001/REQ-1.1-001` name is also what you pass to
+`m16t query graph` to trace everything connected to it.
+
+- **Cross-document examples:** `:rr:PLAT-PRD-001/REQ-1.1-001` or `:rr:guide-api-001/R001`.
+- **Supported placements:** Headings, paragraphs, list items, tables, `!!!`
+  admonitions, and `???` / `???+` collapsible details.
 
 ### `:dr:` - Decision Reference { #dr }
 

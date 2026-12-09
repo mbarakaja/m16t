@@ -25,7 +25,7 @@ collections before seeing an upgrade prompt. :rc:REQ-001
 
 ## Keyboard and error handling
 
-| Code | Behavior |
-| --- | --- |
+| Code        | Behavior                                                                     |
+| ----------- | ---------------------------------------------------------------------------- |
 | :rc:REQ-004 | Support keyboard shortcuts for creating and completing a :tr:todo.tasks.item |
-| :rc:REQ-005 | Roll back optimistic updates if the sync API rejects them |
+| :rc:REQ-005 | Roll back optimistic updates if the sync API rejects them                    |
