@@ -10,7 +10,7 @@ nav = [
   { "Reference" = [
     "reference/index.md",
     { "Frontmatter catalog" = "reference/frontmatter.md" },
-    { "Markers catalog" = "reference/markers.md" },
+    { "Markers" = "reference/markers.md" },
     { "Documents" = [
       "reference/documents/index.md",
       { "PRD (prd)" = "reference/documents/prd.md" },

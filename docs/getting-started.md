@@ -139,7 +139,7 @@ All paths and globs in `m16t.toml` are relative to the workspace root.
 ## Next steps
 
 - Browse the [Frontmatter catalog](reference/frontmatter.md) and
-  [Markers catalog](reference/markers.md).
+  [Markers](reference/markers.md).
 - Explore [documents](reference/documents/index.md),
   [requirements and decisions](reference/requirements-and-decisions.md),
   [guidelines](reference/guidelines.md), and

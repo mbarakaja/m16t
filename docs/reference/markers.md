@@ -1,22 +1,26 @@
-# Markers catalog
+---
+icon: lucide/tags
+---
+
+# Markers
 
 m16t adds inline markers and one block directive on top of standard Markdown.
 Every marker has a fixed role, scope, and set of valid placements enforced by
 `m16t-core`.
 
-## Marker summary
+## Markers catalog
 
 | Marker | Role | Scope | Valid in | Example |
 | --- | --- | --- | --- | --- |
-| [`:rc:`](#rc) | Declares a requirement or rule | Document-local | Heading, paragraph, list item, table cell | `## Export CSV :rc:REQ-001` |
-| [`:dc:`](#dc) | Declares a decision | Document-local | Heading, paragraph, list item, table cell | `## Use CSV :dc:D1` |
-| [`:rr:`](#rr) | References a requirement or rule | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:rr:EXPORT-PRD-001/REQ-001` |
-| [`:dr:`](#dr) | References a decision | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:dr:EXPORT-ADR-001/D1` |
+| [`:rc:`](#rc) | Declares a requirement or rule | Document-local | Heading, paragraph, list item, table cell | `## Support weekly schedules :rc:REQ-001` |
+| [`:dc:`](#dc) | Declares a decision | Document-local | Heading, paragraph, list item, table cell | `## Use SQLite for mutation queues :dc:D1` |
+| [`:td:`](#td) | Declares a global term | Global (3 segments) | Start of heading | `## :td:todo.platform.account Account` |
+| [`:rr:`](#rr) | References a requirement or rule | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:rr:PLAT-PRD-001/REQ-1.1-001` |
+| [`:dr:`](#dr) | References a decision | Local or `DOC-ID/CODE` | Live prose, headings, lists, tables, admonitions | `:dr:TODO-ADR-001/D1` |
+| [`:tr:`](#tr) | References a global term | Global (3 segments) | Live prose, headings, lists, tables | `:tr:todo.platform.account` |
 | [`:rt:`](#rt) | Marks a requirements table | First header cell | Table header (`:rt:Code`) | `\| :rt:Code \| Requirement \|` |
 | [`:dt:`](#dt) | Marks a decisions table | First header cell | Table header (`:dt:Code`) | `\| :dt:Code \| Decision \|` |
-| [`:rcs:`](#rcs) | Declares a requirement or rule section | Document-local | Start of heading | `### :rcs:1.1 - Descriptions` |
-| [`:td:`](#td) | Declares a global term | Global (3 segments) | Start of heading | `## :td:acme.orders.export Order export` |
-| [`:tr:`](#tr) | References a global term | Global (3 segments) | Live prose, headings, lists, tables | `:tr:acme.orders.export` |
+| [`:rcs:`](#rcs) | Declares a requirement or rule section | Document-local | Start of heading | `### :rcs:1.1 - Accounts and authentication` |
 | [<code>::: speckit-terminology</code>](#speckit-terminology) | Renders a terminology index | Workspace-wide | Standalone block | <code>::: speckit-terminology</code> |
 
 ## Declarations
@@ -35,7 +39,7 @@ you rewrite the sentence or move the file later, every link still works.
 
 #### Where you can put `:rc:`
 
-You can place `:rc:<CODE>` in **four places** in Markdown: a **heading**, a
+Place `:rc:<CODE>` in **four places** in Markdown: a **heading**, a
 **paragraph**, a **list item**, or a **table cell**. Within that line, the
 marker can go at the **start**, **middle**, or **end**:
 
@@ -81,36 +85,11 @@ marker can go at the **start**, **middle**, or **end**:
     --8<-- "examples/todo-app/specs/amendments/002-web-ux-enhancements.md:28:31"
     ```
 
-Keep these rules in mind when placing `:rc:`:
-
-- **Requires frontmatter:** `:rc:` only declares a requirement or rule inside a
-  typed document with valid [`id`](frontmatter.md#id) and
-  [`type`](frontmatter.md#type) frontmatter—it is ignored in ordinary Markdown
-  files.
-- **One declaration per element:** Put at most one declaration (`:rc:` or
-  `:dc:`) in a single heading, paragraph, list item, or table cell.
-- **Unique per document:** Every code must be unique across the entire
-  document—you cannot reuse the same code even if it appears in a different
-  section, table, or heading.
-- **Examples stay safe:** `:rc:` inside backticks, code blocks, blockquotes,
-  HTML, or Markdown links is ignored.
-- **Have a whole list of requirements?** In PRDs, BRDs, and TRDs you don't need
-  to repeat `:rc:` on every row—use [`:rt:` - Requirements Table](#rt) instead.
-
-??? warning "Not supported inside admonitions or collapsible blocks"
-    You **cannot** declare a requirement or guideline rule inside an admonition
-    (`!!!`), a collapsible details block (`???` / `???+`), or a four-space-indented
-    loose-list paragraph. The `:rc:` marker below is ignored and treated as plain
-    text:
-
-    ```markdown
-    !!! note
-        :rc:REQ-001 This is NOT declared as a requirement.
-    ```
-
-    If you want to mention an existing requirement or decision inside an
-    admonition, use a **reference** ([`:rr:`](#rr) or [`:dr:`](#dr)) instead—those
-    *are* supported inside admonitions.
+`:rc:` follows the [shared declaration rules](#shared-rules) (requires typed
+frontmatter, one declaration per element, unique across the entire document,
+and ignored inside admonitions or protected regions). For whole requirement
+tables in PRDs, BRDs, and TRDs, use [`:rt:` - Requirements Table](#rt)
+instead.
 
 #### Code formats
 
@@ -140,16 +119,15 @@ Outside a `:rcs:` table (for example, in an inline heading or paragraph),
 
 ### `:dc:` - Decision Code { #dc }
 
-Think of `:dc:` as a **name tag for a decision**. Whenever your team settles on
-a technical or product choice—like picking SQLite for offline storage—you stick
-`:dc:D1` on it so specs, guidelines, and other decisions can point back to that
-exact choice by name.
+Use `:dc:` to name a technical or product decision—like picking SQLite for
+offline storage—so specs, guidelines, and other decisions can point back to
+that exact choice with [`:dr:`](#dr).
 
 #### Where you can put `:dc:`
 
-Like `:rc:`, you can place `:dc:<CODE>` in **four places** in Markdown: a
-**heading**, a **paragraph**, a **list item**, or a **table cell** (at the
-start, middle, or end of the line):
+`:dc:<CODE>` works in the same four positions as `:rc:` (**heading**,
+**paragraph**, **list item**, or **table cell**), at the start, middle, or end
+of the line:
 
 === "Heading"
 
@@ -173,31 +151,19 @@ start, middle, or end of the line):
 
 === "Table cell"
 
-    Put `:dc:<CODE>` inside a regular table cell—or use
+    Put `:dc:<CODE>` in a cell of a regular Markdown table (or use
     [`:dt:Code`](#dt) in the first header cell so you don't repeat `:dc:` on
-    every row:
+    every row):
 
-    ```markdown title="examples/todo-app/specs/adrs/001-offline-storage.md" linenums="25"
-    --8<-- "examples/todo-app/specs/adrs/001-offline-storage.md:25:27"
+    ```markdown
+    | Code   | Decision                                                     |
+    | ------ | ------------------------------------------------------------ |
+    | :dc:D1 | Store uncommitted edits in an embedded SQLite mutation queue |
     ```
 
-Keep these rules in mind when placing `:dc:`:
-
-- **Requires frontmatter:** `:dc:` only declares a decision inside a typed
-  document with valid [`id`](frontmatter.md#id) and
-  [`type`](frontmatter.md#type) frontmatter.
-- **One declaration per element:** Put at most one declaration (`:rc:` or
-  `:dc:`) in a single heading, paragraph, list item, or table cell.
-- **Unique per document:** Every decision code must be unique across the entire
-  document—even across different sections or tables.
-- **Examples stay safe:** `:dc:` inside backticks, code blocks, blockquotes,
-  HTML, or Markdown links is ignored.
-
-??? warning "Not supported inside admonitions or collapsible blocks"
-    You **cannot** declare a decision inside an admonition (`!!!`), a
-    collapsible details block (`???` / `???+`), or a four-space-indented
-    loose-list paragraph. Use a **reference** ([`:dr:`](#dr)) to mention an
-    existing decision inside an admonition instead.
+`:dc:` follows the same [shared declaration rules](#shared-rules) as `:rc:`
+(requires typed frontmatter, one declaration per element, unique across the
+document, and ignored inside admonitions or protected regions).
 
 #### Code format
 
@@ -215,17 +181,17 @@ Keep these rules in mind when placing `:dc:`:
 
 ### `:td:` - Term Declaration { #td }
 
-Think of `:td:` as a **glossary entry with a permanent global address**. You
-define a shared domain term once—like *Account* or *Task list*—and any page in
-the repository can link to it with [`:tr:`](#tr) without knowing which file it
+Think of `:td:` as a **glossary entry with a permanent global address**. Define
+a shared domain term once—like *Account* or *Task list*—and any page in the
+repository can link to it with [`:tr:`](#tr) without knowing which file it
 lives in.
 
 #### Where you can put `:td:`
 
-Unlike `:rc:` and `:dc:`, a `:td:` marker can **only** go at the **start of a
-heading** (any heading level H1–H6, including Setext headings). Everything
-underneath that heading—including deeper subheadings—becomes the term's
-definition until the next heading of the same or higher level.
+Unlike `:rc:` and `:dc:`, `:td:` can **only** go at the **start of a heading**
+(any level H1–H6, including Setext headings). Everything underneath that
+heading—including deeper subheadings—becomes the term's definition until the
+next heading of equal or higher level.
 
 === "Ordinary Markdown page"
 
@@ -244,7 +210,7 @@ definition until the next heading of the same or higher level.
     --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:21:26"
     ```
 
-Keep these rules in mind when placing `:td:`:
+Rules specific to `:td:`:
 
 - **No frontmatter required:** Works in ordinary Markdown pages as well as
   typed specifications.
@@ -282,10 +248,9 @@ turned into a clickable anchor by `zensical_m16t`.
 
 ### `:rr:` - Requirement / Rule Reference { #rr }
 
-Think of `:rr:` as a **live link to a requirement or guideline rule** declared
-with [`:rc:`](#rc) or [`:rt:Code`](#rt). Even if the target heading is
-reworded or the file moves to another folder, `:rr:` keeps pointing to the
-right place.
+Links to a requirement or guideline rule declared with [`:rc:`](#rc) or
+[`:rt:Code`](#rt). Even if the target heading is reworded or the file moves to
+another folder, `:rr:` keeps pointing to the right place.
 
 #### How to write `:rr:`
 
@@ -316,14 +281,8 @@ right place.
         Quota enforcement implements :rr:PLAT-PRD-001/REQ-1.2-001.
     ```
 
-Keep these rules in mind when using `:rr:`:
-
 - **Where it works:** Headings, paragraphs, list items, tables, `!!!`
   admonitions, and `???` / `???+` collapsible details.
-- **Punctuation is safe:** Trailing punctuation (like `.`, `,`, `;`, or `)`) is
-  ignored automatically—`:rr:PLAT-PRD-001/REQ-1.1-001.` resolves cleanly.
-- **Examples stay safe:** `:rr:` inside backticks, code blocks, blockquotes,
-  HTML, or Markdown links stays literal text.
 - **Full ID in CLI queries:** The cross-document `<DOC-ID>/<CODE>` form (such
   as `PLAT-PRD-001/REQ-1.1-001`) is also what you pass to `m16t query graph`.
 
@@ -341,9 +300,9 @@ Keep these rules in mind when using `:rr:`:
 
 ### `:dr:` - Decision Reference { #dr }
 
-Think of `:dr:` as a **live link to a decision** declared with [`:dc:`](#dc) or
-[`:dt:Code`](#dt). Use it whenever a spec or guideline explains *why* it
-follows an earlier architectural or product choice.
+Links to a decision declared with [`:dc:`](#dc) or [`:dt:Code`](#dt). Use it
+whenever a spec or guideline explains *why* it follows an earlier architectural
+or product choice.
 
 #### How to write `:dr:`
 
@@ -366,22 +325,18 @@ follows an earlier architectural or product choice.
 
 === "Inside an admonition"
 
-    Just like `:rr:`, `:dr:` references **do** work inside `!!!` admonitions
-    and `???` / `???+` collapsible blocks:
+    Just like `:rr:`, `:dr:` references work inside `!!!` admonitions and
+    `???` / `???+` collapsible blocks:
 
     ```markdown
     !!! info
         Local persistence follows :dr:TODO-ADR-001/D1.
     ```
 
-Keep these rules in mind when using `:dr:`:
-
 - **Where it works:** Headings, paragraphs, list items, tables, `!!!`
   admonitions, and `???` / `???+` collapsible details.
-- **Wrong-kind check:** Pointing `:dr:` at a requirement or term code is a
+- **Decision targets only:** Pointing `:dr:` at a requirement or term code is a
   validation error—only decision codes (`D1`, `D2`, …) are valid targets.
-- **Examples stay safe:** `:dr:` inside backticks, code blocks, blockquotes,
-  HTML, or Markdown links stays literal text.
 
 #### Reference formats
 
@@ -396,10 +351,9 @@ Keep these rules in mind when using `:dr:`:
 
 ### `:tr:` - Term Reference { #tr }
 
-Think of `:tr:` as a **smart glossary link**. You write `:tr:<global-id>` in
-your Markdown, and when published with `zensical_m16t`, readers see the
-human-friendly preferred term (like **Task list**) as a clickable link back to
-its definition—never a raw code.
+Links to a canonical global term declared with [`:td:`](#td). When published
+with `zensical_m16t`, readers see the human-friendly preferred term (like
+**Task list**) as a clickable link back to its definition—never a raw ID.
 
 #### How to write `:tr:`
 
@@ -418,18 +372,12 @@ where the term is declared:
     --8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:18:22"
     ```
 
-Keep these rules in mind when using `:tr:`:
-
 - **Where it works:** Paragraphs, list items, tables, and ordinary headings—in
   both typed specs and ordinary Markdown pages (no frontmatter needed).
 - **No shorthand or prefixes:** Never add a document ID before a term ID, and
   never shorten it—always write all three lowercase segments.
 - **Strict casing:** Uppercase letters (`:tr:Todo.tasks.list`) are rejected,
   not normalized.
-- **Punctuation is safe:** Trailing punctuation (like `.` or `,`) stays outside
-  the ID.
-- **Examples stay safe:** `:tr:` inside backticks, code blocks, blockquotes,
-  HTML, or existing Markdown links stays literal text.
 
 #### Reference format
 
@@ -452,18 +400,13 @@ machine-checkable.
 
 ### `:rt:` - Requirements Table { #rt }
 
-Think of `:rt:Code` as a **shorthand switch for an entire table**. Instead of
-repeating `:rc:` in front of every single row, you put `:rt:Code` once in the
-top-left header cell and write plain requirement codes (`REQ-001`, `BUS-001`,
-…) down the first column.
-
-#### How to use `:rt:Code`
+Put `:rt:Code` once in the top-left header cell of a Markdown table so every
+plain requirement code (`REQ-001`, `BUS-001`, …) down column 1 becomes a
+tracked requirement declaration—no need to repeat `:rc:` on every row.
 
 ```markdown title="examples/todo-app/specs/brds/001-freemium-todo-platform.md" linenums="16"
 --8<-- "examples/todo-app/specs/brds/001-freemium-todo-platform.md:16:22"
 ```
-
-Keep these rules in mind when using `:rt:Code`:
 
 - **Exact header cell:** Write literally `:rt:Code` in the **first column of
   the header row**. Putting `:rt:` in any other column or row is a validation
@@ -473,12 +416,10 @@ Keep these rules in mind when using `:rt:Code`:
   header, non-empty on every row). Other columns (`Requirement`, `Priority`,
   `Acceptance criteria`, `Status`) are optional for validation—though
   `m16t requirements add` writes that 6-column layout by default.
-- **Placement under a heading:** Place the table directly under `## Requirements`
-  (for a single unscoped table) or directly under a [`:rcs:`](#rcs) heading
-  (for scoped tables), with no intervening subheadings.
-- **One mode per document:** Use either one unscoped requirements table or
-  multiple `:rcs:`-scoped tables—do not mix both modes or put two unscoped
-  tables in the same document.
+- **Heading ownership:** Place a single unscoped table directly under
+  `## Requirements`, or split into multiple scoped tables under [`:rcs:`](#rcs)
+  headings (with no intervening subheadings). Do not mix scoped and unscoped
+  tables or put two unscoped tables in one document.
 - **Not for guidelines:** In `guide-eng` and `guide-design`, plain table codes
   cannot substitute for explicit `:rc:R001` declarations.
 
@@ -490,25 +431,20 @@ Keep these rules in mind when using `:rt:Code`:
 
 ### `:dt:` - Decisions Table { #dt }
 
-Think of `:dt:Code` as the **decision equivalent of `:rt:Code`**. Put
-`:dt:Code` once in the top-left header cell of a table, and every plain
-decision code (`D1`, `D2`, …) in the first column becomes a tracked decision
+Put `:dt:Code` once in the top-left header cell of a Markdown table so every
+plain decision code (`D1`, `D2`, …) down column 1 becomes a tracked decision
 declaration.
-
-#### How to use `:dt:Code`
 
 ```markdown title="examples/todo-app/specs/adrs/001-offline-storage.md" linenums="23"
 --8<-- "examples/todo-app/specs/adrs/001-offline-storage.md:23:27"
 ```
 
-Keep these rules in mind when using `:dt:Code`:
-
 - **Exact header cell:** Write literally `:dt:Code` in the **first column of
   the header row**. Putting `:dt:` in any other column or row is a validation
   error.
 - **Flexible columns:** Unlike `:rt:Code`, a decisions table does not require a
-  `Reasoning` column or a `## Requirements` heading—choose whatever columns
-  fit your ADR or spec (for example `Decision`, `Rationale`, `Status`).
+  `Reasoning` column or a `## Requirements` heading—choose whatever columns fit
+  your ADR or spec (for example `Decision`, `Rationale`, `Status`).
 - **Valid decision codes:** Every row in column 1 must use a valid decision
   code (`D1`, `D2`, …) unique across the document.
 
@@ -518,11 +454,9 @@ Keep these rules in mind when using `:dt:Code`:
 
 ### `:rcs:` - Requirement / Rule Code Section { #rcs }
 
-Think of `:rcs:` as a **numbered folder inside a document**. You put
-`:rcs:<prefix> - <title>` at the start of a heading to group related
-requirements or guideline rules together.
-
-How `:rcs:` behaves depends on the document's [`type`](frontmatter.md#type):
+Place `:rcs:<prefix> - <title>` at the start of a heading to group related
+requirements or guideline rules into numbered sections. Its behavior depends on
+the document's [`type`](frontmatter.md#type):
 
 === "Specifications (`prd`, `brd`, `trd`)"
 
@@ -532,8 +466,6 @@ How `:rcs:` behaves depends on the document's [`type`](frontmatter.md#type):
     ```markdown title="examples/todo-app/specs/prds/001-platform-accounts-and-plans.md" linenums="28"
     --8<-- "examples/todo-app/specs/prds/001-platform-accounts-and-plans.md:28:35"
     ```
-
-    Rules for specification `:rcs:` sections:
 
     - **Uniform heading depth:** All `:rcs:` headings in the document must use
       the same heading level (for example H3 under `## Requirements`).
@@ -556,8 +488,6 @@ How `:rcs:` behaves depends on the document's [`type`](frontmatter.md#type):
     --8<-- "examples/todo-app/specs/guidelines/api-testing.md:13:26"
     ```
 
-    Rules for guideline `:rcs:` sections:
-
     - **Nested by heading depth:** Markdown heading levels (`##`, `###`, …)
       determine nesting—not the numeric spelling. An ordinary heading closes
       any open section at equal or higher depth.
@@ -579,13 +509,10 @@ How `:rcs:` behaves depends on the document's [`type`](frontmatter.md#type):
 
 ### <code>::: speckit-terminology</code> - Terminology Index { #speckit-terminology }
 
-Think of `::: speckit-terminology` as an **automatic glossary page**. Drop it
-into any authored Markdown page on its own line, and the
-[`zensical_m16t`](../tools/zensical.md) renderer replaces it with a sorted,
+Drop `::: speckit-terminology` onto its own line in any authored Markdown page,
+and [`zensical_m16t`](../tools/zensical.md) replaces it with a sorted,
 accessible table of every active global term declared with [`:td:`](#td)
 across your workspace—complete with links back to each canonical definition.
-
-#### How to use <code>::: speckit-terminology</code>
 
 ```markdown
 # Terminology
@@ -595,12 +522,10 @@ Shared concepts remain defined in their owning documents.
 ::: speckit-terminology
 ```
 
-Keep these rules in mind:
-
 - **Own block only:** The directive must sit on its own paragraph/block. Inline
   mentions, code blocks, and blockquotes do not expand.
-- **No duplicate registry:** It projects definitions from your canonical
-  `:td:` headings rather than copying them into a second source of truth.
+- **No duplicate registry:** Projects definitions from your canonical `:td:`
+  headings rather than creating a second registry.
 - **Explicit empty state:** If no active `:td:` declarations exist in the
   workspace, it renders a clean empty state instead of failing.
 - **Normal navigation:** Add the authored page to `nav` in `zensical.toml` like
@@ -612,13 +537,37 @@ Keep these rules in mind:
     - [Zensical renderer](../tools/zensical.md) — enabling `zensical_m16t` in
       `zensical.toml`.
 
-## Placement and protected regions
+## Shared rules { #shared-rules }
 
+These rules apply across all markers unless noted otherwise above:
+
+- **Frontmatter required for `:rc:` and `:dc:`:** Requirements, rules, and
+  decisions are only declared inside typed documents with valid
+  [`id`](frontmatter.md#id) and [`type`](frontmatter.md#type) frontmatter.
+  Global terminology (`:td:` and `:tr:`) works in ordinary Markdown without
+  frontmatter.
 - **One declaration per element:** A single heading, paragraph, list item, or
-  table cell may contain at most one declaration.
-- **No indented container declarations:** Four-space-indented bodies inside
-  admonitions, collapsible details, or loose lists do not declare requirements
-  or decisions.
+  table cell may contain at most one declaration (`:rc:` or `:dc:`).
+- **Unique per document:** Requirement, rule, and decision codes must be unique
+  across the entire document—even across different sections, tables, or
+  headings. Term IDs (`:td:`) must be unique across the entire workspace.
+- **Trailing punctuation is safe:** Punctuation immediately after a reference
+  (such as `.`, `,`, `;`, or `)`) is trimmed automatically.
 - **Protected regions:** Markers inside fenced code blocks, indented code
-  blocks, inline code spans, HTML tags/comments, blockquotes, and existing
+  blocks, inline code spans, HTML tags or comments, blockquotes, and existing
   Markdown links always remain literal text.
+
+??? warning "Declarations are not supported inside admonitions or collapsible blocks"
+    You **cannot** declare a requirement, rule, or decision (`:rc:` / `:dc:`)
+    inside an admonition (`!!!`), a collapsible details block (`???` /
+    `???+`), or a four-space-indented loose-list paragraph. The marker below is
+    ignored and treated as plain text:
+
+    ```markdown
+    !!! note
+        :rc:REQ-001 This is NOT declared as a requirement.
+    ```
+
+    To mention an existing requirement or decision inside an admonition, use a
+    **reference** ([`:rr:`](#rr) or [`:dr:`](#dr)) instead—those *are*
+    supported inside admonitions.

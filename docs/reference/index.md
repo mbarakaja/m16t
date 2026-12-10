@@ -8,7 +8,7 @@ specifications stay readable as plain text while remaining machine-checkable.
 - **[Frontmatter catalog](frontmatter.md):** Complete reference for all
   required and optional frontmatter fields, lifecycle statuses, and validation
   rules.
-- **[Markers catalog](markers.md):** Complete reference for every inline marker
+- **[Markers](markers.md):** Complete reference for every inline marker
   (`:rc:`, `:dc:`, `:rr:`, `:dr:`, `:rt:`, `:dt:`, `:rcs:`, `:td:`, `:tr:`),
   `::: speckit-terminology`, placements, and protected regions.
 

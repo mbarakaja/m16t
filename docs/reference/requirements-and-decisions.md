@@ -6,7 +6,7 @@ heading text or file paths, you can reword headings and reorganize files without
 breaking traceability.
 
 For the full list of markers, placements, and protected regions, see the
-[Markers catalog](markers.md).
+[Markers](markers.md).
 
 ## Declaring requirements and decisions
 
