@@ -18,7 +18,7 @@ rebuilding them after verification. Do not publish to registries as part of
 the GitHub-only release.
 
 Rust dependency license texts are collected in
-[THIRD_PARTY_NOTICES.txt](../packages/py.m16t.core/THIRD_PARTY_NOTICES.txt).
+[THIRD_PARTY_NOTICES.txt](https://github.com/mbarakaja/m16t/blob/HEAD/packages/py.m16t.core/THIRD_PARTY_NOTICES.txt).
 Update the inventory when the lockfile changes. The native wheel and Rust
 bundle include this file; the renderer wheel does not bundle its Python dependencies.
 
