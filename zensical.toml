@@ -1,6 +1,7 @@
 [project]
 site_name = "Markdown Specs Kit (m16t)"
 site_description = "Validate, link, and render traceable Markdown specifications."
+site_url = "https://mbarakaja.github.io/m16t/"
 repo_url = "https://github.com/mbarakaja/m16t"
 docs_dir = "docs"
 site_dir = "site"
