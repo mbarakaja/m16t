@@ -8,6 +8,7 @@ site_dir = "site"
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
+  { "How-to" = "how-to.md" },
   { "Reference" = [
     "reference/index.md",
     { "Frontmatter catalog" = "reference/frontmatter.md" },
