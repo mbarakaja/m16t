@@ -68,6 +68,10 @@ Open <http://localhost:8000/>. To check the site before submitting changes, run
 from `docs/` into `site/`. The traceability demo under `examples/zensical/`
 is a separate site and needs the renderer wheels described above.
 
+The [Documentation workflow](.github/workflows/docs.yml) checks pull requests
+targeting `main`. On pushes to `main`, it publishes the same validated build to
+[GitHub Pages](https://mbarakaja.github.io/m16t/).
+
 ## Develop
 
 ```sh

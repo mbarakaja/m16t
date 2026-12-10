@@ -52,8 +52,6 @@ jobs:
           python -m coverage xml -o coverage/python.xml
           python -m coverage report --include='*/zensical_m16t/presentation.py' --fail-under=80
           (cd examples/zensical && python -m zensical build --clean --strict)
-      - name: Verify repository documentation
-        run: python -m zensical build --clean --strict
       - name: Verify minimum standalone Python-Markdown
         run: |
           python -m venv .venv-min
