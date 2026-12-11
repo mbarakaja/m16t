@@ -3,7 +3,7 @@
 m16t adds a small set of Markdown conventions on top of standard Markdown so
 specifications stay readable as plain text while remaining machine-checkable.
 
-- **[Frontmatter catalog](frontmatter.md):** Complete reference for all
+- **[Frontmatter](frontmatter.md):** Complete reference for all
   required and optional frontmatter fields, lifecycle statuses, and validation
   rules.
 - **[Markers](markers.md):** Complete reference for every inline marker

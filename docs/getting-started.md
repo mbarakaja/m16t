@@ -142,7 +142,7 @@ All paths and globs in `m16t.toml` are relative to the workspace root.
 
 - Read the [How-to](how-to.md) guide for all ways to create specs, define
   requirements, record decisions, and write guideline rules.
-- Browse the [Frontmatter catalog](reference/frontmatter.md),
+- Browse the [Frontmatter](reference/frontmatter.md),
   [Markers](reference/markers.md), and [Documents](reference/documents/index.md)
   references.
 - Connect your editor with the [language server](tools/lsp.md) or publish a site

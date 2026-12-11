@@ -11,7 +11,7 @@ nav = [
   { "How-to" = "how-to.md" },
   { "Reference" = [
     "reference/index.md",
-    { "Frontmatter catalog" = "reference/frontmatter.md" },
+    { "Frontmatter" = "reference/frontmatter.md" },
     { "Markers" = "reference/markers.md" },
     { "Documents" = [
       "reference/documents/index.md",
