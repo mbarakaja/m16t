@@ -4,9 +4,7 @@ icon: lucide/book-open
 
 # How-to
 
-Practical guides showing how to author specifications in m16t, with links to the
-[Markers](reference/markers.md) and [Frontmatter](reference/frontmatter.md)
-references for exact syntax and validation rules.
+Practical guides showing how to author specifications in m16t.
 
 ## How to create a spec file
 
@@ -46,7 +44,7 @@ frontmatter can define requirements. Pick one approach per document and stay
 consistent—click the numbered annotations in each example to see the marker
 rules.
 
-### Requirements as headers
+### Requirements as headings
 
 When a requirement needs its own explanation or context underneath it, make it
 a heading. Put [`:rc:`](reference/markers.md#rc) at the start if you like codes
@@ -134,7 +132,7 @@ don't have to repeat the marker on every row.
 Once a single page starts accumulating a lot of requirements, one long table
 gets hard to scan. At that point, you can group related requirements into
 numbered sections with [`:rcs:`](reference/markers.md#rcs)—each section gets
-its own code (`1.1`, `1.2`, …) and its own [`:rt:Code`](reference/markers.md#rt)
+its own prefix (`1.1`, `1.2`, …) and its own [`:rt:Code`](reference/markers.md#rt)
 table, and every requirement inside follows as a sub-requirement (`REQ-1.1-001`,
 `REQ-1.2-001`, …) so related items stay grouped and distinct across the page.
 
@@ -165,5 +163,5 @@ healthy during peak hours.
 
 You're free to add any explanatory paragraphs, notes, or other Markdown content
 around your tables and between sections—it won't affect how m16t collects your
-requirements (just avoid putting subheadings between a `:rcs:` heading and its
+requirements (just avoid putting headings between a `:rcs:` heading and its
 table).
