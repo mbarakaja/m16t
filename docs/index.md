@@ -23,4 +23,5 @@ clickable links in your docs.
   query workspace snapshots directly from Python.
 
 Ready to try it? Head to [Getting started](getting-started.md) to install m16t
-and link your first specs, or browse the [Reference](reference/index.md).
+and link your first specs, check the [How-to](how-to.md) guide for authoring
+examples, or browse the [Reference](reference/index.md).
