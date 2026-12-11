@@ -1,3 +1,7 @@
+---
+icon: lucide/files
+---
+
 # Documents
 
 m16t supports seven explicit **traceability document types** declared via the

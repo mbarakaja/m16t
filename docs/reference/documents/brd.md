@@ -1,4 +1,8 @@
-# BRD (`brd`)
+---
+icon: lucide/briefcase
+---
+
+# BRD
 
 A **Business Requirements Document** (`type: brd`) captures business goals,
 commercial constraints, and high-level outcomes that downstream PRDs and TRDs
@@ -31,5 +35,5 @@ m16t requirements list specs/brds/001-freemium-todo-platform.md --json
 m16t query graph TODO-BRD-001/BUS-001 --direction downstream
 ```
 
-See [Requirements and decisions](../requirements-and-decisions.md) for table
-and section rules.
+See [How to define a requirement](../../how-to.md#how-to-define-a-requirement)
+and [Markers](../markers.md) for table and section rules.

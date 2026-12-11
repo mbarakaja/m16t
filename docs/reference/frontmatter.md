@@ -1,4 +1,8 @@
-# Frontmatter catalog
+---
+icon: lucide/file-code
+---
+
+# Frontmatter
 
 Frontmatter declares a document's identity, `type`, and metadata constraints.
 These fields control how the parser, CLI, language server, and renderer treat
@@ -6,7 +10,7 @@ the file—including which markers and validation rules apply, whether its
 declarations are active or terminal, and how it connects into the traceability
 graph.
 
-## Field summary
+## Frontmatter field catalog
 
 | Field | Required | Format | Description |
 | --- | --- | --- | --- |

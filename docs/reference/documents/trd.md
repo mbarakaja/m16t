@@ -1,4 +1,8 @@
-# TRD (`trd`)
+---
+icon: lucide/cpu
+---
+
+# TRD
 
 A **Technical Requirements Document** (`type: trd`) describes the system
 design, APIs, data models, and operational constraints that satisfy upstream
@@ -33,5 +37,5 @@ m16t requirements list specs/trds/001-platform-sync-api.md --json
 m16t query graph PLAT-TRD-001/TECH-001
 ```
 
-See [Requirements and decisions](../requirements-and-decisions.md) for table
-and section rules.
+See [How to define a requirement](../../how-to.md#how-to-define-a-requirement)
+and [Markers](../markers.md) for table and section rules.

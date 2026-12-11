@@ -1,4 +1,8 @@
-# Amendment (`amendment`)
+---
+icon: lucide/file-diff
+---
+
+# Amendment
 
 A **Specification Amendment** (`type: amendment`) records targeted additions,
 modifications, or clarifications to an existing approved specification without

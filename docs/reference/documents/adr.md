@@ -1,4 +1,8 @@
-# ADR (`adr`)
+---
+icon: lucide/scale
+---
+
+# ADR
 
 An **Architecture Decision Record** (`type: adr`) captures a concrete technical
 or architectural choice, the context behind it, and its consequences.
@@ -29,5 +33,5 @@ m16t query document TODO-ADR-001 --kind decision --json
 m16t query graph TODO-ADR-001/D1
 ```
 
-See [Requirements and decisions](../requirements-and-decisions.md) for decision
-code syntax and placement rules.
+See [How to record a decision](../../how-to.md#how-to-record-a-decision) and
+[Markers](../markers.md#dc) for decision code syntax and placement rules.

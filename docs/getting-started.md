@@ -36,9 +36,10 @@ architecture decision record (ADR), and a terminology page.
 ### 1. Define a product requirement
 
 Create `docs/export-prd.md` with required frontmatter and a `:rc:` requirement
-declaration:
+declaration (see [How to define a requirement](how-to.md#how-to-define-a-requirement)
+for all supported styles):
 
-```markdown
+```markdown title="docs/export-prd.md" linenums="1"
 ---
 id: EXPORT-PRD-001
 type: prd
@@ -59,9 +60,10 @@ A :tr:acme.orders.export allows admins to download order history as CSV.
 ### 2. Record a technical decision
 
 Create `docs/export-adr.md` with a `:dc:` decision declaration that references
-the requirement using `:rr:`:
+the requirement using `:rr:` (see
+[How to record a decision](how-to.md#how-to-record-a-decision) for more styles):
 
-```markdown
+```markdown title="docs/export-adr.md" linenums="1"
 ---
 id: EXPORT-ADR-001
 type: adr
@@ -87,7 +89,7 @@ files open directly in common spreadsheet applications.
 Create `docs/terminology.md`. Ordinary Markdown pages that only define terms do
 not need frontmatter:
 
-```markdown
+```markdown title="docs/terminology.md" linenums="1"
 # Terminology
 
 ## :td:acme.orders.export Order export
@@ -138,11 +140,10 @@ All paths and globs in `m16t.toml` are relative to the workspace root.
 
 ## Next steps
 
-- Browse the [Frontmatter catalog](reference/frontmatter.md) and
-  [Markers](reference/markers.md).
-- Explore [documents](reference/documents/index.md),
-  [requirements and decisions](reference/requirements-and-decisions.md),
-  [guidelines](reference/guidelines.md), and
-  [terminology](reference/terminology.md).
+- Read the [How-to](how-to.md) guide for all ways to create specs, define
+  requirements, record decisions, and write guideline rules.
+- Browse the [Frontmatter](reference/frontmatter.md),
+  [Markers](reference/markers.md), and [Documents](reference/documents/index.md)
+  references.
 - Connect your editor with the [language server](tools/lsp.md) or publish a site
   with the [Zensical renderer](tools/zensical.md).
