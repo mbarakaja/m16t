@@ -112,10 +112,10 @@ Outside a `:rcs:` table (for example, in an inline heading or paragraph),
       requirement or guideline rule from the same or another document.
     - [`:rt:` - Requirements Table](#rt) — declare requirements in a table
       without repeating `:rc:` on each row.
-    - [Requirements and decisions](requirements-and-decisions.md) — tables,
-      scoped sections, and cross-document references.
-    - [Guidelines and rules](guidelines.md) — writing `guide-eng` and
-      `guide-design` rules and allocating new `R001` codes.
+    - [How to define a requirement](../how-to.md#how-to-define-a-requirement) —
+      headings, paragraphs, lists, tables, and scoped sections.
+    - [How to write guideline rules](../how-to.md#how-to-write-guideline-rules) —
+      writing `guide-eng` and `guide-design` rules.
 
 ### `:dc:` - Decision Code { #dc }
 
@@ -236,8 +236,8 @@ Rules specific to `:td:`:
     - [`:tr:` - Term Reference](#tr) — link to a declared term from any page.
     - [<code>::: speckit-terminology</code>](#speckit-terminology) — render an
       automatic terminology table in Zensical.
-    - [Terminology and concepts](terminology.md) — naming, renaming, and CLI
-      term queries.
+    - [CLI reference (`m16t query terms`)](../tools/cli.md#querying-terminology) —
+      listing and inspecting terms from the command line.
 
 ## References
 
@@ -387,8 +387,8 @@ where the term is declared:
 
 ??? tip "See also"
     - [`:td:` - Term Declaration](#td) — define a canonical global term.
-    - [Terminology and concepts](terminology.md) — full terminology workflow
-      and CLI queries.
+    - [CLI reference (`m16t query terms`)](../tools/cli.md#querying-terminology) —
+      querying terms and usages from the command line.
 
 ## Structural markers
 
@@ -500,10 +500,10 @@ the document's [`type`](frontmatter.md#type):
       unsectioned rules are both allowed.
 
 ??? tip "See also"
-    - [Requirements and decisions](requirements-and-decisions.md) — scoped
-      requirement tables in PRDs, BRDs, and TRDs.
-    - [Guidelines and rules](guidelines.md) — nested Rule Code Sections and
-      `m16t write rule` allocation.
+    - [How to define a requirement](../how-to.md#requirements-per-scope) —
+      scoped requirement tables in PRDs, BRDs, and TRDs.
+    - [How to write guideline rules](../how-to.md#grouping-rules-into-sections) —
+      nested Rule Code Sections in guidelines.
 
 ## Directives
 
@@ -532,8 +532,9 @@ Shared concepts remain defined in their owning documents.
   any other page—the renderer does not create virtual pages.
 
 ??? tip "See also"
-    - [Terminology and concepts](terminology.md) — defining `:td:` terms and
-      querying them from the CLI.
+    - [`:td:` - Term Declaration](#td) — defining canonical global terms.
+    - [CLI reference (`m16t query terms`)](../tools/cli.md#querying-terminology) —
+      querying terms from the command line.
     - [Zensical renderer](../tools/zensical.md) — enabling `zensical_m16t` in
       `zensical.toml`.
 

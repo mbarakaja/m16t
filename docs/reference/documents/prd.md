@@ -1,4 +1,8 @@
-# PRD (`prd`)
+---
+icon: lucide/clipboard-list
+---
+
+# PRD
 
 A **Product Requirements Document** (`type: prd`) captures what users need, why
 it matters, and the acceptance criteria for a product capability.
@@ -37,5 +41,5 @@ m16t requirements add specs/prds/001-platform-accounts-and-plans.md \
   --acceptance "Downgrade modal lists affected lists and archives extras safely"
 ```
 
-See [Requirements and decisions](../requirements-and-decisions.md) and
-[Terminology and concepts](../terminology.md) for detailed authoring rules.
+See [How to define a requirement](../../how-to.md#how-to-define-a-requirement)
+and [Markers](../markers.md) for detailed authoring rules.

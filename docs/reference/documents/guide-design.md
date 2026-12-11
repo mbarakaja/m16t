@@ -1,4 +1,8 @@
-# Design guideline (`guide-design`)
+---
+icon: lucide/palette
+---
+
+# Design guideline
 
 A **Design Guideline** (`type: guide-design`) defines reusable UX, interaction,
 and visual design standards—optionally scoped to specific device form factors.
@@ -34,4 +38,5 @@ m16t query document guide-ux-mobile-001 --kind rule --json
 
 `m16t rules --device phone` returns both `phone`-specific rules and global
 rules (guidelines that omit `device`). See
-[Guidelines and rules](../guidelines.md) for full details.
+[How to write guideline rules](../../how-to.md#how-to-write-guideline-rules)
+for full details.

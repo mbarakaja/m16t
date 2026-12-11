@@ -142,11 +142,8 @@ All paths and globs in `m16t.toml` are relative to the workspace root.
 
 - Read the [How-to](how-to.md) guide for all ways to create specs, define
   requirements, record decisions, and write guideline rules.
-- Browse the [Frontmatter catalog](reference/frontmatter.md) and
-  [Markers](reference/markers.md).
-- Explore [documents](reference/documents/index.md),
-  [requirements and decisions](reference/requirements-and-decisions.md),
-  [guidelines](reference/guidelines.md), and
-  [terminology](reference/terminology.md).
+- Browse the [Frontmatter catalog](reference/frontmatter.md),
+  [Markers](reference/markers.md), and [Documents](reference/documents/index.md)
+  references.
 - Connect your editor with the [language server](tools/lsp.md) or publish a site
   with the [Zensical renderer](tools/zensical.md).

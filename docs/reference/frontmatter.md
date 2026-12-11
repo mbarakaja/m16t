@@ -1,3 +1,7 @@
+---
+icon: lucide/file-code
+---
+
 # Frontmatter catalog
 
 Frontmatter declares a document's identity, `type`, and metadata constraints.

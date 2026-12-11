@@ -1,4 +1,8 @@
-# Engineering guideline (`guide-eng`)
+---
+icon: lucide/wrench
+---
+
+# Engineering guideline
 
 An **Engineering Guideline** (`type: guide-eng`) defines reusable engineering
 standards, coding conventions, and testing rules.
@@ -32,5 +36,6 @@ m16t rules --type guide-eng --json
 m16t query document guide-api-001 --kind rule --json
 ```
 
-See [Guidelines and rules](../guidelines.md) for section nesting, device
-filtering, and `m16t write rule` allocation.
+See [How to write guideline rules](../../how-to.md#how-to-write-guideline-rules)
+and the [CLI reference](../../tools/cli.md#m16t-rules) for section nesting,
+device filtering, and rule allocation.

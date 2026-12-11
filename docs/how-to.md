@@ -339,5 +339,5 @@ Prevents accidental activation of neighboring buttons in narrow headers.
 ```
 
 1. **Top-level rule section (`:rcs:`):** Groups related prose and rules under a stable numeric label (`1`). See [`:rcs:` - Requirement / Rule Code Section](reference/markers.md#rcs).
-2. **Independent rule code (`:rc:`):** Rule IDs stay `R001`, `R002`, … without the section prefix—reorganizing or moving a rule to another section never breaks existing `:rr:` references. See [Guidelines and rules](reference/guidelines.md).
+2. **Independent rule code (`:rc:`):** Rule IDs stay `R001`, `R002`, … without the section prefix—reorganizing or moving a rule to another section never breaks existing `:rr:` references. See [`:rc:` - Requirement / Rule Code](reference/markers.md#rc).
 3. **Nested rule section (`:rcs:`):** Markdown heading levels (`##`, `###`, `####`) determine nesting, and you can include context-only sections or prose freely alongside rules. See [`:rcs:` - Requirement / Rule Code Section](reference/markers.md#rcs).
