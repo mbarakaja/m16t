@@ -1,0 +1,106 @@
+---
+id: MARKUP-PRD-001
+type: prd
+title: Markers
+version: 0.1.0
+owner: markup-product
+updated_at: 2026-12-12
+status: draft
+---
+
+# Markers
+
+## Problem
+
+Authors need to express requirements in the Markdown layout that fits their work, record decisions, and cite either without repeating it. Reviewers need to tell what is required or decided, why it matters, and whether a citation points to the intended item.
+
+## Users
+
+- Specification authors who write requirements, record decisions, and cite both in their documents.
+- Reviewers who compare statements, evaluate reasoning, and check that references point to the right items.
+
+## In Scope
+
+Recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, and preserving their identity across revisions; recognizing and distinguishing decisions; and recognizing and resolving references to either kind of declaration within the same document.
+
+## Out of Scope
+
+Exact marker syntax and field encoding, other requirement declaration forms, cross-document reference behavior, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
+
+## Requirements
+
+### :rcs:1.1 - Requirement declarations
+
+This section describes where authors can declare requirements and what information m16t recognizes in each declaration.
+
+| :rt:Code | Requirement | Reasoning | Status |
+| --- | --- | --- | --- |
+| REQ-1.1-001 | m16t must recognize requirements declared in **Markdown headings**. | A complex requirement can be hard to fit into a table row, list item, or single paragraph. Giving it its own Markdown section lets authors keep the statement, reasoning, examples, and supporting details together, including additional lists or tables. The headings make it clear where the requirement starts and ends. | accepted |
+| REQ-1.1-002 | m16t must distinguish headings that declare requirements from ordinary Markdown headings. | A document can contain both ordinary headings and headings that declare requirements (see :rr:REQ-1.1-001). Authors need to be able to use both without ordinary headings being treated as requirements. | in-review |
+| REQ-1.1-003 | m16t must recognize requirements declared in **Markdown lists**. | A list is a simple way to write several requirements when each fits in a short item or when the details are still taking shape. Authors can capture them without setting up a table or creating a separate section for each one. | accepted |
+| REQ-1.1-004 | m16t must distinguish list items that declare requirements from ordinary Markdown list items. | Authors can use list items for examples or notes alongside requirement declarations (see :rr:REQ-1.1-003) without those items being treated as requirements. | in-review |
+| REQ-1.1-005 | m16t must recognize requirements declared in **Markdown tables**. | A table helps authors group related requirements in one place. Each row holds one requirement, and the columns explain what each cell means. | accepted |
+| REQ-1.1-006 | m16t must distinguish tables that declare requirements from ordinary Markdown tables. | Authors can use tables for examples, comparisons, or data without those tables being treated as requirement declarations (see :rr:REQ-1.1-005). | in-review |
+| REQ-1.1-007 | m16t must recognize requirements declared in **Markdown paragraphs**. | In a document written mainly as prose, authors can choose which paragraphs declare requirements without changing how the document is organized. This keeps each requirement next to the context that explains it. | accepted |
+| REQ-1.1-008 | m16t must distinguish paragraphs that declare requirements from ordinary Markdown paragraphs. | A document can contain many paragraphs, but only some are meant to declare requirements (see :rr:REQ-1.1-007). Other paragraphs may provide background, examples, or context. Authors need to be able to use both in the same document without m16t treating ordinary prose as a requirement. | in-review |
+| REQ-1.1-009 | m16t must recognize the statement of a declared requirement. Every requirement must have a statement. | Without a statement, authors and reviewers cannot tell what is required. | in-review |
+| REQ-1.1-010 | m16t must recognize reasoning separately from the requirement statement when provided. Reasoning is optional. | Not every requirement needs a separate explanation. An author might leave out the reasoning because:<br><br>• The author or team doesn’t require it by convention.<br>• The context already makes it clear why the requirement exists.<br>• The author wants to record what’s needed now and explain why later.<br><br>Making reasoning optional gives authors flexibility. Authors and teams that want to require it can still enforce that rule in their own review process. | in-review |
+| REQ-1.1-011 | m16t must recognize a requirement’s status when provided. Status is optional and remains unset when omitted. | Not every requirement needs its own status. An author might leave it out because:<br><br>• The team reviews and approves the document as a whole, so a single document status is enough.<br>• The author wants to record the requirement now and assign a status later.<br><br>Making per-requirement status optional gives authors and teams flexibility. Teams that need a status for every requirement can still require one by their own conventions. | in-review |
+| REQ-1.1-012 | m16t must preserve a requirement’s identity across revisions to its content. | Authors need a consistent catalog over time. They may clarify a requirement’s wording, refine its scope, or incorporate feedback without intending to create a new requirement. Preserving its identity keeps existing references and review discussions tied to the same requirement as it evolves. | in-review |
+
+### :rcs:1.2 - Requirement references
+
+This section describes how m16t recognizes a reference to a requirement declared somewhere else.
+
+| :rt:Code | Requirement | Reasoning | Status |
+| --- | --- | --- | --- |
+| REQ-1.2-001 | m16t must recognize explicit requirement references even if their targets are missing. | Authors can cite a requirement without repeating its statement; a missing declaration should not hide the citation itself. | draft |
+| REQ-1.2-002 | m16t must resolve a same-document reference only to a unique matching declaration of the referenced kind. | A reference should lead readers to the exact obligation or choice the author intended to cite. | draft |
+| REQ-1.2-003 | If a same-document reference has no matching declaration or multiple matches, m16t must leave it unresolved and report which case applies. | Authors need to know whether to add or correct a target, or disambiguate competing declarations; guessing would hide the error. | draft |
+
+The resolution requirements `REQ-1.2-002` and `REQ-1.2-003` apply to both requirement and decision references.
+
+### :rcs:1.3 - Decision declarations
+
+This section describes how m16t recognizes and distinguishes decisions, including what was decided and why.
+
+| :rt:Code | Requirement | Reasoning | Status |
+| --- | --- | --- | --- |
+| REQ-1.3-001 | m16t must recognize decision declarations and distinguish them from ordinary prose and requirement declarations. | Authors need to record a choice without every statement about a choice becoming a decision. | draft |
+| REQ-1.3-002 | m16t must distinguish decisions declared in the same document, even when their titles or text match. | Authors and reviewers need to identify a particular decision without relying on its wording. | draft |
+| REQ-1.3-003 | m16t must distinguish a declared decision's outcome from its rationale when both are provided. | Readers need to tell what was decided apart from why the choice was made. | draft |
+
+### :rcs:1.4 - Decision references
+
+This section describes how m16t recognizes a reference to a decision, even if the decision cannot be found.
+
+| :rt:Code | Requirement | Reasoning | Status |
+| --- | --- | --- | --- |
+| REQ-1.4-001 | m16t must recognize explicit decision references even if their targets are missing. | Authors can cite a decision without repeating its outcome or rationale; a missing declaration should not hide the citation itself. | draft |
+
+## Acceptance Criteria
+
+- `REQ-1.1-001`: Given a requirement declared in a Markdown heading, m16t recognizes it as a requirement.
+- `REQ-1.1-002`: Given a document with a heading that declares a requirement and an ordinary heading with the same visible title, m16t treats only the declaring heading as a requirement.
+- `REQ-1.1-003`: Given requirements declared in separate Markdown list items, m16t recognizes each requirement.
+- `REQ-1.1-004`: Given a list containing a declared requirement and a note, m16t recognizes only the declaration as a requirement.
+- `REQ-1.1-005`: Given two requirements declared in a Markdown table, m16t recognizes both.
+- `REQ-1.1-006`: Given a table that declares requirements and a separate table of example data, m16t recognizes requirements only from the declaring table.
+- `REQ-1.1-007`: Given a requirement declared in a Markdown paragraph, m16t recognizes it as a requirement.
+- `REQ-1.1-008`: Given a paragraph that declares a requirement and another paragraph that explains it, m16t recognizes only the declaring paragraph as a requirement.
+- `REQ-1.1-009`: In each supported declaration form, m16t identifies the statement even if neither optional field is provided. A declaration without a statement is not valid.
+- `REQ-1.1-010`: In each supported declaration form, m16t identifies provided reasoning separately from the statement, even when status is omitted. Omitting reasoning alone does not invalidate the declaration.
+- `REQ-1.1-011`: In each supported declaration form, m16t identifies an authored status even when reasoning is omitted. An omitted status does not invalidate the declaration and remains unset rather than defaulting to draft.
+- `REQ-1.1-012`: When an author revises an existing requirement and adds a separate requirement, m16t recognizes the revision as the same catalog entry and the addition as a new one.
+- Given ordinary prose, a requirement, and two explicitly declared decisions with identical wording but distinct identities, recognize exactly two decisions and identify each separately. When an outcome and rationale are both authored, distinguish them.
+- Given explicit same-document references to a requirement and a decision, recognize both reference kinds and resolve each to the unique declaration of that kind. A declaration of the other kind does not satisfy the reference. Distinguish no eligible target from multiple eligible targets; neither case resolves.
+
+## Risks & Assumptions
+
+- A requirement's statement describes what is required, reasoning explains why it exists, and status describes where it stands. Status here belongs to the requirement, not the containing document.
+- Recognizing a reference establishes what kind of item the author intended to cite. Resolution is a separate step that can fail.
+
+## Open Questions
+
+- Which document layouts should support decision declarations?
+- Should a future scope include cross-document references?
