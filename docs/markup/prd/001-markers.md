@@ -21,13 +21,24 @@ Authors need to express requirements in the Markdown layout that fits their work
 
 ## In Scope
 
-Recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, and preserving their identity across revisions; recognizing and distinguishing decisions; recognizing requirement references to the same document or another file and verifying that their targets exist; recognizing decision references; and resolving references to either kind of declaration within the same document.
+Distinguishing requirements, decisions, and rules as distinct semantic traceable item types; recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, and preserving their identity across revisions; recognizing and distinguishing decisions; recognizing requirement references to the same document or another file and verifying that their targets exist; recognizing decision references; and resolving references to either kind of declaration within the same document.
 
 ## Out of Scope
 
 Exact marker syntax and field encoding, other requirement declaration forms, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
 
 ## Requirements
+
+### :rcs:1.0 - Traceable items
+
+This section defines the distinct kinds of traceable items m16t recognizes, their semantic meaning, and why they are separated instead of using a single generic way to tag text with a code.
+
+| :rt:Code | Requirement | Reasoning | Status |
+| --- | --- | --- | --- |
+| REQ-1.0-001 | m16t must distinguish traceable items by semantic type rather than treating all coded items as a single generic type. | Attaching a generic code to arbitrary text would let authors link passages together, but neither readers nor tools could tell what kind of statement an item represents. Distinct semantic types give each item a clear role in a specification, let teams apply different expectations to each kind, and allow tools to query, filter, and validate them meaningfully. | draft |
+| REQ-1.0-002 | m16t must recognize **requirements** as a distinct traceable item type. | A requirement means an obligation to satisfy (what must be built or true). Authors need to capture these obligations individually so teams can review, verify, and trace what is actually expected to be built or upheld. | draft |
+| REQ-1.0-003 | m16t must recognize **decisions** as a distinct traceable item type. | A decision means a choice made and why (a commitment among alternatives). A decision can shape future work and lead to one or more requirements, but the choice itself is not a requirement. Recording decisions as their own type preserves what was chosen and why without disguising past choices as requirements. | draft |
+| REQ-1.0-004 | m16t must recognize **rules** as a distinct traceable item type. | A rule means a standing standard or guideline (a reusable convention to follow). Engineering and design teams maintain conventions that apply across many documents and projects, and capturing them as rules keeps reusable guidance separate from feature-specific requirements and one-time decisions. | draft |
 
 ### :rcs:1.1 - Requirement declarations
 
@@ -89,6 +100,10 @@ These rules apply to both requirement and decision references within the same do
 
 ## Acceptance Criteria
 
+- `REQ-1.0-001`: Given a document containing a requirement, a decision, and a rule, m16t preserves each item's distinct semantic type rather than collapsing them into one generic item type.
+- `REQ-1.0-002`: Given a declared requirement, m16t classifies it as a requirement rather than a decision or a rule.
+- `REQ-1.0-003`: Given a declared decision, m16t classifies it as a decision rather than a requirement or a rule.
+- `REQ-1.0-004`: Given a declared rule, m16t classifies it as a rule rather than a requirement or a decision.
 - `REQ-1.1-001`: Given a requirement declared in a Markdown heading, m16t recognizes it as a requirement.
 - `REQ-1.1-002`: Given a document with a heading that declares a requirement and an ordinary heading with the same visible title, m16t treats only the declaring heading as a requirement.
 - `REQ-1.1-003`: Given requirements declared in separate Markdown list items, m16t recognizes each requirement.
