@@ -21,11 +21,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Zensical
-        run: python -m pip install 'zensical==0.0.71'
+      - name: Build and install documentation dependencies
+        run: |
+          python -m pip install build maturin patchelf 'zensical==0.0.71'
+          maturin build --locked --release --manifest-path packages/py.m16t.core/Cargo.toml --out dist
+          python -m build packages/py.zensical.m16t --wheel --outdir dist
+          python -m pip install dist/*.whl
+          python -m pip check
       - name: Build and validate site
         run: python -m zensical build --clean --strict
       - name: Upload Pages artifact
