@@ -32,6 +32,7 @@ Every requirement table pairs two distinct perspectives:
 - **Can someone test the Requirement?** Once syntax is chosen in a TRD, a tester should be able to tell clearly what passes and what fails without guessing.
 - **Does the Reasoning explain the human value?** If a requirement is about a tool feature (like recognizing references), explain why the *tool* needs to do it—not something users could already do in plain text.
 - **Does each row own its own meaning?** Put a concept's definition and justification on its own row rather than repeating the same list of definitions across multiple rows.
+- **Split distinct behaviors and failure modes.** If writing the Acceptance Criterion forces you to test several different outcomes in one check (such as both missing targets and ambiguous matches), split the requirement into smaller rows. Each row should be easy to review, test, and cite on its own.
 
 ## Writing style
 

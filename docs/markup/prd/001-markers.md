@@ -21,7 +21,7 @@ Authors need to express requirements in the Markdown layout that fits their work
 
 ## In Scope
 
-Distinguishing requirements, decisions, and rules as distinct semantic traceable item types; recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing decisions declared in Markdown headings, tables, list items, and paragraphs, identifying their required outcome and any rationale or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing requirement references to the same document or another file and verifying that their targets exist; recognizing decision references; and resolving references to either kind of declaration within the same document.
+Distinguishing requirements, decisions, and rules as distinct semantic traceable item types; recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing decisions declared in Markdown headings, tables, list items, and paragraphs, identifying their required outcome and any rationale or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing requirement and decision references to the same document or another file, verifying that their targets exist, and resolving each reference only when a single matching declaration of the right kind exists.
 
 ## Out of Scope
 
@@ -62,14 +62,15 @@ This section describes where authors can declare requirements and what informati
 
 ### :rcs:1.2 - Requirement references
 
-This section describes how m16t recognizes references to requirements in the same document or another file, distinguishes them from ordinary mentions, and verifies that referenced requirements exist.
+This section describes how m16t recognizes references to requirements in the same document or another file, distinguishes them from ordinary mentions, verifies that referenced requirements exist, and resolves them unambiguously.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
 | REQ-1.2-001 | m16t must recognize references to requirements declared locally in the same document. | Requirements within a document often relate to, depend on, or build on one another. Recognizing these references lets authors cite another requirement in the same document instead of repeating it, while allowing m16t to track those connections as the document evolves. | in-review |
 | REQ-1.2-002 | m16t must recognize references to requirements declared externally in another document. | Specifications often depend on requirements maintained in other documents. Recognizing external references lets authors cite those requirements without copying them, while allowing m16t to trace relationships across documents. | in-review |
 | REQ-1.2-003 | m16t must distinguish requirement references from ordinary mentions of a requirement and from literal examples (such as code blocks or inline code). | Authors need to discuss a requirement by name or code—or show reference examples—without turning ordinary prose or literal examples into citations or triggering missing-target reports. | in-review |
-| REQ-1.2-004 | m16t must verify that a referenced requirement exists and report when the target is missing. | Authors and reviewers need to know when a citation points to a requirement that was never declared, mistyped, or removed, so broken references can be fixed instead of going unnoticed. | in-review |
+| REQ-1.2-004 | m16t must verify that a referenced requirement exists and report when the target is missing. | Authors and reviewers need to know when a citation points to a requirement that was never declared, mistyped, removed, or points to a different item type, so broken references can be fixed instead of going unnoticed. | in-review |
+| REQ-1.2-005 | m16t must resolve a requirement reference only when a single matching requirement declaration exists, and leave it unresolved while reporting ambiguity when multiple match. | Authors and reviewers need every citation to lead to one clear obligation. Guessing among competing declarations would silently hide an error instead of letting authors fix the ambiguity. | draft |
 
 ### :rcs:1.3 - Decision declarations
 
@@ -93,20 +94,15 @@ This section describes where authors can declare decisions and what information 
 
 ### :rcs:1.4 - Decision references
 
-This section describes how m16t recognizes a reference to a decision, even if the decision cannot be found. See the [shared resolution rules](#rcs-15-reference-resolution) for how same-document targets are found.
+This section describes how m16t recognizes references to decisions in the same document or another file, distinguishes them from ordinary mentions, verifies that referenced decisions exist, and resolves them unambiguously.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.4-001 | m16t must recognize explicit decision references even if their targets are missing. | Authors can cite a decision without repeating its outcome or rationale; a missing declaration should not hide the citation itself. | draft |
-
-### :rcs:1.5 - Reference resolution
-
-These rules apply to both requirement and decision references within the same document.
-
-| :rt:Code | Requirement | Reasoning | Status |
-| --- | --- | --- | --- |
-| REQ-1.5-001 | m16t must resolve a same-document reference when exactly one declaration matches both the target and the referenced kind. | A reference should lead readers to the exact obligation or choice the author intended to cite. | draft |
-| REQ-1.5-002 | m16t must leave a same-document reference unresolved and report it as ambiguous when multiple declarations of the referenced kind match. | Authors need to know when more than one declaration could be the intended target so they can resolve the ambiguity. | draft |
+| REQ-1.4-001 | m16t must recognize references to decisions declared locally in the same document. | Requirements, prose, or later choices in a document often build on a decision recorded in the same file. Recognizing local decision references lets authors point back to that choice instead of repeating its outcome and rationale, while allowing m16t to track those connections as the document evolves. | draft |
+| REQ-1.4-002 | m16t must recognize references to decisions declared externally in another document. | Specifications frequently follow choices recorded in separate documents, such as an ADR. Recognizing external decision references lets authors cite the governing decision without copying its rationale, while allowing m16t to trace how decisions shape other documents. | draft |
+| REQ-1.4-003 | m16t must distinguish decision references from ordinary mentions of a decision and from literal examples (such as code blocks or inline code). | Authors need to discuss a decision by name or code—or show reference examples—without turning ordinary prose or literal examples into citations or triggering missing-target reports. | draft |
+| REQ-1.4-004 | m16t must verify that a referenced decision exists and report when the target is missing. | Authors and reviewers need to know when a citation points to a decision that was never declared, mistyped, removed, or points to a different item type, so broken references can be fixed instead of going unnoticed. | draft |
+| REQ-1.4-005 | m16t must resolve a decision reference only when a single matching decision declaration exists, and leave it unresolved while reporting ambiguity when multiple match. | Authors and reviewers need every citation to lead to one clear choice. Guessing among competing declarations would silently hide an error instead of letting authors fix the ambiguity. | draft |
 
 ## Acceptance Criteria
 
@@ -130,7 +126,8 @@ These rules apply to both requirement and decision references within the same do
 - `REQ-1.2-001`: Given a reference to a requirement declared locally in the same document, m16t recognizes it as a requirement reference and identifies the target requirement.
 - `REQ-1.2-002`: Given a reference to a requirement declared externally in another document, m16t recognizes it as a requirement reference and identifies both the target document and the target requirement.
 - `REQ-1.2-003`: Given a requirement reference, ordinary prose that mentions a non-existent requirement by name or code, and a reference written inside inline code or a code block, m16t recognizes only the actual reference as a citation and does not report the mention or literal example as a missing target.
-- `REQ-1.2-004`: Given a requirement reference whose target requirement does not exist, m16t leaves it unresolved and reports that the target is missing.
+- `REQ-1.2-004`: Given a requirement reference with no matching requirement declaration (including when only a decision matches the target), m16t leaves it unresolved and reports that the target is missing.
+- `REQ-1.2-005`: Given a requirement reference with one matching requirement declaration, m16t resolves it to that declaration. Given multiple matching requirement declarations, m16t leaves it unresolved and reports ambiguity rather than picking one.
 - `REQ-1.3-001`: Given a decision declared in a Markdown heading, m16t recognizes it as a decision.
 - `REQ-1.3-002`: Given a document with a heading that declares a decision and an ordinary heading with the same visible title, m16t treats only the declaring heading as a decision.
 - `REQ-1.3-003`: Given decisions declared in separate Markdown list items, m16t recognizes each decision.
@@ -144,8 +141,11 @@ These rules apply to both requirement and decision references within the same do
 - `REQ-1.3-011`: In each supported declaration form, m16t identifies an authored status even when rationale is omitted. An omitted status does not invalidate the declaration and remains unset rather than defaulting to a status value.
 - `REQ-1.3-012`: When an author revises an existing decision and adds a separate decision (even with matching wording), m16t recognizes the revision as the same decision and the addition as a separate one.
 - `REQ-1.3-013`: Given two decision declarations in the same document that share the same identity, m16t reports a duplicate identity.
-- `REQ-1.5-001`: Given same-document references to a requirement and a decision, m16t resolves each to its unique matching declaration of the right kind. A declaration of the other kind does not satisfy the reference.
-- `REQ-1.5-002`: Given a same-document reference with multiple matching declarations of the referenced kind, m16t leaves it unresolved and reports ambiguity rather than selecting a target.
+- `REQ-1.4-001`: Given a reference to a decision declared locally in the same document, m16t recognizes it as a decision reference and identifies the target decision.
+- `REQ-1.4-002`: Given a reference to a decision declared externally in another document, m16t recognizes it as a decision reference and identifies both the target document and the target decision.
+- `REQ-1.4-003`: Given a decision reference, ordinary prose that mentions a non-existent decision by name or code, and a reference written inside inline code or a code block, m16t recognizes only the actual reference as a citation and does not report the mention or literal example as a missing target.
+- `REQ-1.4-004`: Given a decision reference with no matching decision declaration (including when only a requirement matches the target), m16t leaves it unresolved and reports that the target is missing.
+- `REQ-1.4-005`: Given a decision reference with one matching decision declaration, m16t resolves it to that declaration. Given multiple matching decision declarations, m16t leaves it unresolved and reports ambiguity rather than picking one.
 
 ## Risks & Assumptions
 
@@ -154,4 +154,4 @@ These rules apply to both requirement and decision references within the same do
 
 ## Open Questions
 
-- Should decision references also support targets in another file?
+None.
