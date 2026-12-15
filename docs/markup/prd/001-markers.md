@@ -21,7 +21,7 @@ Authors need to express requirements in the Markdown layout that fits their work
 
 ## In Scope
 
-Distinguishing requirements, decisions, and rules as distinct semantic traceable item types; recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, and preserving their identity across revisions; recognizing and distinguishing decisions; recognizing requirement references to the same document or another file and verifying that their targets exist; recognizing decision references; and resolving references to either kind of declaration within the same document.
+Distinguishing requirements, decisions, and rules as distinct semantic traceable item types; recognizing requirements declared in Markdown headings, tables, list items, and paragraphs, identifying their required statement and any reasoning or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing decisions declared in Markdown headings, tables, list items, and paragraphs, identifying their required outcome and any rationale or status provided, preserving their identity across revisions, and reporting duplicate identities; recognizing requirement references to the same document or another file and verifying that their targets exist; recognizing decision references; and resolving references to either kind of declaration within the same document.
 
 ## Out of Scope
 
@@ -73,13 +73,23 @@ This section describes how m16t recognizes references to requirements in the sam
 
 ### :rcs:1.3 - Decision declarations
 
-This section describes how m16t recognizes and distinguishes decisions, including what was decided and why.
+This section describes where authors can declare decisions and what information m16t recognizes in each declaration.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.3-001 | m16t must recognize decision declarations and distinguish them from ordinary prose and requirement declarations. | Authors need to record a choice without every statement about a choice becoming a decision. | draft |
-| REQ-1.3-002 | m16t must distinguish decisions declared in the same document, even when their titles or text match. | Authors and reviewers need to identify a particular decision without relying on its wording. | draft |
-| REQ-1.3-003 | m16t must distinguish a declared decision's outcome from its rationale when both are provided. | Readers need to tell what was decided apart from why the choice was made. | draft |
+| REQ-1.3-001 | m16t must recognize decisions declared in **Markdown headings**. | A major product or architectural decision often needs context, alternatives considered, trade-offs, and consequences explained underneath it. Giving it its own Markdown section lets authors keep all of that supporting detail together, including lists or comparison tables, with clear boundaries. | draft |
+| REQ-1.3-002 | m16t must distinguish headings that declare decisions from ordinary Markdown headings. | A document such as an ADR or PRD contains ordinary headings for context, background, or consequences alongside headings that declare decisions (see :rr:REQ-1.3-001). Authors need to use both without ordinary headings being treated as decisions. | draft |
+| REQ-1.3-003 | m16t must recognize decisions declared in **Markdown lists**. | Some decisions are concise choices—such as format, naming, or default-behavior picks—that do not need a separate section or table. A list lets authors record a compact summary of related choices cleanly. | draft |
+| REQ-1.3-004 | m16t must distinguish list items that declare decisions from ordinary Markdown list items. | Authors frequently use lists for rejected options, trade-offs, or consequences alongside declared decisions (see :rr:REQ-1.3-003). Authors need to include those ordinary list items without them being treated as decisions. | draft |
+| REQ-1.3-005 | m16t must recognize decisions declared in **Markdown tables**. | A table lets authors group several decisions in one place alongside supporting columns—such as the outcome, rationale, trade-offs, or status—so readers can scan multiple decisions together. | draft |
+| REQ-1.3-006 | m16t must distinguish tables that declare decisions from ordinary Markdown tables. | Documents that record decisions often include option-comparison tables or benchmark data alongside decision tables (see :rr:REQ-1.3-005). Authors need to use ordinary tables without them being treated as decision declarations. | draft |
+| REQ-1.3-007 | m16t must recognize decisions declared in **Markdown paragraphs**. | In a document written mainly as prose, a single sentence may record a choice right next to the context that explains it. Recognizing decisions in paragraphs lets authors capture that choice in place without restructuring the document. | draft |
+| REQ-1.3-008 | m16t must distinguish paragraphs that declare decisions from ordinary Markdown paragraphs. | Most paragraphs in a specification provide background, context, or discussion of options rather than finalized choices (see :rr:REQ-1.3-007). Authors need ordinary prose to stay prose without m16t treating it as a decision declaration. | draft |
+| REQ-1.3-009 | m16t must recognize the outcome of a declared decision and treat a declaration without an outcome as invalid. | Without a clear outcome, authors and reviewers cannot tell what was actually decided. | draft |
+| REQ-1.3-010 | m16t must recognize rationale separately from the outcome when provided and must not reject a declaration solely because rationale is omitted. | When rationale is provided, reviewers need to tell what was decided apart from why the choice was made. However, not every decision needs a separate rationale—for example, when the surrounding context already explains the choice, when the team does not require it, or when an author records the choice first and documents trade-offs later. | draft |
+| REQ-1.3-011 | m16t must recognize a decision’s status when provided and leave it unset when omitted, without rejecting the declaration on that basis. | Some teams track individual decision states (such as proposed, approved, or superseded), while others rely on the containing document’s status or assign a status later. Making per-decision status optional—and leaving it unset when omitted—gives teams flexibility without misrepresenting an author’s intent. | draft |
+| REQ-1.3-012 | m16t must preserve a decision’s identity across revisions to its content. | Teams revisit decisions to clarify wording, document newly discovered consequences, or refine rationale without intending to record a new decision. Preserving its identity keeps existing references and review discussions tied to the same choice as it evolves, and keeps separate decisions distinct even when their wording matches. | draft |
+| REQ-1.3-013 | m16t must report when multiple decisions declared in the same document share the same identity. | Authors and reviewers need every decision in a document to be unambiguously identifiable. Allowing duplicate decision identities makes decision logs, review discussions, and citations ambiguous. | draft |
 
 ### :rcs:1.4 - Decision references
 
@@ -121,16 +131,27 @@ These rules apply to both requirement and decision references within the same do
 - `REQ-1.2-002`: Given a reference to a requirement declared externally in another document, m16t recognizes it as a requirement reference and identifies both the target document and the target requirement.
 - `REQ-1.2-003`: Given a requirement reference, ordinary prose that mentions a non-existent requirement by name or code, and a reference written inside inline code or a code block, m16t recognizes only the actual reference as a citation and does not report the mention or literal example as a missing target.
 - `REQ-1.2-004`: Given a requirement reference whose target requirement does not exist, m16t leaves it unresolved and reports that the target is missing.
-- Given ordinary prose, a requirement, and two explicitly declared decisions with identical wording but distinct identities, recognize exactly two decisions and identify each separately. When an outcome and rationale are both authored, distinguish them.
+- `REQ-1.3-001`: Given a decision declared in a Markdown heading, m16t recognizes it as a decision.
+- `REQ-1.3-002`: Given a document with a heading that declares a decision and an ordinary heading with the same visible title, m16t treats only the declaring heading as a decision.
+- `REQ-1.3-003`: Given decisions declared in separate Markdown list items, m16t recognizes each decision.
+- `REQ-1.3-004`: Given a list containing a declared decision and a rejected option note, m16t recognizes only the declaration as a decision.
+- `REQ-1.3-005`: Given two decisions declared in a Markdown table, m16t recognizes both.
+- `REQ-1.3-006`: Given a table that declares decisions and a separate table comparing options, m16t recognizes decisions only from the declaring table.
+- `REQ-1.3-007`: Given a decision declared in a Markdown paragraph, m16t recognizes it as a decision.
+- `REQ-1.3-008`: Given a paragraph that declares a decision and another paragraph that provides background, m16t recognizes only the declaring paragraph as a decision.
+- `REQ-1.3-009`: In each supported declaration form, m16t identifies the outcome even if neither optional field is provided. A declaration without an outcome is not valid.
+- `REQ-1.3-010`: In each supported declaration form, m16t identifies provided rationale separately from the outcome, even when status is omitted. Omitting rationale alone does not invalidate the declaration.
+- `REQ-1.3-011`: In each supported declaration form, m16t identifies an authored status even when rationale is omitted. An omitted status does not invalidate the declaration and remains unset rather than defaulting to a status value.
+- `REQ-1.3-012`: When an author revises an existing decision and adds a separate decision (even with matching wording), m16t recognizes the revision as the same decision and the addition as a separate one.
+- `REQ-1.3-013`: Given two decision declarations in the same document that share the same identity, m16t reports a duplicate identity.
 - `REQ-1.5-001`: Given same-document references to a requirement and a decision, m16t resolves each to its unique matching declaration of the right kind. A declaration of the other kind does not satisfy the reference.
 - `REQ-1.5-002`: Given a same-document reference with multiple matching declarations of the referenced kind, m16t leaves it unresolved and reports ambiguity rather than selecting a target.
 
 ## Risks & Assumptions
 
-- A requirement's statement describes what is required, reasoning explains why it exists, and status describes where it stands. Status here belongs to the requirement, not the containing document.
+- A requirement's statement describes what is required, reasoning explains why it exists, and status describes where it stands. Similarly, a decision's outcome describes what was decided, rationale explains why, and status describes where it stands. In both cases, status belongs to the item, not the containing document.
 - Recognizing a reference establishes what kind of item the author intended to cite. Resolution is a separate step that can fail.
 
 ## Open Questions
 
-- Which document layouts should support decision declarations?
 - Should decision references also support targets in another file?
