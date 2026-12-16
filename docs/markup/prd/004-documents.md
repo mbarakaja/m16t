@@ -1,5 +1,5 @@
 ---
-id: MARKUP-PRD-003
+id: MARKUP-PRD-004
 type: prd
 title: Documents
 version: 0.1.0
@@ -21,7 +21,7 @@ Authors need to know which kinds of Markdown documents m16t supports and when a 
 
 ## In Scope
 
-The supported document types, their purposes, and the body structures Core recognizes or constrains by type. The [documents reference](../../reference/documents/index.md) describes typical uses. Refer to the [Frontmatters PRD](002-frontmatter.md) for field validation and the [Markers PRD](001-markers.md) for requirement-recognition behavior.
+The supported document types, their purposes, and the body structures Core recognizes or constrains by type. The [documents reference](../../reference/documents/index.md) describes typical uses. Refer to the [Frontmatters PRD](003-frontmatter.md) for field validation and the [Requirements PRD](001-requirements.md) for requirement-recognition behavior.
 
 ## Out of Scope
 
