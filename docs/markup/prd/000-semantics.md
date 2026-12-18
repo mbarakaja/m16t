@@ -34,17 +34,20 @@ Standard Markdown stops at document structure. Authors have no explicit way to d
 
 ## In Scope
 
-The semantic concepts m16t must recognize and distinguish—what each concept means and why it is separate from the others:
+This document defines the **semantic concepts** that m16t must recognize in Markdown documents:
 
-- **Semantic typing:** classifying traceable items by meaning rather than treating them as generic tags.
-- **Traceable item types:** requirements, decisions, rules, and terms.
-- **Grouping and boundaries:** sections (scoped vs. organizational) and ordinary Markdown as untracked content.
-- **Scope and identity:** stable item identity, document-local scope, and workspace-global scope.
-- **References:** explicit, semantically typed citations to traceable items.
+- Why m16t distinguishes content by explicit semantic meaning rather than generic tags or document structure alone.
+- Which specification concepts m16t recognizes as distinct semantic types, and what each concept means.
+- The conceptual boundary between semantic content and ordinary Markdown.
 
 ## Out of Scope
 
-How and where these concepts are authored, structured, or validated: Markdown declaration layouts and item-specific validation (see the [Requirements PRD](001-requirements.md) and [Decisions PRD](002-decisions.md)), metadata and document lifecycle rules (see the [Frontmatters PRD](003-frontmatter.md)), which document types allow which items (see the [Documents PRD](004-documents.md)), concrete marker syntax, workspace graph representation, CLI and LSP interfaces, and rendering.
+This document explicitly does **not** cover:
+
+- **Authoring forms and item-specific rules** — how or where items are declared, optional fields, and item-level validation (see the [Requirements PRD](001-requirements.md) and [Decisions PRD](002-decisions.md)).
+- **Document metadata and document types** — frontmatter fields, lifecycle states, and document-type rules (see the [Frontmatters PRD](003-frontmatter.md) and [Documents PRD](004-documents.md)).
+- **Concrete syntax and parsing** — exact marker tokens, identifier formats, and grammar rules.
+- **Downstream tooling and outputs** — workspace graph representation, CLI and LSP behavior, and rendering.
 
 ## Requirements
 
