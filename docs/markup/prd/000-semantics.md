@@ -129,12 +129,6 @@ This section defines what explicit citations mean semantically across the langua
 - `REQ-1.4-001`: Given a reference to a local item in the same document and a reference to an item in another document, m16t recognizes both as explicit citations identifying their respective targets.
 - `REQ-1.4-002`: Given a reference of one semantic kind whose target identifier belongs only to a declaration of an incompatible semantic kind, m16t does not resolve it and reports a target mismatch/missing target.
 
-## Risks & Assumptions
-
-- This document defines conceptual meaning and semantic distinctions; concrete syntax, declaration forms, and document-type rules are specified in sibling PRDs and TRDs.
-- **Scope boundaries** (`REQ-1.1-005`) and **open questions** (`REQ-1.1-006`) are intentional target concepts not yet implemented in `m16t-core`.
-- A requirement, decision, rule, or global term is identified by its declared semantic identity rather than by file paths, heading titles, or prose wording.
-
 ## Open Questions
 
-- Should **requirements** and **rules** have strictly separate reference types, or should they share a single reference family (as in the current implementation) where compatibility is distinguished by the target document's type?
+- Should citing a requirement and citing a rule use strictly separate reference types, or share a single reference type?
