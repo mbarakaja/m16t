@@ -49,6 +49,16 @@ This document explicitly does **not** cover:
 - **Concrete syntax and parsing** — exact marker tokens, identifier formats, and grammar rules.
 - **Downstream tooling and outputs** — workspace graph representation, CLI and LSP behavior, and rendering.
 
+## Terms
+
+### :td:m16t.markup.semantic-element Semantic element
+
+A part of a Markdown document that carries explicit specification meaning (such as a :tr:m16t.markup.requirement, a :tr:m16t.markup.decision, a rule, or a reference), independently of how it is laid out or styled.
+
+### :td:m16t.markup.marker Marker
+
+A lightweight syntax token written in Markdown to declare or cite a :tr:m16t.markup.semantic-element, much like `#` marks a heading or `-` marks a list item in standard Markdown.
+
 ## Requirements
 
 ### :rcs:1.0 - Semantic typing

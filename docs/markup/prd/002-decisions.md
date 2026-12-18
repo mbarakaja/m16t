@@ -27,6 +27,12 @@ Recognizing decisions declared in Markdown headings, tables, list items, and par
 
 Core semantic definitions of traceable item types, sections, and scopes (see the [Semantics PRD](000-semantics.md)), requirements (see the [Requirements PRD](001-requirements.md)), exact marker syntax and field encoding, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
 
+## Terms
+
+### :td:m16t.markup.decision Decision
+
+A settled choice made among alternatives, together with why it was chosen. A decision can shape future work and lead to requirements, but the choice itself is not a :tr:m16t.markup.requirement.
+
 ## Requirements
 
 ### :rcs:1.1 - Decision declarations

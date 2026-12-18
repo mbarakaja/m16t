@@ -27,6 +27,12 @@ Recognizing requirements declared in Markdown headings, tables, list items, and 
 
 Core semantic definitions of traceable item types, sections, and scopes (see the [Semantics PRD](000-semantics.md)), decisions (see the [Decisions PRD](002-decisions.md)), exact marker syntax and field encoding, other requirement declaration forms, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
 
+## Terms
+
+### :td:m16t.markup.requirement Requirement
+
+An obligation that must be satisfied—something the product, system, or process must do or uphold.
+
 ## Requirements
 
 ### :rcs:1.1 - Requirement declarations
