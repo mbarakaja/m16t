@@ -84,13 +84,13 @@ This section defines each distinct :tr:m16t.markup.semantic-element that m16t mu
 
 ### :rcs:1.2 - Structural concepts
 
-This section defines how traceable items are grouped conceptually and how traceable content stays separate from ordinary Markdown.
+This section defines how semantic elements are grouped conceptually and how semantic content stays separate from ordinary Markdown.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.2-001 | m16t must recognize **sections** as a structural concept for grouping related traceable items within a document. | Long specifications and guidelines become hard to scan when every requirement or rule sits in one flat list. Sections let authors organize related items under meaningful groupings while allowing tools to understand which items belong together. | draft |
-| REQ-1.2-002 | m16t must distinguish **scoped sections**, whose items belong to and carry the section's scope as part of their identity, from **organizational sections**, which group items without coupling their identity to section placement. | In specifications such as PRDs, grouping requirements into numbered scopes helps readers tell which functional area each requirement belongs to. In reusable guidelines, however, authors reorganize sections frequently and need to move a rule between sections without breaking existing references to that rule. | draft |
-| REQ-1.2-003 | m16t must distinguish traceable content from ordinary Markdown prose, ordinary document structure, and literal examples. | Specifications mix traceable items with background context, ordinary headings, explanatory lists, comparison tables, and code examples. Keeping ordinary Markdown untracked lets authors write natural documents without accidentally declaring items or triggering broken-reference errors on examples. | draft |
+| REQ-1.2-001 | m16t must recognize **sections** as a structural concept for grouping related semantic elements within a document. | Long sets of semantic elements—whether written in tables, lists, headings, or paragraphs—are hard to organize and scan.<br><br>Grouping related elements into sections makes large specifications easier to navigate, helps authors see what is already covered so they avoid adding duplicate items by mistake, and lets static tools and AI agents pull or work with an entire related set of items together. | in-review |
+| REQ-1.2-002 | m16t must distinguish **scoped sections**, whose items belong to and carry the section's scope as part of their identity, from **organizational sections**, which group items without coupling their identity to section placement. | In specifications such as PRDs, grouping requirements into numbered scopes helps readers tell which functional area each requirement belongs to. In reusable guidelines, however, authors reorganize sections frequently and need to move a rule between sections without breaking existing references to that rule. | in-review |
+| REQ-1.2-003 | m16t must distinguish traceable content from ordinary Markdown prose, ordinary document structure, and literal examples. | Specifications mix traceable items with background context, ordinary headings, explanatory lists, comparison tables, and code examples. Keeping ordinary Markdown untracked lets authors write natural documents without accidentally declaring items or triggering broken-reference errors on examples. | in-review |
 
 ### :rcs:1.3 - Scope and identity
 
@@ -98,9 +98,9 @@ This section defines what identity and scope mean across the language.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.3-001 | m16t must give every traceable item a stable identity that persists across revisions to its wording or supporting content. | Authors routinely clarify phrasing, expand rationale, or refine details during review. Stable identity ensures that existing citations, review discussions, and traceability links remain attached to the same item as the document evolves. | draft |
-| REQ-1.3-002 | m16t must treat requirements, decisions, rules, and sections as **document-local** in scope, identified uniquely within their declaring document and qualified by that document's identity across the workspace. | Authors should not have to coordinate short requirement, decision, or rule identifiers across every file in a repository. Document-local scope keeps identifiers concise inside a file while combining them with the document's identity keeps every item unambiguous across the workspace. | draft |
-| REQ-1.3-003 | m16t must treat document identities and terms as **workspace-global** in scope, identified uniquely across all documents in a workspace. | Cross-document citations depend on each document having one unmistakable identity, and shared vocabulary loses its value if two files claim different canonical definitions for the same term. Workspace-global scope ensures every document and domain concept has a single canonical address. | draft |
+| REQ-1.3-001 | m16t must give every traceable item a stable identity that persists across revisions to its wording or supporting content. | Authors routinely clarify phrasing, expand rationale, or refine details during review. Stable identity ensures that existing citations, review discussions, and traceability links remain attached to the same item as the document evolves. | in-review |
+| REQ-1.3-002 | m16t must treat requirements, decisions, rules, and sections as **document-local** in scope, identified uniquely within their declaring document and qualified by that document's identity across the workspace. | Authors should not have to coordinate short requirement, decision, or rule identifiers across every file in a repository. Document-local scope keeps identifiers concise inside a file while combining them with the document's identity keeps every item unambiguous across the workspace. | in-review |
+| REQ-1.3-003 | m16t must treat document identities and terms as **workspace-global** in scope, identified uniquely across all documents in a workspace. | Cross-document citations depend on each document having one unmistakable identity, and shared vocabulary loses its value if two files claim different canonical definitions for the same term. Workspace-global scope ensures every document and domain concept has a single canonical address. | in-review |
 
 ### :rcs:1.4 - References
 
@@ -108,8 +108,8 @@ This section defines what explicit citations mean semantically across the langua
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.4-001 | m16t must recognize **references** as explicit citations from one passage to a traceable item, whether declared in the same document or in another document in the workspace. | Specifications, decisions, guidelines, and concepts constantly build on one another. Explicit citations let authors connect related work without duplicating statements, while allowing tools to verify links and trace impact across documents. | draft |
-| REQ-1.4-002 | m16t must treat references as semantically typed so a reference resolves only to a declared item of a compatible semantic type. | Citing a decision is not the same as citing a requirement or a term. Enforcing semantic type compatibility catches mistakes where an identifier happens to exist under a different item kind instead of silently linking to the wrong kind of statement. | draft |
+| REQ-1.4-001 | m16t must recognize **references** as explicit citations from one passage to a traceable item, whether declared in the same document or in another document in the workspace. | Specifications, decisions, guidelines, and concepts constantly build on one another. Explicit citations let authors connect related work without duplicating statements, while allowing tools to verify links and trace impact across documents. | in-review |
+| REQ-1.4-002 | m16t must treat references as semantically typed so a reference resolves only to a declared item of a compatible semantic type. | Citing a decision is not the same as citing a requirement or a term. Enforcing semantic type compatibility catches mistakes where an identifier happens to exist under a different item kind instead of silently linking to the wrong kind of statement. | in-review |
 
 ## Acceptance Criteria
 
@@ -120,7 +120,7 @@ This section defines what explicit citations mean semantically across the langua
 - `REQ-1.1-004`: Given a declared global term, m16t classifies it as a global term rather than another semantic element.
 - `REQ-1.1-005`: Given a document containing in-scope statements, out-of-scope statements, and ordinary prose, m16t distinguishes in-scope statements from out-of-scope statements and from ordinary prose.
 - `REQ-1.1-006`: Given a declared open question alongside ordinary prose and requirements, m16t classifies it as an open question rather than ordinary prose or another semantic element.
-- `REQ-1.2-001`: Given traceable items grouped under distinct sections in a document, m16t associates each item with its enclosing section.
+- `REQ-1.2-001`: Given semantic elements grouped under distinct sections in a document, m16t associates each element with its enclosing section.
 - `REQ-1.2-002`: Given items in a scoped section and a rule moved between two organizational sections, m16t ties the scoped items' identities to their section scope while preserving the moved rule's identity unchanged.
 - `REQ-1.2-003`: Given a document containing declared items alongside ordinary prose, ordinary headings/lists/tables, and literal examples inside code blocks or inline code, m16t recognizes only the declared traceable items and leaves ordinary Markdown and literal examples untracked.
 - `REQ-1.3-001`: When an author revises the wording or supporting details of an existing traceable item without changing its identity, m16t recognizes it as the same item.
