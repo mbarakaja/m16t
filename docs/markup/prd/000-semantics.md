@@ -69,16 +69,18 @@ This section explains why m16t classifies traceable items by semantic meaning ra
 | --- | --- | --- | --- |
 | REQ-1.0-001 | m16t must distinguish traceable items by semantic type rather than treating all coded items as a single generic type. | Attaching a generic code to arbitrary text would let authors link passages together, but neither readers nor tools could tell what kind of statement an item represents.<br><br>Distinct semantic types give every declared :tr:m16t.markup.semantic-element a clear role (such as a :tr:m16t.markup.requirement, a :tr:m16t.markup.decision, a rule, or an open question), let teams apply different expectations to each kind, and allow tools to query, filter, and validate them meaningfully.<br><br>For example, in HTML, using generic `<div>` tags with IDs lets you target elements, whereas semantic elements such as `<header>`, `<nav>`, and `<table>` make each element's role explicit to readers and tools. | accepted |
 
-### :rcs:1.1 - Traceable items
+### :rcs:1.1 - Semantic elements
 
-This section defines each distinct traceable item type in m16t and why keeping them separate matters.
+This section defines each distinct :tr:m16t.markup.semantic-element that m16t must support and why keeping them separate matters.
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.1-001 | m16t must recognize **requirements** as a distinct traceable item type. | A requirement means an obligation to satisfy (what must be built or true). Authors need to capture these obligations individually so teams can review, verify, and trace what is actually expected to be built or upheld. | in-review |
-| REQ-1.1-002 | m16t must recognize **decisions** as a distinct traceable item type. | A decision means a choice made and why (a commitment among alternatives). A decision can shape future work and lead to one or more requirements, but the choice itself is not a requirement. Recording decisions as their own type preserves what was chosen and why without disguising past choices as requirements. | in-review |
-| REQ-1.1-003 | m16t must recognize **rules** as a distinct traceable item type. | A rule means a standing standard or guideline (a reusable convention to follow). Engineering and design teams maintain conventions that apply across many documents and projects, and capturing them as rules keeps reusable guidance separate from feature-specific requirements and one-time decisions. | in-review |
-| REQ-1.1-004 | m16t must recognize **terms** as a distinct traceable item type. | A term means a shared domain concept with a single canonical definition. Specifications and guides rely on consistent vocabulary across a project, and treating terms as their own type lets teams define a concept once and refer to it everywhere without mixing glossary definitions into requirements, decisions, or rules. | draft |
+| REQ-1.1-001 | m16t must recognize **requirements** as a distinct :tr:m16t.markup.semantic-element. | A :tr:m16t.markup.requirement means an obligation to satisfy (what must be built or true). Authors need to capture these obligations individually so teams can review, verify, and trace what is actually expected to be built or upheld. | in-review |
+| REQ-1.1-002 | m16t must recognize **decisions** as a distinct :tr:m16t.markup.semantic-element. | A :tr:m16t.markup.decision means a choice made and why (a commitment among alternatives). A decision can shape future work and lead to one or more requirements, but the choice itself is not a requirement. Recording decisions as their own type preserves what was chosen and why without disguising past choices as requirements. | in-review |
+| REQ-1.1-003 | m16t must recognize **rules** as a distinct :tr:m16t.markup.semantic-element. | A rule means a standing standard or guideline (a reusable convention to follow). Engineering and design teams maintain conventions that apply across many documents and projects, and capturing them as rules keeps reusable guidance separate from feature-specific requirements and one-time decisions. | in-review |
+| REQ-1.1-004 | m16t must recognize **global terms** as a distinct :tr:m16t.markup.semantic-element. | A global term means a shared domain concept with a single canonical definition across a workspace. Specifications and guides rely on consistent vocabulary across a project, and treating terms as their own element lets teams define a concept once and cite it everywhere without mixing glossary definitions into requirements, decisions, or rules. | in-review |
+| REQ-1.1-005 | m16t must recognize **scope boundaries** (distinguishing **in-scope** from **out-of-scope** statements) as distinct semantic elements. | Specifications define not only what will be built, but also what is intentionally excluded. Recognizing in-scope and out-of-scope statements explicitly lets reviewers, static tools, and AI agents tell what falls inside or outside a specification without guessing from prose. | in-review |
+| REQ-1.1-006 | m16t must recognize **open questions** as a distinct :tr:m16t.markup.semantic-element. | Specifications naturally carry unresolved questions while work is in progress. Treating open questions as their own element lets teams, static tools, and AI agents track unresolved blockers deterministically instead of missing them in prose or mistaking them for settled requirements or decisions. | in-review |
 
 ### :rcs:1.2 - Structural concepts
 
@@ -112,10 +114,12 @@ This section defines what explicit citations mean semantically across the langua
 ## Acceptance Criteria
 
 - `REQ-1.0-001`: Given a document containing a requirement, a decision, and a rule, m16t preserves each item's distinct semantic type rather than collapsing them into one generic item type.
-- `REQ-1.1-001`: Given a declared requirement, m16t classifies it as a requirement rather than a decision, rule, or term.
-- `REQ-1.1-002`: Given a declared decision, m16t classifies it as a decision rather than a requirement, rule, or term.
-- `REQ-1.1-003`: Given a declared rule, m16t classifies it as a rule rather than a requirement, decision, or term.
-- `REQ-1.1-004`: Given a declared term, m16t classifies it as a term rather than a requirement, decision, or rule.
+- `REQ-1.1-001`: Given a declared requirement, m16t classifies it as a requirement rather than another semantic element.
+- `REQ-1.1-002`: Given a declared decision, m16t classifies it as a decision rather than another semantic element.
+- `REQ-1.1-003`: Given a declared rule, m16t classifies it as a rule rather than another semantic element.
+- `REQ-1.1-004`: Given a declared global term, m16t classifies it as a global term rather than another semantic element.
+- `REQ-1.1-005`: Given a document containing in-scope statements, out-of-scope statements, and ordinary prose, m16t distinguishes in-scope statements from out-of-scope statements and from ordinary prose.
+- `REQ-1.1-006`: Given a declared open question alongside ordinary prose and requirements, m16t classifies it as an open question rather than ordinary prose or another semantic element.
 - `REQ-1.2-001`: Given traceable items grouped under distinct sections in a document, m16t associates each item with its enclosing section.
 - `REQ-1.2-002`: Given items in a scoped section and a rule moved between two organizational sections, m16t ties the scoped items' identities to their section scope while preserving the moved rule's identity unchanged.
 - `REQ-1.2-003`: Given a document containing declared items alongside ordinary prose, ordinary headings/lists/tables, and literal examples inside code blocks or inline code, m16t recognizes only the declared traceable items and leaves ordinary Markdown and literal examples untracked.
@@ -127,8 +131,9 @@ This section defines what explicit citations mean semantically across the langua
 
 ## Risks & Assumptions
 
-- This document defines conceptual meaning and scope boundaries; concrete syntax, declaration forms, and document-type rules are specified in sibling PRDs and TRDs.
-- A requirement, decision, rule, or term is identified by its declared semantic identity rather than by file paths, heading titles, or prose wording.
+- This document defines conceptual meaning and semantic distinctions; concrete syntax, declaration forms, and document-type rules are specified in sibling PRDs and TRDs.
+- **Scope boundaries** (`REQ-1.1-005`) and **open questions** (`REQ-1.1-006`) are intentional target concepts not yet implemented in `m16t-core`.
+- A requirement, decision, rule, or global term is identified by its declared semantic identity rather than by file paths, heading titles, or prose wording.
 
 ## Open Questions
 
