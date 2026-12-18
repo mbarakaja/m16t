@@ -67,7 +67,7 @@ This section explains why m16t classifies traceable items by semantic meaning ra
 
 | :rt:Code | Requirement | Reasoning | Status |
 | --- | --- | --- | --- |
-| REQ-1.0-001 | m16t must distinguish traceable items by semantic type rather than treating all coded items as a single generic type. | Attaching a generic code to arbitrary text would let authors link passages together, but neither readers nor tools could tell what kind of statement an item represents. Distinct semantic types give each item a clear role in a specification, let teams apply different expectations to each kind, and allow tools to query, filter, and validate them meaningfully. | in-review |
+| REQ-1.0-001 | m16t must distinguish traceable items by semantic type rather than treating all coded items as a single generic type. | Attaching a generic code to arbitrary text would let authors link passages together, but neither readers nor tools could tell what kind of statement an item represents.<br><br>Distinct semantic types give every declared :tr:m16t.markup.semantic-element a clear role (such as a :tr:m16t.markup.requirement, a :tr:m16t.markup.decision, a rule, or an open question), let teams apply different expectations to each kind, and allow tools to query, filter, and validate them meaningfully.<br><br>For example, in HTML, using generic `<div>` tags with IDs lets you target elements, whereas semantic elements such as `<header>`, `<nav>`, and `<table>` make each element's role explicit to readers and tools. | accepted |
 
 ### :rcs:1.1 - Traceable items
 
