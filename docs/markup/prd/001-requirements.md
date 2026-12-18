@@ -25,7 +25,7 @@ Recognizing requirements declared in Markdown headings, tables, list items, and 
 
 ## Out of Scope
 
-Core semantic definitions of traceable item types, sections, and scopes (see the [Semantic Model PRD](000-semantic-model.md)), decisions (see the [Decisions PRD](002-decisions.md)), exact marker syntax and field encoding, other requirement declaration forms, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
+Core semantic definitions of traceable item types, sections, and scopes (see the [Semantics PRD](000-semantics.md)), decisions (see the [Decisions PRD](002-decisions.md)), exact marker syntax and field encoding, other requirement declaration forms, document-type and frontmatter rules, implementation, CLI and LSP interfaces, and rendering.
 
 ## Requirements
 

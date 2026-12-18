@@ -25,7 +25,7 @@ The supported frontmatter fields, required and optional values, accepted syntax,
 
 ## Out of Scope
 
-Document type purposes and body structure (see the [Documents PRD](004-documents.md)), core semantic concepts (see the [Semantic Model PRD](000-semantic-model.md)), body marker syntax and requirement/decision recognition (see the [Requirements PRD](001-requirements.md) and [Decisions PRD](002-decisions.md)), discovery configuration, CLI or LSP behavior, and rendering.
+Document type purposes and body structure (see the [Documents PRD](004-documents.md)), core semantic concepts (see the [Semantics PRD](000-semantics.md)), body marker syntax and requirement/decision recognition (see the [Requirements PRD](001-requirements.md) and [Decisions PRD](002-decisions.md)), discovery configuration, CLI or LSP behavior, and rendering.
 
 ## Requirements
 

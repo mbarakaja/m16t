@@ -10,9 +10,9 @@ single tool.
 PRDs define the observable authoring behavior and guarantees of the markup
 language, independent of exact token syntax:
 
-- **[Semantic Model (`MARKUP-PRD-000`)](prd/000-semantic-model.md):** Core
-  concepts, traceable item types, sections, scope and identity, and
-  relationship semantics.
+- **[Semantics (`MARKUP-PRD-000`)](prd/000-semantics.md):** Core
+  semantic concepts, traceable item types, sections, scope and identity, and
+  references.
 - **[Requirements (`MARKUP-PRD-001`)](prd/001-requirements.md):** Requirement
   declaration forms, fields, identity, and references.
 - **[Decisions (`MARKUP-PRD-002`)](prd/002-decisions.md):** Decision
