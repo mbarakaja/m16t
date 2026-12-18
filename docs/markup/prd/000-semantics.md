@@ -27,10 +27,10 @@ Standard Markdown stops at document structure. Authors have no explicit way to d
 
 ## Users
 
-- Specification and guideline authors who choose how to express obligations, choices, standards, domain terms, and groupings in their documents.
-- Reviewers who evaluate whether statements, rationale, and citations are consistent and unambiguous.
-- Downstream tool authors (CLI, language server, renderer) who rely on deterministic extraction for validation, querying, and presentation.
-- Teams and AI agents that consume specifications and need clear semantic boundaries to distinguish requirements, decisions, rules, and terms from ordinary prose.
+- **Authors** who write specifications and guidelines and want to explicitly declare what different passages represent without leaving Markdown.
+- **Readers and reviewers** who need to tell what each part of a document means—and what is binding versus ordinary prose—without guessing from wording or layout.
+- **Static tools and their builders** (such as validators, editors, and renderers) that rely on deterministic extraction to check, index, trace, and present specification content.
+- **AI agents** that read and work from specifications and benefit from explicit meaning rather than inferring intent from prose and layout.
 
 ## In Scope
 
