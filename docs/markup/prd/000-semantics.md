@@ -23,9 +23,7 @@ In HTML and Markdown, elements such as headings, lists, tables, and paragraphs a
 
 ## Problem
 
-In standard Markdown, authors cannot give parts of a document meaning beyond structural elements such as headings, lists, tables, and paragraphs. They have no explicit way to declare that a passage represents a requirement, a decision, a rule, or a term—or to distinguish those items from ordinary prose.
-
-Because of this limitation, static tools and AI agents cannot deterministically extract semantic content from a document. Without explicit declarations, tools have nothing reliable to validate, index, or trace, and AI agents are forced to infer intent from wording and layout—making it easy to confuse binding requirements or settled decisions with ordinary background context.
+Standard Markdown stops at document structure. Authors have no explicit way to declare that a passage is a requirement, a decision, a rule, or a term, or to separate those items from ordinary prose. Without explicit declarations, static tools cannot deterministically extract, validate, or trace specification content, and AI agents are forced to guess intent from wording and layout.
 
 ## Users
 
