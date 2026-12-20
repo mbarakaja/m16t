@@ -472,24 +472,18 @@ In `zensical.toml`:
 # css         = true          # inject metadata and badge styling
 ```
 
-Supported release targets are Linux x86_64 and macOS Intel/Apple Silicon.
-Windows is currently unsupported and excluded from release artifacts and
-acceptance matrices.
-
-The renderer requires Python 3.11+, Markdown 3.7+, and
-`m16t-core==0.0.1`. Install matching binding and renderer wheels from the same
-release. An old native response without terminology data is rejected explicitly;
-it cannot silently produce an empty terminology index.
+With Zensical already installed, install the extension from PyPI once published:
 
 ```sh
-python -m pip install ./m16t_core-0.0.1-*.whl ./zensical_m16t-0.0.1-py3-none-any.whl
+python -m pip install zensical-m16t
 ```
 
-Choose the native wheel matching your Python version, operating system, and
-architecture. Release assets are published at
-<https://github.com/mbarakaja/m16t/releases>.
-Consumers using a Git source must also supply the compatible native wheel;
-changing only the renderer's Git tag does not install that dependency.
+The renderer requires Python 3.11 or later, Markdown 3.7 or later, and the same
+release of `m16t-core`. Pip selects the native wheel for your platform. The
+PyPI release matrix covers standard CPython 3.11–3.14 on macOS Intel and Apple
+Silicon, Windows x64, and Linux x86-64 and ARM64 (glibc 2.17+ or musl 1.2+).
+An old native response without terminology data is rejected explicitly; it
+cannot silently produce an empty terminology index.
 
 ## Develop
 

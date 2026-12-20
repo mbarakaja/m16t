@@ -2,6 +2,11 @@
 
 Python bindings for the Rust `m16t-core` traceability parser and validator.
 
+## Install
+
+Once published on PyPI, install with `python -m pip install m16t-core`.
+Pip selects a prebuilt native wheel without Zensical or `zensical-m16t`.
+
 ## API
 
 ```python
@@ -101,9 +106,9 @@ parser.
 
 ## Compatibility
 
-Supported release targets are Linux x86_64 and macOS Intel/Apple Silicon.
-Windows is currently unsupported and excluded from release artifacts and
-acceptance matrices.
+The PyPI release matrix covers standard CPython 3.11–3.14 on macOS Intel and
+Apple Silicon, Windows x64, and Linux x86-64 and ARM64 (glibc 2.17+ or musl
+1.2+).
 
 Install matching binding and renderer releases.
 `zensical-m16t` rejects a native response without terminology collections

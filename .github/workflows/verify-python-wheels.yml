@@ -1,0 +1,69 @@
+name: Verify Python wheels
+
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      published:
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+    name: ${{ matrix.platform }} / CPython ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: runner.os != 'Linux'
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        if: '!inputs.published'
+        with:
+          name: renderer-wheel
+          path: dist/renderer
+      - uses: actions/download-artifact@v4
+        if: '!inputs.published'
+        with:
+          name: core-${{ matrix.platform }}
+          path: dist/core
+      - name: Install, parse, and build a strict Zensical site
+        shell: bash
+        env:
+          PYTHON_VERSION: ${{ matrix.python }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          LINUX_IMAGE: ${{ matrix.image }}
+          KEEP_EXAMPLE: ${{ matrix.platform == 'manylinux_2_17_x86_64' && matrix.python == '3.12' }}
+          PUBLISHED: ${{ inputs.published }}
+        run: |
+          args=("$RELEASE_VERSION")
+          if [[ "$PUBLISHED" == false ]]; then
+            args+=(--local dist)
+            if [[ "$KEEP_EXAMPLE" == true ]]; then args+=(--site-output dist/example-site); fi
+          fi
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            docker run --rm -v "$PWD:/io" -w /io "$LINUX_IMAGE" \
+              bash scripts/linux_python_wheels.sh verify "$PYTHON_VERSION" "${args[@]}"
+          else
+            python scripts/verify_python_wheels.py "${args[@]}"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.published && matrix.platform == 'manylinux_2_17_x86_64' && matrix.python == '3.12' }}
+        with:
+          name: example-site
+          path: dist/example-site
+          if-no-files-found: error

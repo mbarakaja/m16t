@@ -6,16 +6,15 @@ the [`zensical_m16t`](zensical.md) extension builds on top of it.
 
 ## Install
 
-Install the native wheel matching your platform and Python version (3.11–3.14)
-from [GitHub Releases](https://github.com/mbarakaja/m16t/releases), or build
-locally with `maturin`:
+Once the PyPI release is available, install the native bindings on their own:
 
 ```sh
-maturin develop --manifest-path packages/py.m16t.core/Cargo.toml
+python -m pip install m16t-core
 ```
 
-Supported release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline),
-macOS Intel, and macOS Apple Silicon.
+Neither Zensical nor `zensical-m16t` is required. Pip chooses a prebuilt wheel
+on [supported platforms](zensical.md#supported-platforms). To build locally
+from a checkout instead, run `maturin develop --manifest-path packages/py.m16t.core/Cargo.toml`.
 
 ## Parsing and indexing API
 

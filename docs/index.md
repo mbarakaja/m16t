@@ -22,6 +22,9 @@ clickable links in your docs.
 - **[Python bindings (`m16t_core`)](tools/python.md):** Parse documents and
   query workspace snapshots directly from Python.
 
+See the [Zensical project](zensical/index.md) for the extension and its release
+process.
+
 Ready to try it? Head to [Getting started](getting-started.md) to install m16t
 and link your first specs, check the [How-to](how-to.md) guide for authoring
 examples, or browse the [Reference](reference/index.md).

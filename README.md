@@ -35,14 +35,16 @@ required. See the [documentation](docs/index.md) for syntax, optional
 
 ## Render with Zensical
 
-Download the native wheel matching your system and CPython version (3.11–3.14)
-and the universal renderer wheel from the same release. In a fresh virtual
-environment, with only the matching native wheel in the current directory:
+Once the PyPI release is available, install the extension in an environment
+that already has Zensical:
 
 ```sh
-python -m pip install ./m16t_core-0.0.1-*.whl ./zensical_m16t-0.0.1-py3-none-any.whl zensical
+python -m pip install zensical-m16t
 python -m pip check
 ```
+
+Pip selects the matching `m16t-core` wheel automatically. No Rust, Cargo, CLI,
+or language server is required. See the [platform matrix](docs/tools/zensical.md#supported-platforms).
 
 Enable `zensical_m16t` in your site configuration. See the
 [renderer guide](packages/py.zensical.m16t/README.md) and
@@ -59,14 +61,15 @@ From the repository root, with Python 3.12:
 ```sh
 python3.12 -m venv .venv-docs
 . .venv-docs/bin/activate
-python -m pip install 'zensical==0.0.71'
+python -m pip install 'zensical==0.0.71' zensical-m16t
 python -m zensical serve
 ```
 
 Open <http://localhost:8000/>. To check the site before submitting changes, run
 `python -m zensical build --clean --strict`. This builds the repository docs
-from `docs/` into `site/`. The traceability demo under `examples/zensical/`
-is a separate site and needs the renderer wheels described above.
+from `docs/` into `site/`. To preview from a checkout before the PyPI release,
+build and install the local wheels using the steps below. The traceability
+demo under `examples/zensical/` is a separate site.
 
 The [Documentation workflow](.github/workflows/docs.yml) checks pull requests
 targeting `main`. On pushes to `main`, it publishes the same validated build to

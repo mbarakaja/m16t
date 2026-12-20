@@ -7,24 +7,32 @@ clickable links across your published site.
 
 ## Install
 
-Download two matching wheels from the same
-[GitHub Release](https://github.com/mbarakaja/m16t/releases):
-
-1. The native `m16t_core` wheel matching your OS, architecture, and CPython
-   version (3.11–3.14).
-2. The universal `zensical_m16t` wheel (`py3-none-any`).
-
-In a fresh virtual environment (with only your platform's native wheel in the
-current directory):
+With Zensical already installed, use the following once the PyPI release is
+available:
 
 ```sh
-python -m pip install ./m16t_core-0.0.1-*.whl ./zensical_m16t-0.0.1-py3-none-any.whl zensical
+python -m pip install zensical-m16t
 python -m pip check
 ```
 
-Supported release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline),
-macOS Intel, and macOS Apple Silicon. Always keep `m16t_core` and
-`zensical_m16t` on the exact same release version.
+The extension is a pure Python wheel that pins `m16t-core` to its own release
+version. Pip selects a compatible native wheel automatically; you do not need
+Rust, Cargo, the m16t CLI, or the LSP. If you only need the Rust engine from
+Python, [install `m16t-core` on its own](python.md#install).
+
+## Supported platforms
+
+The PyPI release matrix covers standard CPython **3.11, 3.12, 3.13, and 3.14**:
+
+| Platform | Architectures |
+| --- | --- |
+| macOS | Intel (x86-64) and Apple Silicon (arm64) |
+| Linux (glibc 2.17+) | x86-64 and ARM64 |
+| Linux (musl 1.2+) | x86-64 and ARM64 |
+| Windows | x64 |
+
+Use an up-to-date pip to recognize the wheel tags. Other platforms, other
+interpreters, and free-threaded CPython are outside the tested matrix.
 
 ## Configuration
 
@@ -50,6 +58,13 @@ strict = true
 A complete runnable demo site lives in `examples/zensical/` in the repository.
 
 ## How content is rendered
+
+Zensical loads `zensical_m16t` as a Python-Markdown extension. The extension
+passes Markdown documents to `m16t_core`, whose PyO3 bindings return the Rust
+engine's parsed records and workspace index as JSON. The Rust engine owns
+parsing, validation, and reference resolution; the extension uses that data
+in Markdown's rendering pipeline to insert anchors and links and report
+errors. It never shells out to the CLI or language server.
 
 Authored Markdown source is never modified. Only the generated HTML and derived
 navigation/TOC labels are formatted:
