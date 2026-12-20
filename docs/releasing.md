@@ -1,4 +1,4 @@
-# Releasing m16t
+# Releasing
 
 ## Prepare and test a release
 
