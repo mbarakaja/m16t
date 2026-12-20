@@ -21,7 +21,7 @@ Authors need to know which metadata identifies a traceability document, which va
 
 ## In Scope
 
-The supported frontmatter fields, required and optional values, accepted syntax, and effect on metadata and workspace eligibility. Scope is based on the [frontmatter reference](../../reference/frontmatter.md) and current Core behavior.
+The supported frontmatter fields, required and optional values, accepted syntax, and effect on metadata and workspace eligibility. Scope is based on the [frontmatter reference](../../../reference/frontmatter.md) and current Core behavior.
 
 ## Out of Scope
 

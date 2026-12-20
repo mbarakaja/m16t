@@ -6,6 +6,14 @@ repo_url = "https://github.com/mbarakaja/m16t"
 docs_dir = "docs"
 site_dir = "site"
 
+[project.plugins.redirects.redirect_maps]
+"markup/index.md" = "projects/markup/index.md"
+"markup/prd/000-semantics.md" = "projects/markup/prd/000-semantics.md"
+"markup/prd/001-requirements.md" = "projects/markup/prd/001-requirements.md"
+"markup/prd/002-decisions.md" = "projects/markup/prd/002-decisions.md"
+"markup/prd/003-frontmatter.md" = "projects/markup/prd/003-frontmatter.md"
+"markup/prd/004-documents.md" = "projects/markup/prd/004-documents.md"
+
 [project.theme]
 features = [
   "content.code.annotate",

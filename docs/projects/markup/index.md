@@ -23,4 +23,4 @@ language, independent of exact token syntax:
   traceability document types versus ordinary Markdown pages.
 
 Looking for the currently shipped syntax and examples? See the
-[Reference](../reference/index.md) documentation.
+[Reference](../../reference/index.md) documentation.
