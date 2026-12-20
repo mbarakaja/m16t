@@ -42,7 +42,7 @@ class CitationTreeprocessor(Treeprocessor):
         index = self.state.resolve()
         from_src = self.page_src_override or current_page_src(self.md)
         self._anchor_table_declarations(root, index, from_src)
-        references = self._native_references(from_src)
+        references = self._native_references(index, from_src)
         self._link_typed_references(root, index, from_src, references)
 
     @staticmethod
@@ -91,19 +91,21 @@ class CitationTreeprocessor(Treeprocessor):
                 code_el.set("id", entry.anchor)
                 code_el.text = code
 
-    def _native_references(self, from_src):
+    def _native_references(self, index, from_src):
         if not from_src:
             return defaultdict(deque)
-        try:
-            with open(
-                os.path.join(self.state.docs_dir, from_src), encoding="utf-8"
-            ) as handle:
-                text = handle.read()
-            document = importlib.import_module(
-                "zensical_m16t.native"
-            ).parse_document(from_src, text)
-        except OSError:
-            return defaultdict(deque)
+        document = index.documents.get(from_src)
+        if document is None:
+            try:
+                with open(
+                    os.path.join(self.state.docs_dir, from_src), encoding="utf-8"
+                ) as handle:
+                    text = handle.read()
+                document = importlib.import_module(
+                    "zensical_m16t.native"
+                ).parse_document(from_src, text)
+            except OSError:
+                return defaultdict(deque)
         references = defaultdict(deque)
         for reference in document.get("references", []):
             marker = ":rr:" if reference["requirement"] else ":dr:"

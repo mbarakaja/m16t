@@ -166,9 +166,14 @@ def test_real_site_term_targets_navigation_and_generated_index(tmp_path, directo
     for link in term_links:
         assert_target("terminology.md", link)
 
-    requirement = next(
+    requirement_links = [
         link for link in consumer.root.elements("a") if link.has_class("ref-ref--rc")
+    ]
+    assert requirement_links, (
+        "Expected ref-ref--rc link in consumer.md; paragraphs: "
+        + repr([p.text for p in consumer.root.elements("p")])
     )
+    requirement = requirement_links[0]
     assert_target("guides/consumer.md", requirement)
 
     search_file = next(

@@ -117,4 +117,5 @@ def current_page_src(md) -> str | None:
     if "rendering_context" not in md.preprocessors:
         return None
     context = md.preprocessors["rendering_context"]
-    return getattr(context.page, "path", None)
+    path = getattr(context.page, "path", None)
+    return path.replace("\\", "/") if isinstance(path, str) else path

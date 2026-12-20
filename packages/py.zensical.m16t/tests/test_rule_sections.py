@@ -20,7 +20,7 @@ def render(root, *, strict=True, slugify=None):
             "toc": {"permalink": True, **({"slugify": slugify} if slugify else {})},
         },
     )
-    output = parser.convert((root / "sections.md").read_text())
+    output = parser.convert((root / "sections.md").read_text(encoding="utf-8"))
     return parser, Document(output)
 
 
@@ -149,9 +149,9 @@ def test_ensure_sections_and_terms_share_utf8_crlf_source_projection(guideline_s
     """Given a term reference in a Unicode coded heading, When both marker families render together, Then their original source ranges remain aligned."""
     # Arrange
     root = guideline_sources
-    (root / "concepts.md").write_text("## :td:sample.guideline.fixture Test concept\n\nA concept owned only by this test fixture.\n")
+    (root / "concepts.md").write_text("## :td:sample.guideline.fixture Test concept\n\nA concept owned only by this test fixture.\n", encoding="utf-8")
     path = root / "sections.md"
-    path.write_bytes(path.read_text().replace("## :rcs:1 - Test documentation", "  ## :rcs:1 - Café :tr:sample.guideline.fixture").replace("\n", "\r\n").encode())
+    path.write_bytes(path.read_text(encoding="utf-8").replace("## :rcs:1 - Test documentation", "  ## :rcs:1 - Café :tr:sample.guideline.fixture").replace("\n", "\r\n").encode("utf-8"))
     before = path.read_bytes()
     # Act
     parser, page = render(root)
