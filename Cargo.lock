@@ -475,6 +475,51 @@ dependencies = [
 ]
 
 [[package]]
+name = "m16t-cli"
+version = "0.0.2"
+dependencies = [
+ "clap",
+ "m16t-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "m16t-core"
+version = "0.0.2"
+dependencies = [
+ "html-escape",
+ "regex",
+ "serde",
+ "serde_json",
+ "toml",
+ "tree-sitter",
+ "tree-sitter-md",
+ "unicase",
+]
+
+[[package]]
+name = "m16t-core-python"
+version = "0.0.2"
+dependencies = [
+ "m16t-core",
+ "pyo3",
+ "serde_json",
+]
+
+[[package]]
+name = "m16t-lsp"
+version = "0.0.2"
+dependencies = [
+ "m16t-core",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower-lsp",
+ "url",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -751,51 +796,6 @@ name = "smallvec"
 version = "1.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ba467056f1b547ed52077911161fc86985becbc60e8e1857c8a144dab0def891"
-
-[[package]]
-name = "m16t-cli"
-version = "0.0.1"
-dependencies = [
- "clap",
- "serde",
- "serde_json",
- "m16t-core",
-]
-
-[[package]]
-name = "m16t-core"
-version = "0.0.1"
-dependencies = [
- "html-escape",
- "regex",
- "serde",
- "serde_json",
- "toml",
- "tree-sitter",
- "tree-sitter-md",
- "unicase",
-]
-
-[[package]]
-name = "m16t-core-python"
-version = "0.0.1"
-dependencies = [
- "pyo3",
- "serde_json",
- "m16t-core",
-]
-
-[[package]]
-name = "m16t-lsp"
-version = "0.0.1"
-dependencies = [
- "serde",
- "serde_json",
- "m16t-core",
- "tokio",
- "tower-lsp",
- "url",
-]
 
 [[package]]
 name = "stable_deref_trait"
