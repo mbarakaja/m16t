@@ -10,6 +10,10 @@ permissions:
   contents: read
 
 jobs:
+  windows-binaries:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/windows-binaries.yml
+
   rust:
     runs-on: ubuntu-22.04
     steps:

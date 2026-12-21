@@ -1,0 +1,54 @@
+name: Windows x64 binaries
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=.
+
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      TARGET: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Build and verify the Windows ZIP
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $metadata = cargo metadata --locked --no-deps --format-version 1 | ConvertFrom-Json
+          $version = ($metadata.packages | Where-Object { $_.name -eq 'm16t-cli' }).version
+          $bundle = "m16t-${version}-windows-x86_64"
+          cargo build --locked --release --target $env:TARGET --package m16t-cli --package m16t-lsp
+
+          New-Item -ItemType Directory -Path "dist/$bundle" | Out-Null
+          Copy-Item -Path "target/$env:TARGET/release/m16t.exe", "target/$env:TARGET/release/m16t-lsp.exe", `
+            LICENSE, packages/py.m16t.core/THIRD_PARTY_NOTICES.txt -Destination "dist/$bundle"
+          Compress-Archive -Path "dist/$bundle/*" -DestinationPath "dist/$bundle.zip"
+          Expand-Archive -Path "dist/$bundle.zip" -DestinationPath tested
+          $env:M16T_TEST_CLI_PATH = (Resolve-Path tested/m16t.exe).Path
+          $env:M16T_TEST_LSP_PATH = (Resolve-Path tested/m16t-lsp.exe).Path
+          if ((& $env:M16T_TEST_CLI_PATH --version) -cne "m16t $version") {
+            throw 'Unexpected packaged CLI version'
+          }
+          if ((& $env:M16T_TEST_LSP_PATH --version) -cne "m16t-lsp $version") {
+            throw 'Unexpected packaged LSP version'
+          }
+          $report = & $env:M16T_TEST_CLI_PATH validate --root examples/zensical/docs --json | ConvertFrom-Json
+          if ($report.valid -ne $true) { throw 'Packaged CLI failed to validate the example' }
+          cargo test --locked --release --target $env:TARGET --package m16t-cli --package m16t-lsp --tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-windows-x86_64
+          path: dist/*.zip
+          if-no-files-found: error

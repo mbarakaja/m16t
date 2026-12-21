@@ -10,8 +10,19 @@ Download the CLI and LSP bundle for your platform from
 [GitHub Releases](https://github.com/mbarakaja/m16t/releases). Extract the
 archive and put `m16t` and `m16t-lsp` on your `PATH`.
 
-Supported targets: Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline), macOS Intel,
-and macOS Apple Silicon. Windows is not in the release matrix.
+Release targets: Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline), macOS Intel,
+macOS Apple Silicon, and Windows x64.
+
+On Windows x64, once the package is available in the WinGet community catalog,
+install both commands with:
+
+```powershell
+winget install --id mbarakaja.m16t --exact --source winget
+```
+
+Open a new terminal to run `m16t` and `m16t-lsp`. To update both, run the same
+command with `upgrade` instead of `install`. If WinGet cannot find the package,
+use the Windows ZIP from GitHub Releases when available.
 
 To build from source instead, use stable Rust and run:
 

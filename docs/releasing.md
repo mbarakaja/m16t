@@ -66,9 +66,69 @@ pip does not select it by default.
 
 ## GitHub Release binaries
 
-The CLI and LSP still ship separately in GitHub Releases. Their Linux x86-64
-binary baseline remains Ubuntu 22.04 (glibc 2.35); Intel and Apple Silicon macOS
-builds are separate. Download, inspect, and attach the tested archives from the
-workflow instead of rebuilding them. The archives and native wheels include
+The CLI and LSP ship together in GitHub Releases. The Linux x86-64 binary
+baseline remains Ubuntu 22.04 (glibc 2.35); Intel and Apple Silicon macOS builds
+are separate. The Windows x64 MSVC build ships as
+`m16t-<version>-windows-x86_64.zip` with both executables at the archive root.
+The archives and native wheels include
 [THIRD_PARTY_NOTICES.txt](https://github.com/mbarakaja/m16t/blob/HEAD/packages/py.m16t.core/THIRD_PARTY_NOTICES.txt);
 update that inventory when the lockfile changes.
+
+On pull requests and release runs, the Windows job extracts its ZIP, checks
+both versions, validates the example workspace, and runs the CLI and LSP
+integration suites against the extracted executables. On a tag push, the
+release workflow uploads the tested archives after CI and all four builds pass.
+It will not overwrite an existing asset with different bytes. Manual release
+workflow runs build artifacts without publishing them.
+
+## Submit or update the WinGet package
+
+Use the **public** GitHub Release ZIP, not the Actions artifact. The WinGet
+community package `mbarakaja.m16t` installs both executables. Set `$version` to
+the exact published version without the leading `v`, then run:
+
+```powershell
+$asset = "m16t-$version-windows-x86_64.zip"
+$url = "https://github.com/mbarakaja/m16t/releases/download/v$version/$asset"
+Invoke-WebRequest -Uri $url -OutFile $asset
+(Get-FileHash -Algorithm SHA256 $asset).Hash
+```
+
+1. For the first submission, use [WinGet Create](https://github.com/microsoft/winget-create)
+   (`wingetcreate new $url`) or author the version, default-locale, and installer
+   manifests directly. Set the package identifier to `mbarakaja.m16t`, the
+   publisher to `mbarakaja`, the package name to `m16t`, and the license to MIT.
+   For updates, copy the previous accepted manifests into the new version directory
+   and update `PackageVersion` in all of them, plus `InstallerUrl` and
+   `InstallerSha256` in the installer manifest. Keep the identifier and aliases
+   stable so existing users can upgrade.
+2. Check that the installer manifest describes a ZIP with two portable nested
+   files. Use the computed SHA-256 for the entire ZIP, not for either executable:
+
+   ```yaml
+   InstallerType: zip
+   NestedInstallerType: portable
+   NestedInstallerFiles:
+   - RelativeFilePath: m16t.exe
+     PortableCommandAlias: m16t
+   - RelativeFilePath: m16t-lsp.exe
+     PortableCommandAlias: m16t-lsp
+   Installers:
+   - Architecture: x64
+     InstallerUrl: <public release ZIP URL>
+     InstallerSha256: <SHA-256 of downloaded ZIP>
+   ```
+
+3. Place the files in `manifests/m/mbarakaja/m16t/<version>/` in a fork of
+   [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Run
+   `winget validate --manifest <path-to-version-directory>` on Windows, then
+   open a pull request from the fork. Do not replace the published ZIP after
+   submitting its checksum; ship a new version if the ZIP needs to change.
+4. Once the manifest is merged and listed, install on a clean Windows x64
+   machine using `winget install --id mbarakaja.m16t --exact --source winget`.
+   Open a fresh terminal and check `m16t --version` and `m16t-lsp --version`.
+   From a checkout, run `m16t validate --root examples/zensical/docs --json`
+   and confirm `"valid": true`. Launch `m16t-lsp` over stdio in a Markdown LSP
+   client and confirm the `initialize` request succeeds. With the previous
+   version installed, repeat the checks after `winget upgrade --id mbarakaja.m16t
+   --exact --source winget` when a second catalog version is available.

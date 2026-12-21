@@ -9,9 +9,26 @@ Download the `m16t` CLI and `m16t-lsp` language server archive for your platform
 from [GitHub Releases](https://github.com/mbarakaja/m16t/releases), extract it,
 and place both binaries on your `PATH`.
 
-Supported release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline),
-macOS Intel, and macOS Apple Silicon. Windows is not currently included in the
-release matrix.
+Release targets are Linux x86-64 (Ubuntu 22.04 / glibc 2.35 baseline), macOS Intel,
+macOS Apple Silicon, and Windows x64.
+
+### Install with WinGet on Windows x64
+
+Once the package is available in the WinGet community catalog, install the CLI
+and language server together:
+
+```powershell
+winget install --id mbarakaja.m16t --exact --source winget
+```
+
+Open a new terminal to pick up the `m16t` and `m16t-lsp` aliases. To update both:
+
+```powershell
+winget upgrade --id mbarakaja.m16t --exact --source winget
+```
+
+If the package is not listed yet, use the Windows ZIP from GitHub Releases when
+available.
 
 ### Build from source
 
