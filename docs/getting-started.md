@@ -52,6 +52,16 @@ m16t --version
 m16t-lsp --version
 ```
 
+If you installed with Homebrew, also check which binaries your shell runs:
+
+```sh
+command -v m16t
+command -v m16t-lsp
+```
+
+Both paths should be under `$(brew --prefix)/bin`. If an older manual install
+appears first, move Homebrew's `bin` directory ahead of it on your `PATH`.
+
 ## Create your first connected specs
 
 Create a `docs/` directory with a product requirements document (PRD), an
