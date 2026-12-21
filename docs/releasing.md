@@ -91,7 +91,9 @@ shasum -a 256 "m16t-$version-macos-arm64.tar.gz" "m16t-$version-macos-x86_64.tar
 2. Publish the formula update to the tap's `main` branch. Check the tap's
    **Test Homebrew install** workflow. Clean Apple Silicon and Intel runners
    install the formula, run `brew test`, and verify that both commands are on
-   `PATH` and report the formula version.
-3. On a Mac with the previous formula installed, run `brew update` and
-   `brew upgrade mbarakaja/tap/m16t`. Verify that `m16t --version` and
-   `m16t-lsp --version` report the new version.
+   `PATH` and report the formula version. The workflow also tests upgrades
+   when the previous formula targets a different version.
+
+The workflow verifies the formula; it does not publish it. Homebrew users
+pick up the updated formula with `brew update` and install the new binaries
+with `brew upgrade mbarakaja/tap/m16t`.
