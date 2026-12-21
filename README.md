@@ -6,7 +6,20 @@ one Rust engine across the CLI, editor language server, and Zensical renderer.
 
 ## Install
 
-Download the CLI and LSP bundle for your platform from
+On Apple Silicon or Intel macOS, install both the CLI and language server
+with Homebrew:
+
+```sh
+brew tap mbarakaja/tap
+brew trust --formula mbarakaja/tap/m16t
+brew install mbarakaja/tap/m16t
+```
+
+Homebrew 7 requires the trust step for third-party formulae. Skip it if your
+older Homebrew version doesn't have `brew trust`. To upgrade, run
+`brew update` followed by `brew upgrade mbarakaja/tap/m16t`.
+
+For a manual installation, download the CLI and LSP bundle for your platform from
 [GitHub Releases](https://github.com/mbarakaja/m16t/releases). Extract the
 archive and put `m16t` and `m16t-lsp` on your `PATH`.
 

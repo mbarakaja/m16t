@@ -5,6 +5,29 @@ Markdown specifications, and validating them from the command line.
 
 ## Install
 
+### Homebrew on macOS
+
+The [m16t tap](https://github.com/mbarakaja/homebrew-tap) installs both the CLI
+and language server on Apple Silicon and Intel Macs:
+
+```sh
+brew tap mbarakaja/tap
+brew trust --formula mbarakaja/tap/m16t
+brew install mbarakaja/tap/m16t
+```
+
+Homebrew 7 requires the trust step for third-party formulae. Skip it if your
+older Homebrew version doesn't have `brew trust`.
+
+To upgrade both tools:
+
+```sh
+brew update
+brew upgrade mbarakaja/tap/m16t
+```
+
+### GitHub Releases
+
 Download the `m16t` CLI and `m16t-lsp` language server archive for your platform
 from [GitHub Releases](https://github.com/mbarakaja/m16t/releases), extract it,
 and place both binaries on your `PATH`.
@@ -22,10 +45,11 @@ cargo install --locked --path apps/rs.m16t-cli
 cargo install --locked --path apps/rs.m16t-lsp
 ```
 
-Verify the installation:
+### Verify the installation
 
 ```sh
-m16t --help
+m16t --version
+m16t-lsp --version
 ```
 
 ## Create your first connected specs
