@@ -4,7 +4,7 @@
 
 -   **[Markup](markup/index.md)**
 
-    Requirements for m16t's Markdown syntax and traceability model.
+    Design and evolution of m16t's Markdown syntax and traceability model.
 
 -   **[Zensical](zensical-ext/index.md)**
 
