@@ -108,7 +108,7 @@ jobs:
           )
           for archive in "${archives[@]}"; do test -s "$archive"; done
 
-          if ! assets=$(gh release view "$GITHUB_REF_NAME" --json assets); then
+          if ! release=$(gh release view "$GITHUB_REF_NAME" --json assets,isDraft); then
             gh release create "$GITHUB_REF_NAME" "${archives[@]}" --verify-tag --generate-notes
             exit 0
           fi
@@ -117,19 +117,26 @@ jobs:
           missing=()
           for archive in "${archives[@]}"; do
             name="${archive##*/}"
-            asset=$(jq -c --arg name "$name" '.assets[] | select(.name == $name)' <<< "$assets")
+            asset=$(jq -c --arg name "$name" '.assets[] | select(.name == $name)' <<< "$release")
             if [[ -z "$asset" ]]; then
               missing+=("$archive")
             else
               digest=$(sha256sum "$archive" | cut -d ' ' -f 1)
               if [[ $(jq -r '.digest' <<< "$asset") != "sha256:$digest" ]]; then
-                echo "Release asset $name already exists with a different or missing digest" >&2
+                echo "Release asset $name already exists with a different or missing digest; it will not be replaced." >&2
+                echo 'Use Re-run failed jobs on the original tag run while its tested artifacts are available, not Re-run all jobs.' >&2
+                echo 'If those artifacts are gone or still conflict, release a new version.' >&2
                 exit 1
               fi
             fi
           done
           if (( ${#missing[@]} )); then
             gh release upload "$GITHUB_REF_NAME" "${missing[@]}"
+          fi
+          if jq -e '.isDraft' <<< "$release" >/dev/null; then
+            echo "Release $GITHUB_REF_NAME is still a draft; its ZIP is not public." >&2
+            echo 'Review and publish the draft in GitHub Releases, then use Re-run failed jobs on the original tag run.' >&2
+            exit 1
           fi
 
   renderer-wheel:

@@ -78,8 +78,16 @@ On pull requests and release runs, the Windows job extracts its ZIP, checks
 both versions, validates the example workspace, and runs the CLI and LSP
 integration suites against the extracted executables. On a tag push, the
 release workflow uploads the tested archives after CI and all four builds pass.
-It will not overwrite an existing asset with different bytes. Manual release
-workflow runs build artifacts without publishing them.
+Manual release workflow runs build artifacts without publishing them.
+
+If a tag run leaves a partial upload, choose **Re-run failed jobs** on the
+original run while its tested artifacts are available. Do not choose **Re-run
+all jobs**: rebuilding can change archive bytes even when the binaries are
+identical, and the publisher will not overwrite an asset with a different
+checksum. If the original artifacts are gone or still conflict, release a new
+version. If the GitHub Release is still a draft, the job attaches any missing
+archives but fails until you review and publish the draft. Then rerun the failed
+job to confirm the assets are public.
 
 ## Submit or update the WinGet package
 
