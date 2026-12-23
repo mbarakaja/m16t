@@ -34,9 +34,15 @@ m16t validate --workspace /path/to/repo --include . \
   --exclude 'docs/tasks/**' --exclude 'docs/templates/**'
 ```
 
-### :rcs:1.1 - `--workspace <DIR>`
+### :rcs:1.1 - `--workspace` argument
 
 A :tr:m16t.cli.workspace is the root directory for a project's Markdown specifications and optional `m16t.toml`, and serves as the base for resolving relative document paths.
+
+```sh
+m16t validate --workspace /path/to/repo
+m16t validate --workspace ../other-repo
+m16t validate # defaults to the current working directory
+```
 
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
@@ -46,7 +52,7 @@ A :tr:m16t.cli.workspace is the root directory for a project's Markdown specific
 | REQ-1.1-004 | The CLI must load project settings from `m16t.toml` in the selected workspace and fail with `workspace-config` if the file is malformed (:rr:CLI-PRD-003/REQ-1.1-003). | The selected project's settings must govern the operation, and broken configuration must not be silently ignored. | Give directories A and B different settings. Run from A with workspace B selected and verify that B's settings apply. Corrupt B's `m16t.toml` and verify the command fails with `workspace-config`. | draft |
 | REQ-1.1-005 | Relative document paths must resolve from the selected workspace (:rr:CLI-PRD-003/REQ-1.1-003). | Document targets must stay relative to the project the command operates on. | Put different documents at the same relative path in A and B. Run from A with workspace B selected and verify that the relative path resolves to B's document. | draft |
 
-### :rcs:1.2 - `--include <PATH_OR_GLOB>`
+### :rcs:1.2 - `--include` argument
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
 | REQ-1.2-001 | `--include <PATH_OR_GLOB>` must accept multiple occurrences and include documents matching any supplied value, subject to exclusions (:rr:CLI-PRD-003/REQ-1.2-009). | One invocation may need several inclusion rules. | Repeat the option with a directory, a document outside it, and a glob. Verify the included set is the union of those matches when no exclusions apply. | draft |
@@ -57,7 +63,7 @@ A :tr:m16t.cli.workspace is the root directory for a project's Markdown specific
 | REQ-1.2-006 | If `--include` is omitted, the CLI must use `[workspace].includes` when configured (:rr:CLI-PRD-003/REQ-1.2-012). | The project's configured scope must apply without repeating it on the command line. | Configure an inclusion, omit `--include`, and verify the configured inclusion determines the included set. | draft |
 | REQ-1.2-007 | If neither `--include` nor `[workspace].includes` supplies non-empty inclusion rules (including when `m16t.toml` is absent, omits `includes`, or sets `includes = []`), the CLI must include all workspace documents except those excluded (:rr:CLI-PRD-003/REQ-1.2-002). | The whole workspace can be used without listing inclusion rules, and an empty `includes = []` does not silently hide all documents. | Run without `m16t.toml`, with `m16t.toml` omitting `includes`, and with `includes = []`; verify documents in the workspace and its subdirectories are included unless excluded. | draft |
 
-### :rcs:1.3 - `--exclude <PATH_OR_GLOB>`
+### :rcs:1.3 - `--exclude` argument
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
 | REQ-1.3-001 | `--exclude <PATH_OR_GLOB>` must accept multiple occurrences and exclude documents matching any supplied value (:rr:CLI-PRD-003/REQ-1.2-009). | One invocation may need several exclusion rules. | Repeat the option with a directory, a document outside it, and a glob. Verify all matches are excluded and an otherwise managed nonmatching document remains managed. | draft |
