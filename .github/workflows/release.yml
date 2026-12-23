@@ -84,7 +84,7 @@ jobs:
 
   publish-binaries:
     if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: [checks, rust-binaries, windows-binaries]
+    needs: release-gate
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -225,9 +225,15 @@ jobs:
           RELEASE_VERSION: ${{ needs.version.outputs.version }}
         run: python scripts/pypi_release.py check dist "$RELEASE_VERSION"
 
+  release-gate:
+    needs: [checks, rust-binaries, windows-binaries, wheel-set]
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo 'CI, all binary builds, and wheel-set verification passed.'
+
   publish-core:
-    if: github.event_name == 'push'
-    needs: [checks, version, rust-binaries, wheel-set]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [version, release-gate]
     runs-on: ubuntu-22.04
     environment:
       name: pypi-core
@@ -260,6 +266,7 @@ jobs:
       - run: python scripts/pypi_release.py wait dist "$RELEASE_VERSION" core
 
   publish-renderer:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: [version, publish-core]
     runs-on: ubuntu-22.04
     environment:
