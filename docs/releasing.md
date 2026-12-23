@@ -135,7 +135,7 @@ Invoke-WebRequest -Uri $url -OutFile $asset
 4. Once the manifest is merged and listed, install on a clean Windows x64
    machine using `winget install --id mbarakaja.m16t --exact --source winget`.
    Open a fresh terminal and check `m16t --version` and `m16t-lsp --version`.
-   From a checkout, run `m16t validate --root examples/zensical/docs --json`
+   From a checkout, run `m16t validate --workspace examples/zensical/docs --json`
    and confirm `"valid": true`. Launch `m16t-lsp` over stdio in a Markdown LSP
    client and confirm the `initialize` request succeeds. With the previous
    version installed, repeat the checks after `winget upgrade --id mbarakaja.m16t

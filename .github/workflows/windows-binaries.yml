@@ -44,7 +44,7 @@ jobs:
           if ((& $env:M16T_TEST_LSP_PATH --version) -cne "m16t-lsp $version") {
             throw 'Unexpected packaged LSP version'
           }
-          $report = & $env:M16T_TEST_CLI_PATH validate --root examples/zensical/docs --json | ConvertFrom-Json
+          $report = & $env:M16T_TEST_CLI_PATH validate --workspace examples/zensical/docs --json | ConvertFrom-Json
           if ($report.valid -ne $true) { throw 'Packaged CLI failed to validate the example' }
           cargo test --locked --release --target $env:TARGET --package m16t-cli --package m16t-lsp --tests
       - uses: actions/upload-artifact@v4

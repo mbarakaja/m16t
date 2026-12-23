@@ -23,7 +23,7 @@ fn ensure_cli_exposes_section_catalog_and_collected_rule_context() {
             "guide-eng",
             "--device",
             "phone",
-            "--root",
+            "--workspace",
         ])
         .arg(workspace.path())
         .output()
@@ -60,7 +60,7 @@ fn ensure_concurrent_section_insertions_keep_global_rule_codes() {
         let path = path.clone();
         std::thread::spawn(move || {
             let request = serde_json::json!({"target":{"path":"docs/sections.md","scope":"guide-eng","sectionPrefix":section},"rule":{"title":"New obligation","body":"Preserve the expected behavior."}});
-            let output = Command::new(cli_executable()).args(["write", "rule", "--root"]).arg(path).arg("--request").arg(request.to_string()).output().unwrap();
+            let output = Command::new(cli_executable()).args(["write", "rule", "--workspace"]).arg(path).arg("--request").arg(request.to_string()).output().unwrap();
             assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stdout));
             (parse_json(&output)["code"].as_str().unwrap().to_string(), section)
         })

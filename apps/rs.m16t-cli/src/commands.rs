@@ -236,8 +236,16 @@ pub(crate) fn execute(request: CommandRequest) -> Result<Value, CommandError> {
 }
 
 fn canonical_root(root: PathBuf) -> Result<PathBuf, CommandError> {
-    root.canonicalize()
-        .map_err(|error| CommandError::new("invalid-root", error.to_string()))
+    let directory = root.canonicalize().map_err(|error| {
+        CommandError::new("invalid-workspace", format!("{}: {error}", root.display()))
+    })?;
+    if !directory.is_dir() {
+        return Err(CommandError::new(
+            "invalid-workspace",
+            format!("{} is not a directory", root.display()),
+        ));
+    }
+    Ok(directory)
 }
 
 fn load_index(root: &Path) -> Result<WorkspaceIndex, CommandError> {

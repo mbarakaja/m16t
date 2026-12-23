@@ -4,8 +4,10 @@ The `m16t` CLI validates Markdown specifications, queries traceability graphs
 and declarations, collects guideline rules, and performs validated writes with
 automatic code allocation.
 
-All subcommands accept `--root <PATH>` (defaults to `.`) and `--json` for
-machine-readable output. Run `m16t --help` or `m16t <subcommand> --help` for
+All subcommands accept `--workspace <DIR>` before or after the subcommand.
+Relative workspace directories resolve from the current working directory,
+which is also the default when the option is omitted. Commands accept `--json`
+for machine-readable output. Run `m16t --help` or `m16t <subcommand> --help` for
 live usage details.
 
 ## `m16t validate`
@@ -15,7 +17,7 @@ Validate the entire workspace or a single document against the workspace index.
 ```sh
 # Validate the whole workspace (default)
 m16t validate
-m16t validate workspace --root . --json
+m16t --workspace ../other-project validate workspace --json
 
 # Validate one document on disk
 m16t validate document docs/spec.md --json
@@ -29,7 +31,7 @@ cat docs/spec.md | m16t validate document docs/spec.md --stdin --json
 | `SCOPE` | `workspace` (default) or `document` |
 | `PATH` | Workspace-relative path (required when `SCOPE` is `document`) |
 | `--stdin` | Read document content from stdin instead of disk (`document` scope only) |
-| `--root <PATH>` | Workspace root directory (default: `.`) |
+| `--workspace <DIR>` | Workspace directory (default: current working directory) |
 | `--json` | Emit machine-readable JSON |
 
 ## `m16t query`
@@ -107,7 +109,7 @@ m16t rules --type guide-design --device phone --json
 | --- | --- |
 | `--type <TYPE>` | `guide-eng` or `guide-design` (omit for both) |
 | `--device <DEVICE>` | `web`, `phone`, or `tablet` (omit for all devices; global rules are always included) |
-| `--root <PATH>` | Workspace root directory (default: `.`) |
+| `--workspace <DIR>` | Workspace directory (default: current working directory) |
 | `--json` | Emit machine-readable JSON |
 
 Terminal documents (`superseded`, `deprecated`, `rejected`) are omitted. Draft
@@ -160,7 +162,7 @@ payload.
 Example:
 
 ```sh
-m16t write rule --root . --json --request '{
+m16t write rule --workspace . --json --request '{
   "target": {
     "path": "docs/guidelines/python/testing.md",
     "scope": "guide-eng",
