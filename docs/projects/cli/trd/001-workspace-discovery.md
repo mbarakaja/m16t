@@ -105,10 +105,6 @@ Normalization and pattern-matching semantics used to evaluate workspace-relative
 | REQ-1.5-002 | A normalized non-glob rule `R` must match a normalized path `P` case-sensitively if and only if `R == "."`, `P == R`, or `P` starts with `R/` (:rr:CLI-PRD-003/REQ-1.2-003, :rr:CLI-PRD-003/REQ-1.2-004, :rr:CLI-PRD-003/REQ-1.2-006, :rr:CLI-PRD-003/REQ-1.2-007). | Enforces component-boundary matching so a prefix like `docs/spec` never accidentally matches `docs/specs/a.md`. | Include `docs/spec` and verify `docs/spec/a.md` matches while `docs/specs/a.md` and `Docs/spec/a.md` do not. | draft |
 | REQ-1.5-003 | Glob rules must match case-sensitively against normalized workspace-relative paths, supporting at minimum `*` and `?` within a single path component and `**` as a full component matching zero or more components (:rr:CLI-PRD-003/REQ-1.2-005, :rr:CLI-PRD-003/REQ-1.2-008). | Gives callers predictable, standard glob behavior across nested directories. | Verify `docs/*.md` matches `docs/a.md` but not `docs/sub/a.md`, `docs/?.md` matches single-character names, and `docs/**/a.md` matches both `docs/a.md` and `docs/x/y/a.md`. | draft |
 
-## Design Constraints
-
-- Resolve `--workspace`, `m16t.toml`, and `--include`/`--exclude` once per invocation, compile glob rules once, and use one shared `m16t-core` membership check for both discovery and direct targets so they can never disagree.
-
 ## Risks & Assumptions
 
 - Replacing Core's current glob matcher for configured patterns may affect other Core consumers. Compare existing configured examples with the proposed glob behavior and document any compatibility differences before rollout.
