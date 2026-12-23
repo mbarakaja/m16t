@@ -16,7 +16,7 @@ fn rules(workspace: &TempWorkspace, arguments: &[&str]) -> Output {
     Command::new(cli_executable())
         .arg("rules")
         .args(arguments)
-        .arg("--root")
+        .arg("--workspace")
         .arg(workspace.path())
         .arg("--json")
         .output()
@@ -95,7 +95,7 @@ fn ensure_concurrent_rule_allocation_is_atomic_and_preserves_gaps() {
         let path = path.clone();
         std::thread::spawn(move || {
             let request = serde_json::json!({"target":{"path":"docs/engineering.md","scope":"guide-eng"},"rule":{"title":format!("Rule {number}"),"body":"Preserve useful behavior."}});
-            let output = Command::new(cli_executable()).args(["write", "rule", "--root"]).arg(path)
+            let output = Command::new(cli_executable()).args(["write", "rule", "--workspace"]).arg(path)
                 .arg("--request").arg(request.to_string()).output().unwrap();
             assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stdout));
             parse_json(&output)["code"].as_str().unwrap().to_string()

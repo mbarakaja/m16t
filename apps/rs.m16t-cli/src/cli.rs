@@ -10,6 +10,9 @@ use crate::commands::{CommandError, CommandRequest, DeclarationKind};
     about = "Query, validate, and mutate m16t traceability data"
 )]
 pub(crate) struct Cli {
+    /// Workspace directory. Defaults to the current directory.
+    #[arg(long, global = true, value_name = "DIR", default_value = ".")]
+    workspace: PathBuf,
     #[command(subcommand)]
     command: Command,
 }
@@ -36,8 +39,6 @@ struct RulesArgs {
     /// Device: web, phone, or tablet; omitted means all devices.
     #[arg(long)]
     device: Option<String>,
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     #[arg(long)]
     json: bool,
 }
@@ -67,9 +68,6 @@ struct WriteRequestArgs {
     /// JSON request payload for the selected write operation.
     #[arg(long)]
     request: String,
-    /// Workspace root. Defaults to the current directory.
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     /// Emit machine-readable JSON.
     #[arg(long)]
     json: bool,
@@ -94,9 +92,6 @@ struct RequirementDocumentArgs {
     /// Workspace-relative path to the document.
     #[arg(value_name = "PATH")]
     path: PathBuf,
-    /// Workspace root. Defaults to the current directory.
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     /// Emit machine-readable JSON.
     #[arg(long)]
     json: bool,
@@ -131,9 +126,6 @@ struct RequirementAddArgs {
     /// Requirement table ordinal in source order.
     #[arg(long = "table-ordinal")]
     table_ordinal: Option<u32>,
-    /// Workspace root. Defaults to the current directory.
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     /// Emit machine-readable JSON.
     #[arg(long)]
     json: bool,
@@ -150,9 +142,6 @@ struct ValidateArgs {
     /// Read the document content from stdin instead of disk.
     #[arg(long)]
     stdin: bool,
-    /// Workspace root. Defaults to the current directory.
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     /// Emit machine-readable JSON.
     #[arg(long)]
     json: bool,
@@ -166,9 +155,6 @@ struct QueryArgs {
     /// Document ID when TARGET_OR_MODE is `document`, or graph ID after `graph`.
     #[arg(value_name = "TARGET_ID")]
     target_id: Option<String>,
-    /// Workspace root. Defaults to the current directory.
-    #[arg(long, default_value = ".")]
-    root: PathBuf,
     /// Graph traversal direction.
     #[arg(long, value_enum, default_value_t = Direction::Both)]
     direction: Direction,
@@ -234,9 +220,10 @@ impl From<Kind> for DeclarationKind {
 
 impl Cli {
     pub(crate) fn into_request(self) -> Result<CommandRequest, CommandError> {
+        let root = self.workspace;
         match self.command {
             Command::Rules(args) => Ok(CommandRequest::Rules {
-                root: args.root,
+                root,
                 document_type: args.document_type,
                 device: args.device,
             }),
@@ -270,25 +257,25 @@ impl Cli {
                     }
                 };
                 Ok(CommandRequest::Validate {
-                    root: args.root,
+                    root,
                     path,
                     stdin: args.stdin,
                 })
             }
-            Command::Query(args) => args.into_request(),
-            Command::Requirements(args) => args.into_request(),
-            Command::Write(args) => args.into_request(),
+            Command::Query(args) => args.into_request(root),
+            Command::Requirements(args) => args.into_request(root),
+            Command::Write(args) => args.into_request(root),
         }
     }
 }
 
 impl RequirementsArgs {
-    fn into_request(self) -> Result<CommandRequest, CommandError> {
+    fn into_request(self, root: PathBuf) -> Result<CommandRequest, CommandError> {
         match self.command {
             RequirementsCommand::List(args) => {
                 let _ = args.json;
                 Ok(CommandRequest::RequirementsList {
-                    root: args.root,
+                    root,
                     path: args.path,
                 })
             }
@@ -303,7 +290,6 @@ impl RequirementsArgs {
                     document_type,
                     section_prefix,
                     table_ordinal,
-                    root,
                     json,
                 } = args;
                 let _ = json;
@@ -337,11 +323,10 @@ impl RequirementsArgs {
 }
 
 impl QueryArgs {
-    fn into_request(self) -> Result<CommandRequest, CommandError> {
+    fn into_request(self, root: PathBuf) -> Result<CommandRequest, CommandError> {
         let Self {
             target_or_mode,
             target_id,
-            root,
             direction,
             depth,
             limit,
@@ -480,26 +465,26 @@ impl QueryArgs {
 }
 
 impl WriteArgs {
-    fn into_request(self) -> Result<CommandRequest, CommandError> {
+    fn into_request(self, root: PathBuf) -> Result<CommandRequest, CommandError> {
         let request = match self.command {
             WriteCommand::Rule(args) => CommandRequest::WriteRule {
-                root: args.root,
+                root,
                 request: args.request,
             },
             WriteCommand::Meta(args) => CommandRequest::WriteMeta {
-                root: args.root,
+                root,
                 request: args.request,
             },
             WriteCommand::Document(args) => CommandRequest::WriteDocument {
-                root: args.root,
+                root,
                 request: args.request,
             },
             WriteCommand::Requirement(args) => CommandRequest::WriteRequirement {
-                root: args.root,
+                root,
                 request: args.request,
             },
             WriteCommand::Decision(args) => CommandRequest::WriteDecision {
-                root: args.root,
+                root,
                 request: args.request,
             },
         };
@@ -619,7 +604,7 @@ mod tests {
             "document",
             "docs/candidate.md",
             "--stdin",
-            "--root",
+            "--workspace",
             "workspace",
             "--json",
         ];

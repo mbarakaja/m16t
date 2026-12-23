@@ -65,7 +65,7 @@ fn run_query(workspace: &TempWorkspace, arguments: &[&str]) -> Output {
     Command::new(cli_executable())
         .args(["query"])
         .args(arguments)
-        .args(["--root"])
+        .args(["--workspace"])
         .arg(workspace.path())
         .arg("--json")
         .output()
@@ -76,7 +76,7 @@ fn run_validate_with_args(workspace: &TempWorkspace, arguments: &[&str]) -> Outp
     Command::new(cli_executable())
         .args(["validate"])
         .args(arguments)
-        .args(["--root"])
+        .args(["--workspace"])
         .arg(workspace.path())
         .arg("--json")
         .output()
@@ -89,10 +89,9 @@ fn run_validate(workspace: &TempWorkspace) -> Output {
 
 fn run_requirements(workspace: &TempWorkspace, arguments: &[&str]) -> Output {
     Command::new(cli_executable())
-        .args(["requirements"])
-        .args(arguments)
-        .args(["--root"])
+        .args(["requirements", "--workspace"])
         .arg(workspace.path())
+        .args(arguments)
         .arg("--json")
         .output()
         .expect("run m16t requirements")
@@ -100,7 +99,7 @@ fn run_requirements(workspace: &TempWorkspace, arguments: &[&str]) -> Output {
 
 fn run_validate_stdin(workspace: &TempWorkspace, path: &str, content: &str) -> Output {
     let mut child = Command::new(cli_executable())
-        .args(["validate", "document", path, "--stdin", "--root"])
+        .args(["validate", "document", path, "--stdin", "--workspace"])
         .arg(workspace.path())
         .arg("--json")
         .stdin(std::process::Stdio::piped())
@@ -119,6 +118,109 @@ fn run_validate_stdin(workspace: &TempWorkspace, path: &str, content: &str) -> O
 
 fn parse_json(output: &Output) -> Value {
     serde_json::from_slice(&output.stdout).expect("parse CLI JSON output")
+}
+
+#[test]
+fn workspace_selection_supports_absolute_relative_and_default_directories() {
+    let projects = TempWorkspace::new();
+    projects.write("a/only-a.md", "# Project A\n");
+    projects.write("b/only-b.md", "# Project B\n");
+    let a = projects.path().join("a");
+    let b = projects.path().join("b");
+
+    let validate = |cwd: &Path, args: &[&std::ffi::OsStr]| {
+        let output = Command::new(cli_executable())
+            .current_dir(cwd)
+            .args(args)
+            .output()
+            .expect("run m16t validate");
+        assert!(output.status.success(), "{output:?}");
+        parse_json(&output)
+    };
+    let flag = std::ffi::OsStr::new("--workspace");
+    let subcommand = std::ffi::OsStr::new("validate");
+
+    let from_a = validate(&a, &[subcommand]);
+    let from_b = validate(&b, &[subcommand]);
+    assert_eq!(from_a["summary"]["files"], 1);
+    assert_eq!(from_a["files"][0]["path"], "only-a.md");
+    assert_eq!(from_b["summary"]["files"], 1);
+    assert_eq!(from_b["files"][0]["path"], "only-b.md");
+    assert_eq!(validate(&a, &[flag, b.as_os_str(), subcommand]), from_b);
+    assert_eq!(
+        validate(&a, &[subcommand, flag, std::ffi::OsStr::new("../b")]),
+        from_b
+    );
+}
+
+#[test]
+fn workspace_selection_uses_selected_settings_and_document_paths() {
+    let projects = TempWorkspace::new();
+    projects.write("a/m16t.toml", "[workspace]\nexcludes = [\"spec.md\"]\n");
+    projects.write("a/spec.md", "---\ntype: prd\n---\n");
+    projects.write("b/m16t.toml", "[workspace]\nincludes = [\"spec.md\"]\n");
+    projects.write("b/spec.md", "# Selected document\n");
+    projects.write("b/excluded.md", "---\ntype: prd\n---\n");
+
+    let validate = |args: &[&str]| {
+        Command::new(cli_executable())
+            .current_dir(projects.path().join("a"))
+            .args(["--workspace", "../b", "validate"])
+            .args(args)
+            .output()
+            .expect("run m16t validate")
+    };
+    let output = validate(&[]);
+    assert!(output.status.success(), "{output:?}");
+    let response = parse_json(&output);
+    assert_eq!(response["summary"]["files"], 1);
+    assert_eq!(response["files"][0]["path"], "spec.md");
+
+    let output = validate(&["document", "spec.md"]);
+    assert!(output.status.success(), "{output:?}");
+    assert_eq!(parse_json(&output)["scope"], "document");
+
+    projects.write("b/m16t.toml", "[workspace\n");
+    let output = validate(&[]);
+    assert_eq!(output.status.code(), Some(2));
+    assert_eq!(parse_json(&output)["error"]["code"], "workspace-config");
+}
+
+#[test]
+fn workspace_selection_rejects_missing_directories_and_regular_files() {
+    let workspace = TempWorkspace::new();
+    workspace.write("file.md", "# Not a directory\n");
+
+    for invalid in ["missing", "file.md"] {
+        let output = Command::new(cli_executable())
+            .current_dir(workspace.path())
+            .args(["validate", "--workspace", invalid])
+            .output()
+            .expect("run m16t validate");
+        assert_eq!(output.status.code(), Some(2), "{output:?}");
+        assert_eq!(parse_json(&output)["error"]["code"], "invalid-workspace");
+    }
+}
+
+#[test]
+fn workspace_selection_rejects_document_targets_outside_the_selected_directory() {
+    let projects = TempWorkspace::new();
+    projects.write("a/spec.md", "# Outside document\n");
+    projects.write("b/spec.md", "# Inside document\n");
+
+    for outside in [
+        PathBuf::from("../a/spec.md"),
+        projects.path().join("a/spec.md"),
+    ] {
+        let output = Command::new(cli_executable())
+            .current_dir(projects.path().join("a"))
+            .args(["--workspace", "../b", "validate", "document"])
+            .arg(outside)
+            .output()
+            .expect("run m16t validate");
+        assert_eq!(output.status.code(), Some(2), "{output:?}");
+        assert_eq!(parse_json(&output)["error"]["code"], "invalid-path");
+    }
 }
 
 fn order_document() -> &'static str {
@@ -456,7 +558,7 @@ fn ensure_validate_supports_stdin_candidates() {
 
 fn run_write(workspace: &TempWorkspace, operation: &str, request: &str) -> Output {
     Command::new(cli_executable())
-        .args(["write", operation, "--request", request, "--root"])
+        .args(["write", operation, "--request", request, "--workspace"])
         .arg(workspace.path())
         .arg("--json")
         .output()
