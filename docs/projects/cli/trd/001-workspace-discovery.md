@@ -53,6 +53,9 @@ m16t validate # defaults to the current working directory
 | REQ-1.1-005 | Relative document paths must resolve from the selected workspace (:rr:CLI-PRD-003/REQ-1.1-003). | Document targets must stay relative to the project the command operates on. | Put different documents at the same relative path in A and B. Run from A with workspace B selected and verify that the relative path resolves to B's document. | draft |
 
 ### :rcs:1.2 - `--include` argument
+
+Selects which workspace documents are managed for an invocation, replacing `[workspace].includes` without changing configured exclusions.
+
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
 | REQ-1.2-001 | `--include <PATH_OR_GLOB>` must accept multiple occurrences and include documents matching any supplied value, subject to exclusions (:rr:CLI-PRD-003/REQ-1.2-009). | One invocation may need several inclusion rules. | Repeat the option with a directory, a document outside it, and a glob. Verify the included set is the union of those matches when no exclusions apply. | draft |
@@ -64,6 +67,9 @@ m16t validate # defaults to the current working directory
 | REQ-1.2-007 | If neither `--include` nor `[workspace].includes` supplies non-empty inclusion rules (including when `m16t.toml` is absent, omits `includes`, or sets `includes = []`), the CLI must include all workspace documents except those excluded (:rr:CLI-PRD-003/REQ-1.2-002). | The whole workspace can be used without listing inclusion rules, and an empty `includes = []` does not silently hide all documents. | Run without `m16t.toml`, with `m16t.toml` omitting `includes`, and with `includes = []`; verify documents in the workspace and its subdirectories are included unless excluded. | draft |
 
 ### :rcs:1.3 - `--exclude` argument
+
+Omits matching documents from the managed set for an invocation, replacing `[workspace].excludes` and taking precedence over inclusions.
+
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
 | REQ-1.3-001 | `--exclude <PATH_OR_GLOB>` must accept multiple occurrences and exclude documents matching any supplied value (:rr:CLI-PRD-003/REQ-1.2-009). | One invocation may need several exclusion rules. | Repeat the option with a directory, a document outside it, and a glob. Verify all matches are excluded and an otherwise managed nonmatching document remains managed. | draft |
@@ -76,6 +82,9 @@ m16t validate # defaults to the current working directory
 | REQ-1.3-008 | Built-in exclusions (dot-prefixed entries including `.git`, `node_modules`, `target`, and symlinks) must apply regardless of the supplied or configured rules (:rr:CLI-PRD-003/REQ-1.2-002, :rr:CLI-PRD-003/REQ-1.2-011). | Invocation options and project settings must not reintroduce built-in exclusions into the managed set. | Verify a document subject to a built-in exclusion remains unmanaged with no exclusion rules and when explicitly included alongside an `--exclude` override. | draft |
 
 ### :rcs:1.4 - Shared behavior
+
+Cross-cutting rules for option placement, validation errors, `m16t.toml` immutability, and workspace boundary enforcement across workspace-loading commands.
+
 | :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- |
 | REQ-1.4-001 | Non-Markdown files must never be managed, even when they match an inclusion rule (:rr:CLI-PRD-003/REQ-1.2-001). | Workspaces contain non-specification files that must not enter discovery or pass membership checks. | Place a Markdown file and a non-Markdown file in an included directory and target both with an inclusion glob. Verify only the Markdown file is managed. | draft |
@@ -86,10 +95,19 @@ m16t validate # defaults to the current working directory
 | REQ-1.4-006 | `--workspace`, `--include`, and `--exclude` must be accepted either before or after the subcommand on workspace-loading commands (:rr:CLI-PRD-003/REQ-1.1-001, :rr:CLI-PRD-003/REQ-1.2-009). | Supports both interactive subcommand-first usage and scripted/aliased invocations with shared prefix flags. | Run a workspace-loading command with `--workspace`, `--include`, and `--exclude` before the subcommand and again after the subcommand; verify both invocations produce identical results. | draft |
 | REQ-1.4-007 | Invalid `--include` or `--exclude` values (empty values, absolute paths, `..` escaping the workspace, or malformed glob syntax) must fail with `invalid-option` before scanning or mutating (:rr:CLI-PRD-003/REQ-1.2-009). | Malformed filter rules must fail fast with a predictable error instead of silently matching nothing or escaping the workspace. | Pass an empty value, an absolute path, `../other`, and a malformed glob to `--include` and `--exclude`; verify each fails with `invalid-option`. | draft |
 
+### :rcs:1.5 - Path and glob matching
+
+Normalization and pattern-matching semantics used to evaluate workspace-relative paths against include and exclude rules.
+
+| :rt:Code | Requirement | Reasoning | Acceptance criteria | Status |
+| --- | --- | --- | --- | --- |
+| REQ-1.5-001 | Workspace-relative paths and filter rules must be normalized to POSIX `/` separators (stripping leading `./` and trailing `/`), with `.md` extensions matched case-insensitively and membership evaluated purely on normalized paths without `stat()`-ing rules or requiring target files to exist on disk (:rr:CLI-PRD-003/REQ-1.2-001, :rr:CLI-PRD-003/REQ-1.2-009). | Keeps matching deterministic across platforms and consistent between directory scans and in-memory or absent targets. | Pass `./docs/`, `docs/`, and `docs\spec.MD` (on Windows) and verify they match identically; target an absent `.md` path matching an inclusion rule and verify it passes membership. | draft |
+| REQ-1.5-002 | A normalized non-glob rule `R` must match a normalized path `P` case-sensitively if and only if `R == "."`, `P == R`, or `P` starts with `R/` (:rr:CLI-PRD-003/REQ-1.2-003, :rr:CLI-PRD-003/REQ-1.2-004, :rr:CLI-PRD-003/REQ-1.2-006, :rr:CLI-PRD-003/REQ-1.2-007). | Enforces component-boundary matching so a prefix like `docs/spec` never accidentally matches `docs/specs/a.md`. | Include `docs/spec` and verify `docs/spec/a.md` matches while `docs/specs/a.md` and `Docs/spec/a.md` do not. | draft |
+| REQ-1.5-003 | Glob rules must match case-sensitively against normalized workspace-relative paths, supporting at minimum `*` and `?` within a single path component and `**` as a full component matching zero or more components (:rr:CLI-PRD-003/REQ-1.2-005, :rr:CLI-PRD-003/REQ-1.2-008). | Gives callers predictable, standard glob behavior across nested directories. | Verify `docs/*.md` matches `docs/a.md` but not `docs/sub/a.md`, `docs/?.md` matches single-character names, and `docs/**/a.md` matches both `docs/a.md` and `docs/x/y/a.md`. | draft |
+
 ## Design Constraints
 
-- **Shared context and membership predicate:** Resolve the workspace context once per invocation and share one Core membership predicate between discovery and direct targets. Verify containment by path components and evaluate membership purely on normalized paths without `stat()`-ing rule entries or requiring target files to exist on disk.
-- **Path and glob matching:** Normalize workspace-relative paths and rules to POSIX `/` separators (stripping leading `./` and trailing `/`), with a case-insensitive `.md` extension check. A non-glob rule `R` matches path `P` iff `R == "."`, `P == R`, or `P` starts with `R/` (component-boundary prefix). Compile glob rules once per invocation and match case-sensitively: `*` and `?` match within one path component, and `**` as a full component matches zero or more components.
+- Resolve `--workspace`, `m16t.toml`, and `--include`/`--exclude` once per invocation, compile glob rules once, and use one shared `m16t-core` membership check for both discovery and direct targets so they can never disagree.
 
 ## Risks & Assumptions
 
