@@ -88,15 +88,8 @@ m16t validate # defaults to the current working directory
 
 ## Design Constraints
 
-- **Single workspace context:** Resolve and verify the workspace directory once per invocation, load its `m16t.toml`, and overlay any supplied `--include` or `--exclude` lists in memory. Pass that resolved context to both workspace discovery and direct-target membership checks.
-- **Unified Core membership rule:** Use one Core membership predicate for discovery and explicit targets. Resolve targets against the workspace, verify containment using path components, and check effective membership before reading or mutating (evaluating membership purely on the normalized path without requiring the target file to exist on disk). Manage only `.md` files (matched case-insensitively on the extension) and always enforce built-in exclusions (dot-prefixed entries, `node_modules`, `target`, and symlinks).
-- **Rule and glob matching:** Normalize workspace-relative paths and rules to POSIX `/` separators (stripping leading `./` and trailing `/`). Match purely on normalized paths without `stat()`-ing rule entries: a non-glob rule `R` matches path `P` iff `R == "."`, `P == R`, or `P` starts with `R/` (component-boundary prefix). Exact paths, directory rules, and globs can coexist in either list; a path matches a list if it matches any entry. Compile glob rules once per invocation and match case-sensitively. Minimum glob syntax: `*` and `?` match within one path component; `**` as a full component matches zero or more components. Reject invalid filter inputs (empty values, absolute paths, `..` escaping the workspace, or malformed glob syntax) before scanning.
-
-## Acceptance Criteria
-
-- **Workspace selection:** From a second directory, select a fixture workspace by absolute and relative path and verify settings and relative paths resolve there; omit `--workspace` and verify the current-directory default; verify nonexistent and non-directory workspace paths fail.
-- **Inclusion and exclusion rules:** Cover recursive directories (including `.`), exact files, multi-component globs, mixed lists, defaults, independent `--include`/`--exclude` overrides, exclusion precedence, built-in exclusions, non-Markdown files, and invalid filter values. Assert discovery and direct-target membership agree and `m16t.toml` stays unchanged or absent.
-- **Boundary enforcement:** Verify workspace-wide operations omit excluded documents and direct targets reject out-of-workspace (`invalid-path`) and unmanaged (`outside-discovery`) paths, including sibling paths and symlink boundaries.
+- **Shared context and membership predicate:** Resolve the workspace context once per invocation and share one Core membership predicate between discovery and direct targets. Verify containment by path components and evaluate membership purely on normalized paths without `stat()`-ing rule entries or requiring target files to exist on disk.
+- **Path and glob matching:** Normalize workspace-relative paths and rules to POSIX `/` separators (stripping leading `./` and trailing `/`), with a case-insensitive `.md` extension check. A non-glob rule `R` matches path `P` iff `R == "."`, `P == R`, or `P` starts with `R/` (component-boundary prefix). Compile glob rules once per invocation and match case-sensitively: `*` and `?` match within one path component, and `**` as a full component matches zero or more components.
 
 ## Risks & Assumptions
 
