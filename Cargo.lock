@@ -476,7 +476,7 @@ dependencies = [
 
 [[package]]
 name = "m16t-cli"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "clap",
  "m16t-core",
@@ -486,7 +486,7 @@ dependencies = [
 
 [[package]]
 name = "m16t-core"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "html-escape",
  "regex",
@@ -500,7 +500,7 @@ dependencies = [
 
 [[package]]
 name = "m16t-core-python"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "m16t-core",
  "pyo3",
@@ -509,7 +509,7 @@ dependencies = [
 
 [[package]]
 name = "m16t-lsp"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "m16t-core",
  "serde",
