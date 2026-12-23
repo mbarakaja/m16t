@@ -4,14 +4,19 @@
 
 Keep the Cargo workspace version, both Python package versions, and the
 extension's exact `m16t-core` dependency pin in sync. Refresh the workspace
-entries in `Cargo.lock`. Run the **Release** workflow manually on the branch
-to build and verify candidates without publishing, then tag the verified
-commit:
+entries in `Cargo.lock`. Land the aligned version bump on `main`, wait for
+CI to pass on that commit, then tag that commit and push the tag. Replace
+`X.Y.Z` and `MAIN_COMMIT_SHA` with the version and the SHA that passed CI:
 
 ```sh
-git tag -a v0.0.1 -m "Release 0.0.1"
-git push origin v0.0.1
+version=X.Y.Z
+git tag -a "v$version" MAIN_COMMIT_SHA -m "Release $version"
+git push origin "v$version"
 ```
+
+The tag push is the only full **Release** workflow run needed in the normal
+flow. To test release workflow changes without publishing, optionally run
+**Release** manually (`workflow_dispatch`).
 
 The tag run checks version alignment and produces one universal
 `zensical-m16t` wheel and seven `m16t-core` wheels. The PyO3 bindings use the
@@ -40,8 +45,9 @@ ruleset. In PyPI configure each Trusted Publisher for owner `mbarakaja`, repo
 pending publisher for any project that does not yet exist. No PyPI token is
 required.
 
-1. Confirm CI, all candidate install tests, and the complete wheel-set check
-   have passed. Review the workflow artifacts, including the example site.
+1. Confirm the shared release gate passed. It requires CI, all four binary
+   builds (including Windows), the candidate install tests, and the complete
+   wheel-set check. Review the workflow artifacts, including the example site.
 2. Approve `pypi-core`. The job publishes only tested wheels and waits until
    PyPI reports every required core wheel with the expected SHA-256 digest.
 3. Approve `pypi-renderer` once the core job succeeds. It publishes the exact
@@ -77,8 +83,8 @@ update that inventory when the lockfile changes.
 On pull requests and release runs, the Windows job extracts its ZIP, checks
 both versions, validates the example workspace, and runs the CLI and LSP
 integration suites against the extracted executables. On a tag push, the
-release workflow uploads the tested archives after CI and all four builds pass.
-Manual release workflow runs build artifacts without publishing them.
+release workflow uploads the tested archives from that run only after the
+shared release gate passes. It does not rebuild the archives for publication.
 
 If a tag run leaves a partial upload, choose **Re-run failed jobs** on the
 original run while its tested artifacts are available. Do not choose **Re-run
